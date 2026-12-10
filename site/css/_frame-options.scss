@@ -1,0 +1,118 @@
+// The frame options site-typo3's editors set (frame_options), as typo3_site_package styled them.
+// text-narrow: header and text take 70% from xl, so a card's background image stays clear.
+.frame-option-text-narrow {
+    .frame-header,
+    .content-main {
+        @include media-breakpoint-up(xl) {
+            max-width: 70%;
+            &:has(> .text-center) {
+                margin-right: auto;
+                margin-left: auto;
+            }
+        }
+    }
+}
+
+// shadow: the cards of a Columns element and the images of a textmedia lift off the page, with the
+// Unified UI's small shadow (typo3_site_package's shadow box had the same value).
+.frame-option-shadow {
+    &.frame-type-hottie_columns .card {
+        box-shadow: $box-shadow-sm;
+    }
+    &.frame-type-textmedia .textmedia-figure img {
+        box-shadow: $box-shadow-sm;
+    }
+}
+
+// add_orange_line: a short orange bar under the header, as on typo3.com. The Unified UI has none.
+.frame-option-add_orange_line .element-header::after {
+    content: "";
+    display: block;
+    width: 120px;
+    max-width: 100%;
+    height: 4px;
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-6);
+    border-radius: $border-radius;
+    background: linear-gradient(90deg, $primary 41.5%, rgba($primary, 0) 100%);
+}
+.frame-option-add_orange_line .element-header.text-center::after {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+// center-columns-verticaly: the columns keep one height, and each column's content sits in its middle,
+// its call to action right below it.
+.frame-option-center-columns-verticaly > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner > .content-main > .columns > * > .frame:only-child {
+    .card-body,
+    > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        > .content-action {
+            margin-top: 0;
+        }
+    }
+}
+
+// animated-infographic: the animated SVG fills the content width; below md it keeps 900px and scrolls
+// sideways in its figure, with edge shadows on the gallery hottie_theme's animated-infographic.js switches on.
+.frame-option-animated-infographic .textmedia-gallery {
+    position: relative;
+    min-width: 0;
+    .textmedia-figure {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+    img {
+        width: 100%;
+        max-width: none;
+        border-radius: 0;
+        @include media-breakpoint-down(md) {
+            width: 900px;
+        }
+    }
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+        width: var(--space-8);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity .2s;
+        mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    }
+    &::before {
+        left: 0;
+        background:
+            linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)) left / 1px 100% no-repeat,
+            linear-gradient(to right, rgb(0 0 0 / .15), transparent);
+    }
+    &::after {
+        right: 0;
+        background:
+            linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)) right / 1px 100% no-repeat,
+            linear-gradient(to left, rgb(0 0 0 / .15), transparent);
+    }
+    &.can-scroll-start::before,
+    &.can-scroll-end::after {
+        opacity: 1;
+    }
+}
+
+// same-height: every gallery cell is as tall as its row, the image centred inside with 1rem around it, as live.
+.frame-option-same-height .textmedia-gallery {
+    align-items: stretch;
+    .textmedia-figure {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    img {
+        object-fit: contain;
+    }
+}

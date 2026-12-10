@@ -1,0 +1,159 @@
+// Case study teasers (EXT:case_studies, cards in a .card-grid): the brand logo sits centred in a box of
+// 70% by 50% on the darkened teaser image, an award badge in the corner, as on typo3.com.
+.casestudy-teaser {
+    .card-img-top {
+        position: relative;
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(to bottom, rgba($black, .78), rgba($black, .58));
+            transition: opacity .3s ease;
+        }
+        .logo {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            width: 70%;
+            height: 50%;
+            object-fit: contain;
+            transform: translate(-50%, -50%);
+        }
+    }
+    &:hover .card-img-top::after {
+        opacity: .82;
+    }
+    .card-subtitle {
+        font-size: 1em;
+        font-weight: 300;
+    }
+}
+.casestudy-award-winner-small {
+    position: absolute;
+    z-index: 3;
+    top: 1rem;
+    right: 1rem;
+    width: 52px;
+}
+.swiper-slide-inner .casestudy-teaser {
+    height: 100%;
+}
+.casestudy-pager-wrapper {
+    margin-top: var(--space-6);
+}
+
+// The list's filter: a toggle button, and a panel beside the results (from lg over their right edge).
+.casestudy-results-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    position: relative;
+    @include media-breakpoint-up(lg) {
+        flex-wrap: nowrap;
+    }
+}
+.casestudy-results {
+    order: 2;
+    @include media-breakpoint-up(lg) {
+        order: 1;
+    }
+}
+.list-filter {
+    order: 1;
+    width: 100%;
+    background: var(--bs-body-bg);
+    border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elev-3);
+    @include media-breakpoint-up(lg) {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: $zindex-dropdown;
+        width: 370px;
+        order: 2;
+    }
+}
+.list-filter-checkbox {
+    display: none;
+}
+.list-filter-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.list-filter-toggle-label-on,
+.list-filter-checkbox:checked ~ .list-filter-toggle .list-filter-toggle-label-off {
+    display: none;
+}
+.list-filter-checkbox:checked ~ .list-filter-toggle .list-filter-toggle-label-on {
+    display: inline-flex;
+}
+
+// Case study page (hottie_theme's CaseStudy template): logo, title and subtitle beside the header image,
+// with the award above it and the key facts as small dark cards below, measured on typo3.com at 1440px.
+.casestudy-logo {
+    display: block;
+    width: 12.5rem;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: var(--space-8);
+}
+.casestudy-award-winner svg {
+    display: block;
+    width: 8.75rem;
+    height: auto;
+    margin-bottom: var(--space-5);
+}
+.casestudy-header-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+}
+.casestudy-key-impacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-8);
+    margin-top: var(--space-8);
+}
+.casestudy-impact-value {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+}
+.casestudy-impact-description {
+    opacity: .6;
+}
+.casestudy-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    > .card {
+        margin: 0;
+    }
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-4);
+    }
+}
+.casestudy-fact-icon {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-bottom: var(--space-1);
+    color: var(--bs-primary);
+    svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+    }
+}
+.casestudy-cta {
+    margin-top: var(--space-5);
+}

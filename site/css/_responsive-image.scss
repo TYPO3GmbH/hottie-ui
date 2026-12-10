@@ -1,0 +1,6 @@
+// TYPO3's responsive_image writes the image's own width (e.g. width="1400"); it must not leave its column.
+.frame-type-responsive_image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}

@@ -1,0 +1,217 @@
+// Scrolling highlights (typo3_site_package's scrolling_highlights, e.g. analytics.typo3.com): from lg a
+// sticky progress track, the items on the left and the active item's visual beside them; below lg cards.
+// Its scrolling-highlights.js still comes from typo3_site_package. Taken over from its SCSS with the
+// Unified UI's shadow and radii and the Columns gaps; the responsive spacer is written out.
+.scrolling-highlights {
+    --scrolling-highlights-spacer: clamp(.75rem, calc(.75rem + .625vw), 1.5625rem);
+    --scrolling-highlights-gap: var(--scrolling-highlights-spacer);
+    --scrolling-highlights-sticky-offset: 240px;
+    --scrolling-highlights-visual-size: calc(100vh - var(--scrolling-highlights-sticky-offset) - var(--scrolling-highlights-spacer));
+    --scrolling-highlights-visual-height: var(--scrolling-highlights-visual-size);
+    --scrolling-highlights-progress-size: var(--scrolling-highlights-visual-height);
+    --scrolling-highlights-item-count: 1;
+    --scrolling-highlights-visual-background: var(--bs-tertiary-bg);
+    --scrolling-highlights-track-color: var(--bs-secondary-bg);
+    --scrolling-highlights-progress-color: var(--bs-primary);
+
+    position: relative;
+
+    @each $breakpoint, $gap in $columns-gaps {
+        @include media-breakpoint-up($breakpoint) {
+            --scrolling-highlights-gap: #{$gap};
+        }
+    }
+}
+
+.scrolling-highlights__stage {
+    display: none;
+}
+
+.scrolling-highlights__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--scrolling-highlights-spacer);
+}
+
+.scrolling-highlights__card {
+    display: flex;
+    flex-direction: column;
+    gap: $card-spacer-y;
+    min-height: 100%;
+    padding: $card-spacer-y $card-spacer-x;
+    border: $card-border-width solid $card-border-color;
+    border-radius: var(--radius-lg);
+    background: var(--bs-body-bg);
+    box-shadow: $box-shadow-sm;
+}
+
+.scrolling-highlights__card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    object-position: top center;
+    border-radius: var(--radius-md);
+    background: var(--scrolling-highlights-visual-background);
+    box-shadow: $box-shadow-sm;
+}
+
+.scrolling-highlights__card-title,
+.scrolling-highlights__title {
+    margin: 0;
+}
+
+.scrolling-highlights__card-text,
+.scrolling-highlights__text {
+    color: var(--bs-secondary-color);
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.scrolling-highlights__link {
+    margin-top: auto;
+    font-weight: var(--weight-bold);
+}
+
+@include media-breakpoint-up(lg) {
+    .scrolling-highlights__stage {
+        display: block;
+    }
+
+    .scrolling-highlights__cards {
+        display: none;
+    }
+
+    .scrolling-highlights__stage {
+        display: grid;
+        grid-template-columns: 4px minmax(0, 1fr);
+        gap: calc(var(--scrolling-highlights-spacer) * 2);
+        align-items: start;
+    }
+
+    .scrolling-highlights__content {
+        display: flex;
+        gap: var(--scrolling-highlights-gap);
+        align-items: start;
+    }
+
+    .scrolling-highlights__track {
+        position: sticky;
+        top: var(--scrolling-highlights-sticky-offset);
+        width: 4px;
+        height: var(--scrolling-highlights-visual-height);
+        overflow: hidden;
+
+        &::before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--scrolling-highlights-progress-size);
+            content: "";
+            background: var(--scrolling-highlights-track-color);
+        }
+    }
+
+    .scrolling-highlights__progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        height: calc(100% / var(--scrolling-highlights-item-count));
+        transform: translateY(0);
+        transform-origin: top;
+        transition: transform .24s ease;
+        background: var(--scrolling-highlights-progress-color);
+    }
+
+    .scrolling-highlights__items {
+        display: grid;
+        flex: 0 0 calc(50% - (var(--scrolling-highlights-gap) / 2));
+        max-width: calc(50% - (var(--scrolling-highlights-gap) / 2));
+    }
+
+    .scrolling-highlights__item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--scrolling-highlights-spacer);
+        min-height: 100px;
+        padding-top: clamp(100px, 18vh, 200px);
+        opacity: .42;
+        transition: opacity .24s ease, transform .24s ease;
+
+        &:first-child {
+            padding-top: calc(var(--scrolling-highlights-spacer) * 2);
+        }
+
+        &:last-child {
+            min-height: clamp(300px, 54vh, 600px);
+        }
+
+        &.is-active {
+            opacity: 1;
+            transform: translateX(calc(var(--scrolling-highlights-spacer) / 4));
+        }
+    }
+
+    .scrolling-highlights__visuals {
+        position: sticky;
+        top: var(--scrolling-highlights-sticky-offset);
+        flex: 0 0 calc(50% - (var(--scrolling-highlights-gap) / 2));
+        max-width: calc(50% - (var(--scrolling-highlights-gap) / 2));
+        width: calc(50% - (var(--scrolling-highlights-gap) / 2));
+        min-height: var(--scrolling-highlights-visual-height);
+    }
+
+    .scrolling-highlights__visual {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        margin: 0;
+        width: 100%;
+        opacity: 0;
+        transform: translateY(calc(var(--scrolling-highlights-spacer) / 2)) scale(.98);
+        transition: opacity .28s ease, transform .28s ease;
+        pointer-events: none;
+
+        &.is-active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+    }
+
+    .scrolling-highlights__image {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        max-height: var(--scrolling-highlights-visual-size);
+        object-fit: contain;
+        object-position: top center;
+        border-radius: var(--radius-md);
+        box-shadow: $box-shadow-sm;
+    }
+
+    .scrolling-highlights__placeholder {
+        width: 100%;
+        min-height: var(--scrolling-highlights-visual-height);
+        border-radius: var(--radius-md);
+        background: var(--scrolling-highlights-visual-background);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrolling-highlights__progress,
+    .scrolling-highlights__item,
+    .scrolling-highlights__visual {
+        transition: none;
+    }
+}

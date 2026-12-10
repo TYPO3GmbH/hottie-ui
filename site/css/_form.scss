@@ -1,0 +1,12 @@
+// TYPO3's form framework puts the help text between label and field and
+// gives the legend of a checkbox or radio group no class
+.form-element {
+    > .form-text {
+        display: block;
+        margin-top: 0;
+        margin-bottom: $form-label-margin-bottom;
+    }
+    > legend {
+        font-size: inherit;
+    }
+}

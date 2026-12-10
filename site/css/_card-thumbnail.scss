@@ -1,0 +1,27 @@
+// Card images with a fixed ratio (card_group, card menus: "thumbnail aspect"), cropped to fill or, with
+// "fit", shown whole; "padding" insets the image. Taken over from typo3_site_package's card.scss.
+[class*="card-thumbnail-aspect-"] .card-img-top {
+    overflow: hidden;
+    picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+[class*="card-thumbnail-aspect-"].card-thumbnail-fit .card-img-top img {
+    object-fit: contain;
+}
+.card-thumbnail-padding .card-img-top {
+    box-sizing: border-box;
+    padding: var(--card-thumbnail-inner-padding, 10%);
+}
+@each $name, $ratio in ("16-9": 16 / 9, "3-2": 3 / 2, "4-3": 4 / 3, "1-1": 1 / 1) {
+    .card-thumbnail-aspect-#{$name} .card-img-top {
+        aspect-ratio: $ratio;
+    }
+}

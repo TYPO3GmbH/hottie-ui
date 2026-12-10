@@ -1,0 +1,92 @@
+// site-typo3 nests frames: an element inside Columns renders its own frame. The Unified UI's frames
+// never nest, so the inner one takes the outer one's width instead of a second container and gutter.
+// It paints no background either: --frame-background is inherited from the outer frame and would
+// cover its background image. An inner element with a colour of its own is a card (hottie_theme).
+.frame .frame {
+    background: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    .frame-container {
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+// The Unified UI's embedded layout reaches every frame below it (descendant selectors), so an element
+// inside an embedded frame's Columns got a second container gutter and box padding on each level. An
+// inner frame that is embedded itself gets no box either: with a colour it is a card (hottie_theme).
+.frame .frame > .frame-group-container {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+    > .frame-group-inner {
+        padding: 0;
+        background: none;
+        border-radius: 0;
+    }
+}
+// An element with a colour inside Columns is a card; hottie_theme writes its background image as the
+// card's first child, with the frame's background image classes.
+.card-has-backgroundimage {
+    position: relative;
+    overflow: hidden;
+    > .card-body {
+        position: relative;
+    }
+}
+// Inside an element the outer frame gives the spacing: stacked inner elements sit one row gutter apart,
+// as the columns beside them.
+.frame .frame + .frame {
+    margin-top: var(--#{$prefix}gutter-y, #{$grid-gutter-width});
+}
+// site-typo3 calls the transparent background 'none', the Unified UI 'default'. Two such frames in a row
+// collapse into one padding, as the Unified UI does for each of its own backgrounds. An embedded one too:
+// transparent, it shows no box of its own, and live collapses it the same way.
+.frame-size-default.frame-background-none.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage) +
+.frame-size-default.frame-background-none.frame-space-before-none:not(.frame-ruler-before):not(.frame-has-backgroundimage) {
+    --frame-outer-spacing-before: calc(-1 * var(--frame-spacing));
+}
+// no_merge_above keeps an element apart from the frame above it, whatever their backgrounds.
+.frame.frame-option-no_merge_above {
+    --frame-outer-spacing-before: 0 !important;
+}
+// Content pages give their elements typo3.com's room: the frame spacing steps up with the viewport from
+// 20px to 90px (typo3_site_package's $frame-inner-spacing-scaling). Two of its steps lie between the
+// Unified UI's breakpoints, so the widths are written out.
+$frame-spacing-content: (
+    0: 1.25rem,
+    576px: 1.5625rem,
+    768px: 2rem,
+    992px: 2.8125rem,
+    1200px: 3.75rem,
+    1400px: 4.6875rem,
+    1600px: 5.625rem,
+);
+// An element inside Columns spaces its header like typo3.com's content containers: by the column gap up
+// to 1200px, then by half the page's frame spacing. Its own padding stays 0 (see above).
+$frame-spacing-nested: (
+    0: 1.25rem,
+    576px: 1.5rem,
+    768px: 1.75rem,
+    992px: 2rem,
+    1200px: 1.875rem,
+    1400px: 2.34375rem,
+    1600px: 2.8125rem,
+);
+@mixin frame-spacing-steps($steps) {
+    @each $width, $spacing in $steps {
+        @if $width == 0 {
+            --frame-spacing: #{$spacing};
+        } @else {
+            @media (min-width: $width) {
+                --frame-spacing: #{$spacing};
+            }
+        }
+    }
+}
+.type-fluid .frame-size-default {
+    @include frame-spacing-steps($frame-spacing-content);
+}
+.type-fluid .frame .frame-size-default {
+    @include frame-spacing-steps($frame-spacing-nested);
+}

@@ -1,0 +1,8 @@
+Copyright (c) T3G GmbH. All rights reserved.
+
+This software and associated documentation are proprietary to T3G GmbH. No part of this repository
+may be used, copied, modified, merged, published, distributed, sublicensed, or sold outside T3G GmbH
+and its authorized properties without prior written permission.
+
+This is a private package distributed via a private registry (see docs/DISTRIBUTION.md), not an
+open-source release. See THIRD-PARTY.md for the licenses of third-party assets bundled with it.

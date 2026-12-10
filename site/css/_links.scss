@@ -1,0 +1,50 @@
+// The RTE link styles site-typo3 offers: an icon after the link in its text color, as on typo3.com
+// (bootstrap_package's .link-* box with typo3_site_package's masks). The Unified UI has none.
+$site-link-icons: (
+    'arrow': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 9h7.3v2c0 .4.5.6.8.4l3.7-3c.2-.2.2-.6 0-.8l-3.7-3c-.3-.2-.8 0-.8.4v2H2v2z'/></svg>",
+    'chevron': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M9.586 8L6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z'/></svg>",
+    'external': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M10.05 8.657l-.707-.707L14.293 3l.706.707z'/><path d='M13 8.536V12H3V5h6.464l1-1H2.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V7.535l-1 1.001zM15.573 6.573l-4.146-4.146A.25.25 0 0 1 11.604 2h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177z'/></svg>",
+    'mail': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 7h6v1H5zM5 5h6v1H5z'/><path d='M13 4.6V3h-2.2L8 1 5.2 3H3v1.6L1 6v8.5c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V6l-2-1.4zM8 2.2l1.1.8H6.9L8 2.2zM12 4v4.1l-1.2.9H5.2L4 8.1V4h8zm-2.6 6L8 11l-1.4-1h2.8zM2 6.5l1-.7v1.6l-1-.7v-.2zm0 1.4l3.5 2.5L2 14V7.9zM3.4 14l2.9-2.9L8 12.2 9.6 11l3 3H3.4zM14 14l-3.5-3.5L14 7.9V14zm0-7.3l-1 .7V5.8l1 .7v.2z'/></svg>",
+);
+@each $name, $svg in $site-link-icons {
+    // A plain inline box joined to the last word, so a wrapped label keeps the icon behind it.
+    .link-#{$name} {
+        &::after {
+            content: '\2060';
+            margin-left: .15em;
+            padding-left: 1em;
+            background-color: currentcolor;
+            mask: url("data:image/svg+xml,#{$svg}") center / 1em no-repeat;
+        }
+    }
+}
+
+// The Unified UI underlines text links only in paragraphs (modules/_text.scss). RTE tables carry
+// links too, so a cell link gets the same underline.
+.page-main :is(td, th) a:not(.btn) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--bs-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    font-weight: var(--weight-medium);
+    transition: all .1s ease-in;
+    &:hover,
+    &:focus {
+        text-decoration-color: currentColor;
+    }
+}
+
+// A linked element header (header_link) is underlined like a text link, as on typo3.com, so it reads as a
+// link; on a coloured frame or card in that background's link decoration colour. Bundle candidate.
+.page-main :is(.element-header, .element-subheader) a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--frame-link-decoration-color, var(--bs-primary));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: all .1s ease-in;
+    &:hover,
+    &:focus {
+        text-decoration-color: currentColor;
+    }
+}

@@ -1,0 +1,54 @@
+// Employees (EXT:content's content_employees, e.g. "Contact Our Team" on typo3.com): cards side by side in
+// one to four columns, the compact layout with a round avatar beside the name. Taken over from
+// typo3_site_package's card.scss with the Unified UI's grid gap.
+.employees-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $card-group-margin;
+    @include media-breakpoint-up(sm) {
+        &.employees-grid-columns-3,
+        &.employees-grid-columns-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @include media-breakpoint-up(md) {
+        &.employees-grid-columns-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @include media-breakpoint-up(lg) {
+        &.employees-grid-columns-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        &.employees-grid-columns-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+}
+.employees-grid-item {
+    min-width: 0;
+    > .card {
+        height: 100%;
+        margin: 0;
+    }
+    .card-img-top img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+.employee-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.employee-avatar {
+    flex: 0 0 auto;
+    width: clamp(4.5rem, 22vw, 6.25rem);
+}
+.employee-avatar-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}

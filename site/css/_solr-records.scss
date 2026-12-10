@@ -1,0 +1,208 @@
+// site-typo3's Solr Records element (news.typo3.com home): blog posts, events, partners and case
+// studies as a card grid, as on live. Cards keep the Unified UI card. The "flat" variant drops the
+// card box and puts a line between the posts; with "image left" the image sits beside the text
+// (user decision 2026-12-08: layout and meta line like live).
+.solr-documents {
+    .solr-document {
+        min-width: 0;
+    }
+    .solr-document-image {
+        display: block;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        background-color: $gray-100;
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .solr-document-image--event,
+    .solr-document-image--partner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: $spacer * 1.5;
+        img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+    .solr-document-image--event img {
+        max-width: 240px;
+        max-height: 160px;
+    }
+    .solr-document-image--partner {
+        border-bottom: $border-width solid $gray-200;
+        background-color: $white;
+        img {
+            max-width: 220px;
+            max-height: 50px;
+        }
+    }
+    .solr-document-image--case-study {
+        position: relative;
+        &::after {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            content: '';
+            background: rgba($black, .68);
+            pointer-events: none;
+        }
+        .logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            width: 70%;
+            height: auto;
+            max-height: 50%;
+            object-fit: contain;
+            transform: translate(-50%, -50%);
+        }
+    }
+    .solr-document-header {
+        margin-bottom: $spacer * .5;
+    }
+    .solr-document-categories,
+    .solr-document-meta,
+    .solr-document-abstract {
+        margin-bottom: $spacer * .75;
+    }
+    .postmetagroup__list {
+        display: inline;
+        padding: 0;
+        list-style: none;
+        li {
+            display: inline;
+        }
+    }
+    // Author and date in one line, each with its 24px prefix: avatar or icon.
+    .solr-document-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 $spacer;
+        // the author list too, so names sit on the date's line instead of the list's text baseline
+        .postmetagroup__list,
+        li {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 $spacer;
+        }
+    }
+    .postmetagroup__listitem {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacer * .375;
+    }
+    .postmetagroup__listprefix {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        line-height: 1;
+        // The icon CSS places a bare .icon-markup absolutely, for an .icon box this prefix is not.
+        .icon-markup,
+        svg {
+            position: static;
+            display: block;
+            width: .875rem;
+            height: .875rem;
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+    .solr-document-partner-types {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacer * .5;
+    }
+}
+
+@each $ratio, $value in ('16-9': 16 / 9, '3-2': 3 / 2, '4-3': 4 / 3, '1-1': 1) {
+    .solr-documents.card-thumbnail-aspect-#{$ratio} .solr-document-image {
+        aspect-ratio: $value;
+    }
+}
+
+.solr-documents.solr-documents-flat {
+    // stylelint-disable-next-line declaration-no-important -- the card group sets its bottom margin with !important
+    margin: 0 !important;
+    // One post under the other with a line between, without the card grid's gutters.
+    .solr-document {
+        padding: $spacer * 1.5 0 0;
+        border-top: $border-width solid $gray-200;
+        &:first-child {
+            padding-top: 0;
+            border-top: 0;
+        }
+        &:not(:last-child) {
+            margin-bottom: $spacer * 1.5;
+        }
+        > .card {
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+            color: inherit;
+        }
+        .card-body,
+        .card-footer {
+            background: transparent;
+        }
+        // holds only the visually hidden link
+        .card-footer {
+            padding: 0;
+        }
+        .card-img-top {
+            border-radius: $card-border-radius;
+        }
+    }
+    &:not(.solr-documents-no-image) .card-body {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+.solr-documents.solr-documents-image-left:not(.solr-documents-no-image) .solr-document {
+    @include media-breakpoint-up(sm) {
+        > .card {
+            display: grid;
+            grid-template-columns: 35% 1fr;
+            grid-template-areas:
+                'image body'
+                'image footer';
+        }
+        .card-img-top {
+            grid-area: image;
+            align-self: start;
+            min-width: 0;
+        }
+        .card-body {
+            grid-area: body;
+            padding-right: var(--bs-card-spacer-x);
+            padding-left: var(--bs-card-spacer-x);
+        }
+        .card-footer {
+            grid-area: footer;
+        }
+        .solr-document-image--partner {
+            border-right: $border-width solid $gray-200;
+            border-bottom: 0;
+        }
+    }
+}

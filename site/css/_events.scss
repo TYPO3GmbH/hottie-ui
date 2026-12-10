@@ -1,0 +1,95 @@
+// Event list of EXT:sf_event_mgt (news.typo3.com/events): one card per event in a column, grouped by
+// month. From md the logo stands in a grey box on the left and "Read more" on the right, as on
+// typo3.com. The card is a .card-linked; date and certification are Unified UI badges.
+.events-list-month + .events-list-month {
+    margin-top: var(--space-8);
+}
+.events-list-month__headline {
+    margin-bottom: var(--space-4);
+}
+.events-list-month__items,
+.events-list--rows {
+    display: grid;
+    gap: $card-group-margin;
+}
+.event-row {
+    overflow: hidden;
+    margin-bottom: 0;
+    @include media-breakpoint-up(md) {
+        flex-direction: row;
+    }
+}
+.event-row-media {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: var(--space-6);
+    background: var(--bs-lighter);
+    @include media-breakpoint-up(md) {
+        flex-basis: 280px;
+        min-height: 0;
+    }
+}
+.event-row-image {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    max-height: 160px;
+    object-fit: contain;
+}
+.event-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    @include media-breakpoint-up(md) {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-8);
+    }
+    .btn {
+        align-self: flex-start;
+        flex-shrink: 0;
+        @include media-breakpoint-up(md) {
+            align-self: center;
+            margin-left: auto;
+        }
+    }
+}
+.event-row-main {
+    flex-grow: 1;
+    min-width: 0;
+    .card-subtitle {
+        margin-bottom: var(--space-3);
+    }
+    // The title keeps its h3 size, as on typo3.com, not the smaller size of a card title
+    h3 {
+        margin-bottom: var(--space-3);
+    }
+}
+.event-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    .badge {
+        display: inline-flex;
+        gap: var(--space-1-5);
+        align-items: center;
+    }
+    .badge img {
+        width: 1.25em;
+        height: auto;
+    }
+}
+// "Meet TYPO3 at" above the title: an eyebrow in the brand colour, as on typo3.com
+.event-feature-label {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--bs-primary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+}

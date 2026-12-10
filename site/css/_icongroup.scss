@@ -1,0 +1,54 @@
+// The icon colors and sizes site-typo3's Icon Group offers on top of the Unified UI's .icongroup.
+// A soft color takes its accent: the background tint itself would vanish on white.
+// Without a color the icon takes the text color, as on typo3.com (user decision 2026-12-04).
+.icongroup {
+    --icongroup-icon-color: currentColor;
+}
+$icongroup-icon-colors: (
+    'orange': $primary,
+    'darker': $darker,
+    'white': $white,
+);
+@each $name, $settings in $background-colors-strong {
+    $icongroup-icon-colors: map-merge($icongroup-icon-colors, ($name: map-get($settings, 'color')));
+}
+@each $name, $settings in $background-colors-soft {
+    $icongroup-icon-colors: map-merge($icongroup-icon-colors, ($name: map-get($settings, 'accent')));
+}
+@each $name, $color in $icongroup-icon-colors {
+    .icongroup-item-icon-color-#{$name} {
+        --icongroup-icon-color: #{$color};
+    }
+}
+.icongroup-item-icon-size-medium {
+    --icongroup-icon-size: 80px;
+}
+.icongroup-item-icon-size-large {
+    --icongroup-icon-size: 120px;
+}
+// bk2k:icon writes width="16" on the svg; it fills the icon's box. Some icons of site-typo3's set reach
+// past their viewBox (the lock 32 units above it), so the svg draws beyond its box instead of cutting
+// them off, as live does.
+.icongroup-item-icon svg,
+.icon-markup svg {
+    overflow: visible;
+}
+.icongroup-item-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+// On content pages the item's title is small beside its icon, 1.25 times the fluid body size, with its
+// text right below it in the light weight, as on typo3.com (user decision 2026-12-07).
+.type-fluid {
+    .icongroup-item-text-header {
+        font-size: 1.25em;
+        line-height: 1.2;
+        margin-bottom: 0;
+    }
+    .icongroup-item-text-subheader {
+        font-size: 1em;
+        font-weight: 300;
+        margin-bottom: 0;
+    }
+}

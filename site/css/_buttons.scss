@@ -1,0 +1,57 @@
+// site-typo3's Buttons element: a row or a column of .btn; EXT:partner_login's Login/Register row too.
+.buttons-group,
+.login_ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacer * .75;
+    .btn {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+}
+.buttons-horizontal {
+    &.buttons-center {
+        justify-content: center;
+    }
+    &.buttons-right {
+        justify-content: flex-end;
+    }
+}
+.buttons-vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    &.buttons-center {
+        align-items: center;
+    }
+    &.buttons-right {
+        align-items: flex-end;
+    }
+    &.buttons-block {
+        align-items: stretch;
+    }
+}
+
+// A long label wraps beside its icon: the lines start at the icon instead of centring away from it.
+.btn > .btn-text {
+    min-width: 0;
+    text-align: start;
+}
+
+// A button with only an icon is a circle like live: a fixed 42px box, since .btn pads top and bottom unequally.
+.btn.btn-icon-only {
+    --#{$prefix}btn-border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 0;
+}
+
+// A softer border for the default button (user decision 2026-12-07, bundle candidate): black at 15%,
+// 45% under the pointer, so it fits white, grey and soft grounds alike. Frames that bring their own
+// button colours keep them.
+.btn-default {
+    --#{$prefix}btn-border-color: var(--frame-secondary-button-border-color, #{rgba($black, .15)});
+    --#{$prefix}btn-hover-border-color: var(--frame-secondary-button-hover-border-color, #{rgba($black, .45)});
+}

@@ -1,0 +1,18 @@
+// site-typo3's content:icon ViewHelper writes only .icon-markup, which the icon CSS positions absolutely
+// inside an .icon. Its templates wrap it in .btn-icon (buttons) instead, so .btn-icon takes .icon's box.
+.btn-icon {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.125em;
+    .btn:not(.btn-link) > & {
+        top: calc(var(--btn-text-shift) * -1px);
+    }
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+}

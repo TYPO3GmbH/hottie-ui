@@ -1,0 +1,82 @@
+// TYPO3's Text & media; the Unified UI has no image grid. hottie_theme writes text
+// and gallery in reading order, so the CSS never reorders them.
+.textmedia {
+    display: grid;
+    gap: var(--space-6);
+    @include media-breakpoint-up(md) {
+        &.textmedia-left,
+        &.textmedia-right {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-8);
+            align-items: start;
+            // Text placed beside media that is not there: it takes the full width.
+            > :only-child {
+                grid-column: 1 / -1;
+            }
+        }
+        &.textmedia-center {
+            align-items: center;
+        }
+    }
+}
+.textmedia-text {
+    min-width: 0;
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+// At most two columns on narrow screens, so no image gets too small to tap. Five and six columns
+// hold logos on typo3.com: two, then three, then all, as live.
+.textmedia-gallery {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    &.textmedia-gallery-5,
+    &.textmedia-gallery-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-up(sm) {
+        &.textmedia-gallery-2,
+        &.textmedia-gallery-3,
+        &.textmedia-gallery-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        &.textmedia-gallery-5,
+        &.textmedia-gallery-6 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+    @include media-breakpoint-up(md) {
+        @each $cols in (3, 4, 5, 6) {
+            &.textmedia-gallery-#{$cols} {
+                grid-template-columns: repeat($cols, minmax(0, 1fr));
+            }
+        }
+    }
+}
+.textmedia-figure {
+    margin: 0;
+    img,
+    video,
+    iframe {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-inline: auto;
+        border-radius: var(--radius-md);
+    }
+    iframe {
+        aspect-ratio: 16 / 9;
+    }
+    // An image never grows past its own width: a small logo keeps its size, centred, as on typo3.com.
+    img {
+        width: auto;
+        max-width: 100%;
+    }
+    figcaption {
+        margin-top: var(--space-2);
+        color: var(--text-muted);
+        font-size: var(--text-sm);
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "name": "t3g/hottie-ui",
+    "description": "The TYPO3 GmbH look as one build: the Unified UI of t3g/symfony-template-bundle, plus what site-typo3 needs on top. Consumers serve its dist/.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {}
+}

@@ -1,0 +1,268 @@
+// A main menu item of site-typo3 may carry a teaser (image and text) beside its dropdown
+// items; the Unified UI's dropdown has none. The menu keeps the Unified UI's items and only
+// widens by the teaser's column.
+.dropdown-menu-teaser {
+    @include media-breakpoint-up(lg) {
+        &.show {
+            display: flex;
+        }
+        max-width: none;
+        gap: var(--space-4);
+        .dropdown-menu-items {
+            width: 248px;
+            flex: none;
+        }
+    }
+}
+.dropdown-teaser {
+    display: none;
+    width: 240px;
+    padding: var(--space-2);
+    border-left: 1px solid var(--bs-border-color);
+    font-size: var(--bs-dropdown-font-size);
+    @include media-breakpoint-up(lg) {
+        display: block;
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-sm);
+        margin-bottom: var(--space-2);
+    }
+}
+// The teaser's text comes from the RTE, often with a heading; it stays at the size of the menu.
+.dropdown-teaser-text {
+    :is(h1, h2, h3, h4, h5, h6) {
+        font-size: 1rem;
+        font-weight: $font-weight-bold;
+        margin-bottom: var(--space-1);
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+// Main menu variants (site/js/navbar.js): .navbar-dropdown-click and .navbar-flyout open an item's menu
+// with the arrow beside it, as on typo3.com; the Unified UI's own dropdowns open on hover.
+.navbar-mainnavigation .nav-item.dropdown:has(> .nav-dropdown-toggle) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    // Collapsed, the item takes the line, the arrow replaces the Unified UI's chevron, the menu goes below.
+    @include media-breakpoint-down(lg) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        > .nav-link::after {
+            display: none;
+        }
+        // The Unified UI draws the line on the link; it runs on under the arrow.
+        > .nav-dropdown-toggle {
+            align-self: stretch;
+            margin-left: 0;
+            border-top: var(--bs-border-width) solid rgba(0, 0, 0, .1);
+            border-radius: 0;
+        }
+        > .dropdown-menu {
+            grid-column: 1 / -1;
+        }
+    }
+}
+// Collapsed, the Unified UI stacks the call-to-action buttons without space. They stand side by side
+// as close as the actions of a hero, --space-3, apart from the list above.
+.navbar-mainnavigation .navbar-nav:has(> .nav-item > .btn) {
+    @include media-breakpoint-down(lg) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        margin-bottom: var(--space-2);
+        > .nav-item,
+        > .nav-item:has(> .btn) + .nav-item:has(> .btn) {
+            margin-left: 0;
+            > .btn {
+                margin-left: 0;
+            }
+        }
+    }
+}
+.nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1);
+    margin-left: var(--space-0);
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--bs-border-radius);
+    svg {
+        transition: transform .15s ease-in-out;
+    }
+    &[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+    &:focus-visible {
+        outline: 2px solid $primary;
+    }
+}
+
+// The flyout: the open item's pages over the full width under the navbar, two columns with their
+// subtitles, the item's teaser beside them, as typo3.com's main menu.
+.flyout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+.flyout-title {
+    display: none;
+    margin-bottom: var(--space-4);
+    font-weight: $font-weight-bold;
+}
+.flyout-items {
+    display: grid;
+    gap: var(--space-3) var(--space-8);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.flyout-divider {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--bs-border-color);
+}
+.flyout-item {
+    display: flex;
+    flex-direction: column;
+    color: var(--bs-body-color);
+    text-decoration: none;
+    &:hover .flyout-item-title,
+    &.active .flyout-item-title {
+        text-decoration: underline;
+    }
+}
+.flyout-item-title {
+    font-size: 1.125rem;
+    line-height: 1.25;
+}
+.flyout-item-subtitle {
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+}
+.flyout-teaser {
+    // Its own width decides: too narrow for image and text side by side, the image goes under the text.
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--bs-border-color);
+    // The image, bare or in its link.
+    > :first-child:not(:last-child) {
+        flex: none;
+        align-self: flex-start;
+        max-width: min(250px, 100%);
+    }
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid var(--bs-border-color);
+        border-radius: var(--bs-border-radius-lg);
+    }
+    > :last-child {
+        flex: 1 1 0;
+        min-width: 0;
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+@container (max-width: 30rem) {
+    .flyout-teaser {
+        > :first-child:not(:last-child) {
+            order: 1;
+        }
+        > :last-child {
+            flex-basis: 100%;
+        }
+    }
+}
+.navbar-flyout .flyout-menu {
+    max-width: none;
+    padding: var(--space-4) 0;
+    border: 0;
+    > .container {
+        padding: 0;
+    }
+}
+@include media-breakpoint-up(lg) {
+    .navbar-flyout {
+        .nav-flyout {
+            position: static;
+        }
+        .flyout-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            width: auto;
+            max-width: none;
+            padding: var(--space-10) 0;
+            margin: 0;
+            border-top: 1px solid var(--bs-border-color);
+            border-radius: 0;
+            box-shadow: $box-shadow-sm;
+            > .container {
+                padding-right: var(--bs-gutter-x, .75rem);
+                padding-left: var(--bs-gutter-x, .75rem);
+            }
+        }
+    }
+    .flyout {
+        flex-direction: row;
+    }
+    .flyout-nav {
+        flex-grow: 1;
+    }
+    .flyout-title {
+        display: block;
+    }
+    .flyout-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .flyout-teaser {
+        // A size container has no width from its content: it takes its share of the row.
+        flex: 0 1 600px;
+        max-width: 600px;
+        padding-top: 0;
+        padding-left: var(--space-8);
+        border-top: 0;
+        border-left: 1px solid var(--bs-border-color);
+    }
+}
+// navbar-fit.js copies an item's menu into "More": there a flyout is a plain list.
+.navbar-more {
+    .flyout {
+        display: block;
+    }
+    .flyout-menu > .container,
+    .dropdown-menu > .container {
+        padding: 0;
+    }
+    .flyout-title,
+    .flyout-teaser,
+    .flyout-item-subtitle {
+        display: none;
+    }
+    .flyout-items {
+        display: block;
+    }
+    .flyout-item {
+        padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);
+        &:hover {
+            background-color: var(--bs-dropdown-link-hover-bg);
+        }
+    }
+    .flyout-item-title {
+        font-size: inherit;
+    }
+}

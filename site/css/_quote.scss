@@ -1,0 +1,18 @@
+// The quote element as typo3.com shows it: a bar on the left, the quote one step larger and the
+// source small below it after a dash. The Unified UI styles blockquote only as text.
+.frame-type-quote blockquote {
+    margin: 0;
+    padding: var(--space-5) var(--space-6);
+    border-left: 4px solid var(--bs-border-color-translucent);
+    font-size: $blockquote-font-size;
+    > :last-child {
+        margin-bottom: 0;
+    }
+    footer {
+        margin-top: calc(var(--space-2) * -1);
+        font-size: var(--text-base);
+        &::before {
+            content: '\2014\00a0';
+        }
+    }
+}

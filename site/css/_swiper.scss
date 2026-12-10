@@ -1,0 +1,138 @@
+// Sliders built with Swiper (typo3_site_package's swiper.js, used for case studies, events and logos):
+// slides flush with the content and one gutter apart (Swiper's spaceBetween), of equal height, arrows
+// below at both ends of the dots, all in the link colour of the frame they sit on, as on typo3.com.
+$swiper-gutter: 1.5rem;
+$swiper-arrow-prev: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'><path d='M71 303C61.6 312.4 61.6 327.6 71 336.9L239 505C248.4 514.4 263.6 514.4 272.9 505C282.2 495.6 282.3 480.4 272.9 471.1L145.9 344L552 344C565.3 344 576 333.3 576 320C576 306.7 565.3 296 552 296L145.9 296L273 169C282.4 159.6 282.4 144.4 273 135.1C263.6 125.8 248.4 125.7 239.1 135.1L71 303z'/></svg>");
+$swiper-arrow-next: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'><path d='M569 337C578.4 327.6 578.4 312.4 569 303.1L401 135C391.6 125.6 376.4 125.6 367.1 135C357.8 144.4 357.7 159.6 367.1 168.9L494.1 295.9L88 295.9C74.7 295.9 64 306.6 64 319.9C64 333.2 74.7 343.9 88 343.9L494.1 343.9L367.1 470.9C357.7 480.3 357.7 495.5 367.1 504.8C376.5 514.1 391.7 514.2 401 504.8L569 337z'/></svg>");
+
+.swiper-container {
+    position: relative;
+    --swiper-theme-color: var(--frame-link-color, var(--bs-body-color));
+    --swiper-navigation-color: var(--frame-link-color, var(--bs-body-color));
+    --swiper-pagination-color: var(--frame-link-color, var(--bs-body-color));
+    --swiper-pagination-bullet-inactive-color: var(--frame-link-color, var(--bs-body-color));
+    --swiper-navigation-size: 2rem;
+    --swiper-pagination-bullet-width: 8px;
+    --swiper-pagination-bullet-height: 8px;
+    --swiper-pagination-bullet-horizontal-gap: 3px;
+    @include media-breakpoint-up(lg) {
+        --swiper-navigation-size: 3rem;
+        --swiper-pagination-bullet-width: 10px;
+        --swiper-pagination-bullet-height: 10px;
+        --swiper-pagination-bullet-horizontal-gap: 4px;
+    }
+    .swiper {
+        padding-bottom: 20px;
+    }
+    .swiper-slide {
+        height: auto;
+        align-self: stretch;
+    }
+    // Swiper fixes the height before lazy images load; the tallest slide sets it instead, as live
+    .swiper-autoheight .swiper-wrapper {
+        align-items: stretch;
+        height: auto !important;
+    }
+    .swiper-pagination {
+        position: relative;
+        bottom: auto !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--swiper-navigation-size);
+        margin-top: var(--space-2);
+    }
+}
+.swiper-slide-inner {
+    position: relative;
+    height: 100%;
+}
+// A slider without data-swiper-space-between gets its gutter from the slides; the slider reaches half a
+// gutter past the content on both sides, so the outer slides still sit flush.
+.swiper-container:not([data-swiper-space-between]) {
+    .swiper {
+        margin-inline: ($swiper-gutter * -.5);
+    }
+    .swiper-slide-inner {
+        margin-inline: ($swiper-gutter * .5);
+    }
+}
+// A card fills its slide, so the cards of a slider are as high as the highest
+.swiper-slide-inner > .card {
+    height: 100%;
+}
+.swiper-container .swiper-button-prev,
+.swiper-container .swiper-button-next {
+    top: auto;
+    bottom: 0;
+    width: var(--swiper-navigation-size);
+    height: var(--swiper-navigation-size);
+    margin-top: 0;
+    opacity: .5;
+    background: var(--swiper-navigation-color);
+    mask: $swiper-arrow-prev center / 60% no-repeat;
+    &:hover,
+    &:focus {
+        opacity: 1;
+    }
+    &::after {
+        display: none;
+    }
+}
+.swiper-container .swiper-button-prev {
+    left: 0;
+}
+.swiper-container .swiper-button-next {
+    right: 0;
+    mask-image: $swiper-arrow-next;
+}
+.swiper-button-disabled {
+    opacity: .15 !important;
+}
+
+// The case study screenshots are a Bootstrap carousel: rounded images, arrows and dots below them like
+// the sliders above and like live.
+.casestudy-carousel {
+    padding-bottom: var(--space-10);
+    // Never wider than the image itself, centred
+    .carousel-item img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        margin-inline: auto;
+        border-radius: var(--radius-lg);
+    }
+    .carousel-control-prev,
+    .carousel-control-next {
+        top: auto;
+        bottom: 0;
+        width: 2rem;
+        height: 2rem;
+        opacity: 1;
+    }
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        background: var(--swiper-navigation-color, var(--frame-link-color, currentColor));
+        mask: $swiper-arrow-prev center / 100% no-repeat;
+    }
+    .carousel-control-next-icon {
+        mask-image: $swiper-arrow-next;
+    }
+    .carousel-indicators {
+        bottom: 0;
+        align-items: center;
+        height: 2rem;
+        margin-bottom: 0;
+        [data-bs-target] {
+            width: 10px;
+            height: 10px;
+            margin-inline: 4px;
+            border: 0;
+            border-radius: 50%;
+            background-color: var(--frame-link-color, currentColor);
+        }
+    }
+}

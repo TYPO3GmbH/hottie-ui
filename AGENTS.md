@@ -1,0 +1,44 @@
+# AGENTS.md
+
+Working rules for any coding agent in this repo. `CLAUDE.md` imports this file.
+
+**hottie-ui builds the TYPO3 GmbH look as one dist.** It is the source of the Unified UI, which
+came from `t3g/symfony-template-bundle` (last taken over from its master at c6ef4b70 on
+2026-12-10, since then edited here only), plus what `site-typo3` needs on top. Two consumers load the dist: the bundle from version 8, and the TYPO3
+extension `hottie_theme` (`site-typo3`, branch `task/hottie-theme`). The look changes here, in one
+place.
+
+## Layout
+
+| Path                                                      | What it is                                                                       | Who edits it                                             |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
+| `site/`                                                   | additions for content `site-typo3` renders and the Unified UI does not style yet | us                                                       |
+| `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
+| `docs/`                                                   | the integration guide and the site-typo3 content inventory                       | us                                                       |
+
+## Rules
+
+- **The Unified UI is the target.** Never re-implement or re-measure what it has. A visual question
+  is answered by its styleguide, which stays in the bundle and shows this dist:
+  https://symfony-template-bundle.ddev.site/styleguide/
+- **`assets/` is the Unified UI and lives here.** A change to it is made here, not in the bundle.
+  What every consumer needs goes to `assets/`; what only site-typo3 content needs goes to `site/`.
+- **Additions only in `site/`**, and only for content `site-typo3` renders that the Unified UI does
+  not style (`docs/inventory/site-typo3-content-usage.md`). Use the Unified UI's tokens, variables
+  and mixins; reuse its class names where its markup already fits.
+- **The reference checkouts are read-only**: the bundle and `site-typo3`, checked out beside this
+  repository (`../symfony-template-bundle`: never switch its branch; fast-forward only).
+- **`dist/` is the bundle's look**: the bundle loads it from version 8.3 on, so a change to
+  `assets/` is checked in the bundle's styleguide as well.
+- **`dist/` is committed**, because Composer consumers install it: rebuild and commit it together
+  with the source change that produced it. Never edit it by hand.
+- Commit as you go, small and thematic: `<scope>: <sentence>`. Code, comments, commits and docs in
+  English; replies to the user in German. No em dashes.
+
+## Commands
+
+```
+npm install
+npm run build            # dist/: app.css, app.js, navbar.js, webfont.css, site.css, fonts, icons, images
+```

@@ -1,0 +1,570 @@
+// site-typo3's blog sidebar: contents, share buttons and newsletter, spaced like live.
+.blogpage-meta-column {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--type-fluid-spacer) * 2);
+}
+
+// The Unified UI's .toc as a black card with lines between the links, like live. Bundle candidate.
+.toc-darker {
+    --panel-bg: #{$black};
+    --panel-border-color: #{$black};
+    display: flex;
+    flex-direction: column;
+    gap: var(--type-fluid-spacer);
+    padding: var(--type-fluid-spacer);
+    color: $white;
+    // The sidebar column itself is sticky: the card does not scroll on its own like the Unified UI's .toc
+    position: static;
+    max-height: none;
+    overflow: visible;
+    > h2 {
+        margin: 0;
+    }
+    .toc-list {
+        gap: 0;
+    }
+    li + li {
+        border-top: 1px solid mix($white, $black, 29%);
+    }
+    .toc-link,
+    .toc-link[aria-current]:not([aria-current="false"]) {
+        padding: .25rem 0;
+        border-radius: 0;
+        background: none;
+        color: inherit;
+        font-size: inherit;
+        font-weight: $font-weight-medium;
+        line-height: inherit;
+        opacity: .6;
+    }
+    // The section in view and the link under the pointer stand out, like live
+    .toc-link[aria-current]:not([aria-current="false"]),
+    .toc-link:hover {
+        opacity: 1;
+    }
+}
+
+// The newsletter logo 200px wide, with room above the text, like live
+.blogpage-newsletter__logo {
+    max-width: 200px;
+    margin-bottom: var(--type-fluid-spacer);
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.blogpage-socials-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacer * .75;
+}
+
+// Overview pages (authors, categories, tags, archive) have no sidebar, like live; the list takes the row.
+.columns:has(> .blogcontainer-main :is(.bloglist--authors, .bloglist--categories, .bloglist--tags, .bloglist--archive)) {
+    > .blogcontainer-sidebar {
+        display: none;
+    }
+    > .blogcontainer-main {
+        width: 100%;
+    }
+}
+// The other overviews (archive, authors, categories): one card per entry in a grid, two columns from md,
+// three from xl (archive: two), as on live. Taken over from typo3_site_package's blog.scss with the
+// Unified UI's panel look; the archive years list their months with lines and muted counts.
+.bloglist:not(.bloglist--tags) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bs-card-group-margin, 20px);
+    margin-bottom: calc($spacer-responsive * 2);
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-up(xl) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        &.bloglist--archive {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    > .bloglist__item {
+        display: flex;
+        flex-direction: column;
+        gap: calc($spacer-responsive / 2);
+        min-width: 0;
+        margin: 0;
+        padding: $spacer-responsive;
+        background: var(--panel-bg);
+        border: var(--panel-border-width) solid var(--panel-border-color);
+        border-radius: var(--panel-radius);
+        box-shadow: var(--panel-shadow);
+    }
+    .bloglist__title {
+        margin: 0;
+        font-size: map-get($type-fluid-sizes, 3);
+        a {
+            color: inherit;
+            text-decoration: none;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+    .bloglist__description {
+        margin: 0;
+        color: var(--text-muted);
+    }
+    .bloglist__content,
+    .bloglist__link {
+        margin-top: auto;
+    }
+    .bloglist__link {
+        align-self: flex-start;
+    }
+}
+.bloglinklist {
+    display: grid;
+    gap: calc($spacer-responsive / 4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.bloglinklist__item {
+    margin: 0;
+}
+.bloglinklist__itemlink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-top: var(--panel-border-width) solid var(--panel-border-color);
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+        text-decoration: underline;
+    }
+}
+.bloglinklist__itemcount {
+    color: var(--text-muted);
+}
+
+// The tag overview: the tags as buttons side by side (hottie_theme writes them as .btn-default).
+.bloglist--tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2-5);
+    > .bloglist__item {
+        margin: 0;
+    }
+    .bloglist__title {
+        margin: 0;
+        font-size: inherit;
+    }
+}
+
+// Blog post lists (EXT:blog's postlist: category pages, recent posts, blog lists): two columns from lg,
+// from xl a 11rem image left of category, title, author and text, lines between the posts, 3:2 images,
+// meta lines in the muted colour. Taken over from typo3_site_package's blog.scss with the Unified UI's
+// muted text, line and radius and the fluid type sizes.
+.postlist__postcategory,
+.postlist__posttag,
+.post_authorAndDate {
+    --frame-link-color: var(--text-muted);
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+
+    li {
+        display: flex;
+    }
+
+    &,
+    a {
+        color: var(--frame-link-color);
+        text-decoration: none;
+    }
+
+    a {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+// Inside the blog (list and post pages) posts stack, image on top
+:is(.blogcontainer-main, .blogcontainer-sidebar) {
+    --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
+    .postlist {
+        > .postlist__post {
+            .postlist__featuredimage {
+                margin-bottom: var(--postlist-spacer);
+            }
+
+            @include media-breakpoint-up(xl) {
+                &.postlist__post {
+                    grid-template-columns: 1fr;
+                    grid-template-areas:
+                        "img"
+                        "category"
+                        "title"
+                        "author"
+                        "desc";
+                }
+            }
+        }
+
+        &.postlist--recent:not(.postlist--security) {
+            > .postlist__post:not(:first-child) {
+                @include media-breakpoint-up(lg) {
+                    grid-template-columns: 1fr;
+                    grid-template-areas:
+                        "img"
+                        "category"
+                        "title"
+                        "author"
+                        "desc";
+                }
+            }
+        }
+    }
+}
+
+.postlist {
+    --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
+    // base grid
+    display: grid;
+    gap: calc(var(--postlist-spacer) * 2);
+    grid-template-columns: 1fr;
+
+    $divider-color: var(--postlist-divider, var(--line-subtle, #{$border-color}));
+
+    @include media-breakpoint-up(lg) {
+        // two columns overall; first 4 arranged manually
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row dense;
+        align-items: start;
+
+        // pagination full width
+        .blogpagination { grid-column: 1 / -1; }
+    }
+
+    .postlist__posttitle {
+        margin-bottom: calc(var(--postlist-spacer) / 2);
+        a {
+            text-decoration: none;
+        }
+    }
+    .postlist__featuredimage {
+        img {
+            border-radius: var(--radius-md);
+        }
+    }
+
+    > .postlist__post {
+        margin: 0;
+        border-top: 1px solid $divider-color;
+        padding-top: calc(var(--postlist-spacer) * 2);
+
+        @include media-breakpoint-up(xl) {
+            &.postlist__post {
+                display: grid;
+                grid-template-columns: 11rem 1fr;
+                column-gap: var(--postlist-spacer);
+                grid-template-areas:
+                    "img category"
+                    "img title"
+                    "img author"
+                    "img desc";
+                align-items: start;
+            }
+        }
+
+        // map elements into areas
+        .postlist__postcategory { grid-area: category; }
+        .postlist__featuredimage { grid-area: img; display: block; }
+        .post_authorAndDate {
+            grid-area: author;
+        }
+        .postlist__posttitle {
+            grid-area: title;
+            font-size: map-get($type-fluid-sizes, 3);
+        }
+        .postlist__postdescription { grid-area: desc; }
+
+        .btn {
+            display: none;
+        }
+
+        // image sizing: fixed ratio thumbnails
+        .postlist__featuredimage {
+            display: block;
+            margin-top: calc(var(--postlist-spacer) * 1.5);
+            margin-bottom: calc(var(--postlist-spacer) * 1.5);
+            @include media-breakpoint-up(lg) {
+                aspect-ratio: 3 / 2;
+                overflow: hidden;
+                margin-top: unset;
+                margin-bottom: unset;
+
+                img, picture, svg {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+            }
+        }
+        .postlist__postdescription { margin-bottom: 0; }
+    }
+
+    &.postlist--security {
+        > .postlist__post {
+            @include media-breakpoint-up(xl) {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "category"
+                    "title"
+                    "author"
+                    "desc";
+            }
+
+            .postlist__featuredimage {
+                display: none;
+            }
+        }
+    }
+
+    &.postlist--no-images {
+        > .postlist__post {
+            @include media-breakpoint-up(xl) {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "category"
+                    "title"
+                    "author"
+                    "desc";
+            }
+        }
+    }
+
+    &.postlist--recent:not(.postlist--security) {
+        // --- Hero layout: only when editor has opted in ---
+        &.postlist--highlight-first:not(.postlist--no-images) {
+            @include media-breakpoint-up(lg) {
+                > *:nth-child(1) { grid-column: 1; grid-row: 1 / span 3; }
+                > *:nth-child(2) { grid-column: 2; grid-row: 1; }
+                > *:nth-child(3) { grid-column: 2; grid-row: 2; }
+                > *:nth-child(4) { grid-column: 2; grid-row: 3; }
+            }
+
+            > .postlist__post:first-child {
+                display: block;
+                border-top: 0;
+                padding-top: 0;
+                .postlist__featuredimage {
+                    margin-top: calc(var(--postlist-spacer) * 1.5);
+                    margin-bottom: calc(var(--postlist-spacer) * 1.5);
+                }
+                .btn {
+                    display: inline-flex;
+                }
+            }
+
+            > .postlist__post:not(:first-child) {
+                @include media-breakpoint-up(lg) {
+                    grid-template-columns: 15rem 1fr;
+                    &:nth-child(2) {
+                        border-top: 0;
+                        padding-top: 0;
+                    }
+                    &:nth-child(2),
+                    &:nth-child(3),
+                    &:nth-child(4) {
+                        .postlist__postdescription { display: none; }
+                    }
+                }
+            }
+        }
+
+        // :has() supported in all modern evergreen browsers.
+        > .postlist__post:not(:first-child):not(:has(.postlist__featuredimage)) {
+            @include media-breakpoint-up(sm) {
+                display: block; // fall back to a single-column text block
+            }
+        }
+    }
+}
+
+// Post meta (author with avatar, date) in small capitals in a row, and the archive header with the RSS
+// button beside the title. Taken over from typo3_site_package's blog.scss.
+.post_authorAndDate {
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+
+    .postlist__postauthor {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .postlist__postauthor-item {
+        display: inline-flex !important;
+        align-items: center;
+        margin: 0;
+    }
+
+    .postlist__postauthor-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-width: 0;
+    }
+
+    .postmetagroup__listprefix {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+    }
+
+    .postmetagroup__listtext,
+    .post_authorAndDate-date {
+        display: inline;
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .post_authorAndDate-date {
+        white-space: nowrap;
+    }
+
+    .postmetagroup__list li::after {
+        content: none !important;
+    }
+}
+
+.blogarchiveheader {
+    --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
+    margin-bottom: calc(var(--postlist-spacer) * 2);
+
+    &__main {
+        align-items: flex-start;
+        display: flex;
+        gap: var(--postlist-spacer);
+        justify-content: space-between;
+
+        @include media-breakpoint-down(sm) {
+            flex-wrap: wrap;
+        }
+    }
+
+    &__heading {
+        flex: 1 1 auto;
+        max-width: 800px;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+    &__image {
+        flex: 0 0 auto;
+    }
+
+    &__imageavatar {
+        border-radius: 50%;
+        display: block;
+        height: 96px;
+        object-fit: cover;
+        width: 96px;
+    }
+
+    &__type {
+        color: var(--text-muted);
+        margin-bottom: calc(var(--postlist-spacer) / 2);
+    }
+
+    &__title {
+        margin-bottom: 0;
+    }
+
+    &__rss {
+        flex: 0 0 auto;
+    }
+
+    &__description {
+        margin-top: var(--postlist-spacer);
+        max-width: 800px;
+
+        > *:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__taxonomy {
+        margin-top: var(--postlist-spacer);
+    }
+
+    .blogtaglist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+// Author overview filter: search field and letter buttons in one row from md, sticky under the top while
+// scrolling, with a panel shadow once stuck (the site package's script sets .is-stuck). Taken over from
+// typo3_site_package's blog.scss with the Unified UI's panel look.
+.blog-author-filter__controls {
+    position: sticky;
+    top: 0;
+    z-index: $zindex-sticky;
+    display: flex;
+    flex-direction: column;
+    gap: calc($spacer-responsive / 2);
+    margin: 0 calc(var(--bs-gutter-x, 1.5rem) * -0.5) $spacer-responsive;
+    padding: calc($spacer-responsive / 2) calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+    background-color: rgba($white, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--panel-border-width) solid transparent;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    @include media-breakpoint-up(md) {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    &.is-stuck {
+        border-bottom-color: var(--panel-border-color);
+        border-bottom-left-radius: var(--panel-radius);
+        border-bottom-right-radius: var(--panel-radius);
+        box-shadow: var(--panel-shadow);
+    }
+}
+.blog-author-filter__search {
+    flex: 0 0 auto;
+    @include media-breakpoint-up(md) {
+        width: 280px;
+    }
+}
+.blog-author-filter__alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+.blog-author-filter__letter {
+    padding-inline: 0.375rem;
+    font-weight: 700;
+}
+.blog-author-filter__noresults {
+    margin-top: $spacer-responsive;
+    color: var(--text-muted);
+}

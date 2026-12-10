@@ -1,0 +1,84 @@
+// site-typo3's footer: its menus as columns above the Unified UI's social row and meta line,
+// all in the darker frame. The Unified UI's footer has no menu columns.
+.page-footer-nav {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    padding-bottom: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--bs-gray-800);
+    a {
+        color: inherit;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+.page-footer-brand {
+    grid-column: 1 / -1;
+}
+.page-footer-universe > .page-footer-nav-title {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+.page-footer-nav-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: $font-weight-bold;
+    margin-bottom: var(--space-2);
+}
+.page-footer-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li + li {
+        margin-top: var(--space-1);
+    }
+    a {
+        opacity: .75;
+        &:hover {
+            opacity: 1;
+        }
+    }
+}
+.page-footer-extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+.page-footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+    font-size: $font-size-sm;
+}
+
+// Media licenses of site-typo3's license plugin: its toggle sits in the meta line beside the legal
+// links, its list opens as a full-width block below.
+.page-footer-licenses {
+    display: contents;
+    > a {
+        display: inline-block;
+        vertical-align: middle;
+        padding: var(--space-1) var(--space-2);
+        color: inherit;
+        text-decoration: none;
+        opacity: .5;
+        &:focus,
+        &:hover {
+            opacity: .75;
+        }
+    }
+    .file-licenses {
+        text-align: start;
+        a {
+            color: inherit;
+        }
+    }
+}

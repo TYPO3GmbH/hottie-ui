@@ -1,0 +1,108 @@
+// Association member directory (EXT:t3o_membership, typo3.org/association/membership/directory): light
+// cards in a .card-grid, as on typo3.org. Logos grey until hover, the footer row holds the "More"
+// button, the certificate count and the membership badge, which runs to the card's right edge. The
+// badge is .member-badge, because the Unified UI's .membership-badge is a dashboard box.
+.member-grid {
+    margin-bottom: calc(var(--space-12) + 20px); // live: mb-5 plus the gap under the last card row
+    .card {
+        overflow: hidden;
+    }
+    .card-img-top {
+        display: flex;
+        align-items: center;
+        height: 140px;
+        padding: 0 var(--card-inset-x);
+        .logo {
+            max-width: 60%;
+            width: auto;
+            height: auto;
+            filter: grayscale(1);
+            opacity: 0.5;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+    }
+    .card:hover .logo {
+        filter: none;
+        opacity: 1;
+    }
+    .card-title {
+        font-weight: 400;
+    }
+    .card-footer {
+        margin-top: auto;
+    }
+}
+.member-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    .member-badge {
+        width: 130px;
+        margin-left: auto;
+        margin-right: calc(-1 * var(--card-inset-x));
+    }
+}
+.member-certs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    img {
+        width: 20px;
+        height: auto;
+    }
+}
+// Member logo wall (t3omembership_banners, e.g. "Get listed" on /association/membership): grey logos
+// that wrap in rows and shrink with their column, as on live.
+.member-banner {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+    > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 150px;
+        max-width: 180px;
+        height: 80px;
+        a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+    .banner-logo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: grayscale(1);
+        opacity: 0.5;
+        transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+    > div:hover .banner-logo {
+        filter: none;
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    @container (max-width: 800px) {
+        gap: var(--space-8);
+        > div {
+            flex-basis: 120px;
+            max-width: 150px;
+            height: 60px;
+        }
+    }
+    @container (max-width: 500px) {
+        gap: var(--space-4);
+        > div {
+            flex-basis: 80px;
+            max-width: 100px;
+            height: 50px;
+        }
+    }
+}

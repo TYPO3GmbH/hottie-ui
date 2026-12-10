@@ -1,0 +1,96 @@
+// Columns with the frame option "sticky narrow column": the narrow column's content stays in view while
+// the wide one scrolls. Child combinators, so a nested Columns does not inherit it; below md the
+// columns stack, so nothing sticks. hottie_theme's columns-sticky.js adds .sticky-overflow when the
+// content is taller than the viewport, so it scrolls with the page instead of being cut off.
+@include media-breakpoint-up(md) {
+    .frame-option-sticky-narrow-column > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner > .content-main > .columns > .columns-narrow > :only-child {
+        position: sticky;
+        top: var(--space-4);
+        height: auto;
+        &.sticky-overflow {
+            position: static;
+        }
+    }
+}
+
+// An element alone in its column fills the column's height, and so does its card: cards in a row line up.
+.columns > * > .frame:only-child {
+    height: 100%;
+    > .frame-group-container,
+    > .frame-group-container > .frame-group-inner,
+    > .frame-group-container > .frame-group-inner > .frame-container,
+    > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner,
+    > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner > .card:only-child {
+        height: 100%;
+    }
+}
+
+// A container's call to action sits at the bottom of its card, so the buttons of a row line up.
+.card-body:has(> .content-action),
+.columns > * > .frame:only-child > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner:has(> .content-action) {
+    display: flex;
+    flex-direction: column;
+    > .content-action {
+        margin-top: auto;
+        padding-top: var(--space-6);
+    }
+}
+
+// The gap between columns and between stacked elements grows with the screen, as on typo3.com
+// (typo3_site_package's $contentcontainer-gaps, on the Unified UI's breakpoints).
+$columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl: 2.5rem);
+.columns {
+    @each $breakpoint, $gap in $columns-gaps {
+        @include media-breakpoint-up($breakpoint) {
+            --#{$prefix}gutter-x: #{$gap};
+            --#{$prefix}gutter-y: #{$gap};
+        }
+    }
+}
+
+// A coloured element in Columns (a card) has room inside like a coloured container on typo3.com: 24px at
+// 600px wide, 45px at 1920px. Cards of a card grid inside it keep the Unified UI's.
+.columns .frame-inner > .card > .card-body {
+    padding: clamp(1.25rem, calc(.9034rem + 1.5909vw), 2.8125rem);
+}
+
+// Columns with one column may keep its content to a share of the width, clear of a background image:
+// the site package's field "restrict content width", written as --frame-content-width. Below lg the text
+// runs over the image, so a card with an image darkens it and takes the darker colours, as on typo3.com.
+// "Darken on mobile" in the background image options does the same for any card.
+$columns-content-width-inner: '.frame-type-hottie_columns[style*="--frame-content-width"] > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner';
+#{$columns-content-width-inner} {
+    > .content-main,
+    > .card > .card-body > .content-main {
+        @include media-breakpoint-up(lg) {
+            max-width: var(--frame-content-width);
+        }
+    }
+}
+@include media-breakpoint-down(lg) {
+    #{$columns-content-width-inner} > .card-has-backgroundimage,
+    .frame-darken-mobile > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner > .card-has-backgroundimage {
+        // The text and link colours of a card-background-darker; the mixin that writes them lives in the
+        // Unified UI's frame module, which would emit all of its CSS a second time here.
+        --frame-color: var(--color-darker-text);
+        --frame-color-muted: #{rgba($white, .78)};
+        --frame-link-color: var(--color-darker-link);
+        --frame-link-hover-color: var(--color-darker-link);
+        --focus-color: var(--frame-color);
+        --frame-focus-color: var(--frame-color);
+        --#{$prefix}card-color: var(--frame-color);
+        color: var(--frame-color);
+        .frame-backgroundimage-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba($black, .7);
+        }
+    }
+}
+
+// A card in Columns lies above the next element: a following frame that collapses into this one's padding
+// would otherwise paint its background over the card's shadow.
+.columns .card {
+    z-index: 1;
+}

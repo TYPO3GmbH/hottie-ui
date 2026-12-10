@@ -1,0 +1,5 @@
+// The Unified UI sets code and pre to .875em each, so code in a pre shrinks twice. Code in a
+// syntax block keeps the size of its pre.
+pre[class*="language-"] > code {
+    font-size: inherit;
+}

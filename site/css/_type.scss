@@ -1,0 +1,74 @@
+// Fluid type for content pages, as on typo3.com (typo3_site_package's responsive sizing): sizes and
+// spacing grow with the viewport. Opt-in with .type-fluid on the content area; app pages keep the
+// Unified UI's fixed sizes. The light classes are the subheader styles editors pick (subheader_class).
+$type-fluid-sizes: (
+    1: clamp(1.625rem, calc(1.4867rem + 1.5768vw), 2.7994rem),
+    2: clamp(1.5rem, calc(1.3707rem + 1.1557vw), 2.3328rem),
+    3: clamp(1.375rem, calc(1.2593rem + .8224vw), 1.944rem),
+    4: clamp(1.125rem, calc(1.1536rem + .5603vw), 1.62rem),
+    5: clamp(1rem, calc(1.0539rem + .3557vw), 1.35rem),
+    6: clamp(1rem, calc(.9605rem + .1976vw), 1.125rem),
+);
+.type-fluid {
+    --type-fluid-spacer: clamp(.75rem, calc(.75rem + .625vw), 1.5625rem);
+    font-size: clamp(1rem, calc(.9605rem + .1976vw), 1.125rem);
+    @each $level, $size in $type-fluid-sizes {
+        h#{$level},
+        .h#{$level},
+        .h#{$level}-light {
+            font-size: $size;
+            font-weight: 500;
+            margin-bottom: if($level <= 2, var(--type-fluid-spacer), calc(var(--type-fluid-spacer) / 2));
+        }
+    }
+    // The page header element's title is the page's h1; its subtitle (.h1-light) and summary (.lead) follow it.
+    .page-intro-title {
+        font-size: map-get($type-fluid-sizes, 1);
+        margin-bottom: 0;
+    }
+    .page-intro-subtitle {
+        margin: calc(var(--type-fluid-spacer) / 2) 0 0;
+        line-height: var(--leading-tight);
+    }
+    .page-intro > * + .page-intro-summary {
+        margin-top: var(--type-fluid-spacer);
+    }
+    // A card's title is a heading of the page's outline but sized like h5, as on typo3.com.
+    .card-title {
+        font-size: map-get($type-fluid-sizes, 5);
+        margin-bottom: calc(var(--type-fluid-spacer) / 2);
+    }
+    // Its subtitle is the next heading level but stays small: 1.2rem on typo3.com at every width.
+    .card-subtitle {
+        font-size: 1.2rem;
+        line-height: 1.2;
+        margin-top: 0;
+    }
+    .h1-light,
+    .h2-light,
+    .h3-light,
+    .h4-light,
+    .h5-light {
+        font-weight: 300;
+    }
+    pre,
+    address,
+    :where(ol, ul, dl):not([class]),
+    .table {
+        margin-bottom: var(--type-fluid-spacer);
+    }
+    // An element's header spaces itself: the gap below it stays smaller than the frame spacing above.
+    .frame-header {
+        margin-bottom: 0;
+        &:has(+ *) {
+            margin-bottom: calc(.6 * var(--frame-spacing));
+        }
+        .element-header {
+            margin-bottom: 0;
+        }
+        .element-subheader {
+            margin-top: calc(var(--type-fluid-spacer) / 2);
+            margin-bottom: 0;
+        }
+    }
+}

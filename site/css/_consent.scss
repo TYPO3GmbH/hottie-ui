@@ -1,0 +1,6 @@
+// The consent notice an embed (YouTube, Google Maps) shows until the visitor accepts: centred text and
+// button at its own height, like live. The video takes its 16:9 box only once it is shown.
+.consent-message {
+    padding: calc(var(--type-fluid-spacer, 1.5rem) * 1.5);
+    text-align: center;
+}

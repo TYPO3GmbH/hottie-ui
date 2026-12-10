@@ -1,0 +1,37 @@
+// Accordion in content as on typo3.com: .accordion-flush rows without a box, the title in the size
+// of its heading level (subitems_header_layout, sized by .type-fluid) and the item icon before it.
+.type-fluid .accordion-flush {
+    --#{$prefix}accordion-btn-padding-x: 0;
+    --#{$prefix}accordion-btn-padding-y: var(--type-fluid-spacer);
+    --#{$prefix}accordion-body-padding-x: 0;
+    --#{$prefix}accordion-body-padding-y: 0;
+    --#{$prefix}accordion-active-bg: transparent;
+    --#{$prefix}accordion-active-color: inherit;
+    .accordion-header {
+        margin-bottom: 0;
+    }
+    .accordion-button {
+        font-size: inherit;
+        font-weight: var(--weight-regular);
+        line-height: 1.2;
+        // No line between an open title and its text, as on typo3.com; the focus ring is an outline
+        &:not(.collapsed) {
+            box-shadow: none;
+        }
+    }
+    .accordion-body {
+        padding-bottom: var(--type-fluid-spacer);
+    }
+}
+.accordion-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: .75rem;
+    svg,
+    img {
+        width: 100%;
+        height: 100%;
+    }
+}

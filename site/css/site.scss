@@ -1,0 +1,38 @@
+// What site-typo3 needs on top of the Unified UI: styles for content that the Unified UI does not
+// style yet. Everything else comes from assets/, which is the Unified UI's own code.
+// Loaded after app.css, so it may use the Unified UI's tokens and Bootstrap's variables.
+@import '../../node_modules/bootstrap/scss/functions';
+@import '../../assets/css/variables';
+@import '../../node_modules/bootstrap/scss/variables';
+@import '../../node_modules/bootstrap/scss/mixins';
+
+@import 'type';
+@import 'icon';
+@import 'frame';
+@import 'columns';
+@import 'scrolling-highlights';
+@import 'card-linked';
+@import 'card-thumbnail';
+@import 'accordion';
+@import 'blog';
+@import 'casestudies';
+@import 'events';
+@import 'solr-records';
+@import 'partner';
+@import 'member';
+@import 'employees';
+@import 'swiper';
+@import 'textmedia';
+@import 'buttons';
+@import 'icongroup';
+@import 'links';
+@import 'list';
+@import 'quote';
+@import 'syntax';
+@import 'content-action';
+@import 'frame-options';
+@import 'responsive-image';
+@import 'consent';
+@import 'navbar';
+@import 'footer';
+@import 'form';

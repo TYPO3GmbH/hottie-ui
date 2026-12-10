@@ -1,0 +1,68 @@
+// The RTE list styles site-typo3 offers that the Unified UI's _list.scss lacks: chevron, warning
+// and ban. Same box as the Unified UI's ul.list-check (its selector list cannot be extended from
+// here), with typo3.com's icons drawn as masks, so the chevron follows the frame's link color.
+$site-list-icons: (
+    'chevron': (
+        'color': var(--frame-link-color, #{$primary}),
+        'svg': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M9.586 8L6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z'/></svg>",
+    ),
+    'warning': (
+        'color': $warning,
+        'svg': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='12' r='1'/><path d='M8.5 10h-1l-.445-4.45A.5.5 0 0 1 7.552 5h.896a.5.5 0 0 1 .497.55L8.5 10z'/><path d='M8 2.008a.98.98 0 0 1 .875.515l5.536 9.992a.983.983 0 0 1-.013.993.983.983 0 0 1-.862.492H2.464a.983.983 0 0 1-.862-.492.983.983 0 0 1-.013-.993l5.536-9.992A.98.98 0 0 1 8 2.008m0-1a1.98 1.98 0 0 0-1.75 1.03L.715 12.032C-.024 13.364.94 15 2.464 15h11.072c1.524 0 2.488-1.636 1.75-2.97L9.749 2.04A1.98 1.98 0 0 0 8 1.009z'/></svg>",
+    ),
+    'ban': (
+        'color': $danger,
+        'svg': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm4.5 6c0 .9-.3 1.8-.8 2.5L5.5 4.3c.7-.5 1.6-.8 2.5-.8 2.5 0 4.5 2 4.5 4.5zm-9 0c0-.9.3-1.8.8-2.5l6.2 6.2c-.7.5-1.6.8-2.5.8-2.5 0-4.5-2-4.5-4.5z'/></svg>",
+    ),
+);
+@each $name, $icon in $site-list-icons {
+    ul.list-#{$name} {
+        padding: 0;
+        margin-bottom: 1.5em;
+        list-style: none;
+        > li {
+            clear: both;
+            position: relative;
+            padding-left: 1.5em;
+            margin: .5em 0;
+            line-height: 1.35em;
+            &:first-child {
+                margin-top: 0;
+            }
+            &::before {
+                display: block;
+                content: '';
+                float: left;
+                margin-left: -1.5em;
+                width: 1em;
+                height: 1.25em;
+                background-color: map-get($icon, 'color');
+                mask: url("data:image/svg+xml,#{map-get($icon, 'svg')}") left center / 1em 1em no-repeat;
+            }
+        }
+    }
+}
+
+// Subpage menus (menu_subpages) as typo3.org renders them: the chevron list, its links medium.
+ul.menu-subpages {
+    margin-bottom: 0;
+    a {
+        font-weight: var(--weight-medium);
+    }
+}
+
+// Uploads as the Unified UI list group: the icon takes the link color, size and description
+// stand below the file name.
+.filelink-list {
+    margin-bottom: 0;
+    .icon {
+        flex: none;
+        color: var(--frame-link-color, var(--bs-link-color));
+    }
+    .filelink-filesize,
+    .filelink-filedescription {
+        display: block;
+        margin: 0;
+        font-size: var(--text-sm);
+    }
+}
