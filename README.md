@@ -21,5 +21,5 @@ npm run build            # write dist/, which is committed: consumers install t3
 All URLs inside the CSS are relative, so `dist/` can be served from any path.
 
 How the two consumers integrate it: [docs/guides/distribution.md](docs/guides/distribution.md).
-Working rules: [AGENTS.md](AGENTS.md). The Unified UI's code under `assets/` is MIT-licensed by
-TYPO3 GmbH ([assets/LICENSE-symfony-template-bundle](assets/LICENSE-symfony-template-bundle)).
+Working rules: [AGENTS.md](AGENTS.md). MIT-licensed by TYPO3 GmbH; the TYPO3 marks and badges are
+not covered, see [LICENSE](LICENSE).

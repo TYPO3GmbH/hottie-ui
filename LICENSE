@@ -1,8 +1,33 @@
-Copyright (c) T3G GmbH. All rights reserved.
+MIT License
 
-This software and associated documentation are proprietary to T3G GmbH. No part of this repository
-may be used, copied, modified, merged, published, distributed, sublicensed, or sold outside T3G GmbH
-and its authorized properties without prior written permission.
+Copyright (c) 2019 TYPO3 GmbH
 
-This is a private package distributed via a private registry (see docs/DISTRIBUTION.md), not an
-open-source release. See THIRD-PARTY.md for the licenses of third-party assets bundled with it.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Trademarks: the MIT License above does not cover the TYPO3 name and logo,
+the TYPO3 certification and membership badges or other marks of TYPO3 GmbH
+and the TYPO3 Association (assets/images, dist/images). Using them is
+subject to the TYPO3 trademark guidelines: https://typo3.org/project/brand
+
+Third-party files in dist/ keep their own licenses, named in their headers:
+Font Awesome Free (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT),
+Source Sans 3 and Source Code Pro (SIL OFL 1.1), TYPO3 Icons (MIT),
+Bootstrap (MIT).

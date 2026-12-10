@@ -2,7 +2,7 @@
     "name": "hottie-ui",
     "private": true,
     "description": "The TYPO3 GmbH look as one build: the Unified UI of t3g/symfony-template-bundle, plus what site-typo3 needs on top. The bundle and the hottie_theme extension load its dist.",
-    "license": "SEE LICENSE IN LICENSE",
+    "license": "MIT",
     "repository": {
         "type": "git",
         "url": "https://github.com/TYPO3GmbH/hottie-ui.git"
