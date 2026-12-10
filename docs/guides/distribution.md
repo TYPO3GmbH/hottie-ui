@@ -18,7 +18,7 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 | `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and the Unified UI's images                               |
 | `manifest.json`, `entrypoints.json` | the entries and the files each one needs                                                 |
 
-File names are stable (no hash) and every URL inside the CSS is relative, so a consumer serves
+Entry file names are stable (no hash; the lazily loaded chunks and the copied images, icons and fonts carry one) and every URL inside the CSS is relative, so a consumer serves
 `dist/` from any path and busts caches its own way.
 
 The Unified UI's code moved here from the bundle's master (c6ef4b70) on 2026-12-10; the last build

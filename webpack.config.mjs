@@ -52,6 +52,9 @@ Encore
 const config = await Encore.getWebpackConfig();
 // Lazily loaded chunks must not share the chunk registry with the webpack runtime of the consuming application
 config.output.uniqueName = 'hottie_ui';
+// Chunks carry a content hash: app.js names them, so a consumer that caches by URL never mixes
+// a new app.js with an old chunk. The entries keep stable names; consumers bust those themselves.
+config.output.chunkFilename = '[name].[contenthash:8].js';
 // Relative URLs, so the bundle and the TYPO3 extension can serve the dist from any path.
 config.output.publicPath = 'auto';
 for (const plugin of config.plugins) {
