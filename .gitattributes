@@ -1,7 +1,8 @@
 # Composer installs the archive: consumers get dist/ only.
 /.github export-ignore
 /assets export-ignore
-/demo export-ignore
+/.storybook export-ignore
+/stories export-ignore
 /docs export-ignore
 /scripts export-ignore
 /site export-ignore

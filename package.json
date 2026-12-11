@@ -9,7 +9,9 @@
     },
     "scripts": {
         "build": "encore production --progress",
-        "build:dev": "encore dev"
+        "build:dev": "encore dev",
+        "storybook": "storybook dev -p 6006 --no-open",
+        "build-storybook": "storybook build -o storybook-static"
     },
     "dependencies": {
         "@popperjs/core": "^2.11.8",
@@ -26,6 +28,9 @@
         "@fontsource-variable/source-code-pro": "^5.3.1",
         "@fontsource-variable/source-sans-3": "^5.3.1",
         "@fortawesome/fontawesome-free": "^7.3.1",
+        "@storybook/addon-a11y": "^11.0.4",
+        "@storybook/addon-docs": "^11.0.4",
+        "@storybook/html-vite": "^11.0.4",
         "@symfony/webpack-encore": "^7.2.1",
         "autoprefixer": "^10.4.16",
         "babel-plugin-polyfill-corejs3": "^1.0.0",
@@ -41,6 +46,8 @@
         "regenerator-runtime": "^0.14.1",
         "sass": "^1.99.0",
         "sass-loader": "^17.1.1",
+        "storybook": "^11.0.4",
+        "vite": "^8.4.2",
         "webpack": "^5.106.2",
         "webpack-cli": "^7.3.1"
     },

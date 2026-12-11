@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# hottie-ui
+
+The TYPO3 GmbH look as one build: the Unified UI and the styles for the content of the TYPO3
+websites. Every story shows the markup a consumer renders, styled by the `dist/` of this package.
+
+## Install
+
+```
+composer require t3g/hottie-ui
+```
+
+Composer installs `dist/` only. Load what you use:
+
+| File                    | What it brings                                           |
+| ----------------------- | -------------------------------------------------------- |
+| `webfont.css`           | Source Sans 3 and Source Code Pro                        |
+| `app.css`, `app.js`     | the Unified UI: Bootstrap, its components, its behaviour |
+| `site.css`              | the content elements of the TYPO3 websites               |
+| `icons/`, `images/`     | TYPO3 icons, logo, badges                                |
+| `manifest.json`         | the hashed file of every name                            |
+
+## Who uses it
+
+- **Symfony** applications through `t3g/symfony-template-bundle` (from 8.3), which renders the
+  markup with Twig: `icon()`, the layout, the form theme.
+- **TYPO3** websites through the extension `hottie_theme`, which renders it with Fluid.
+
+## Sections
+
+- **Foundations**: the tokens every component is built from, read live from `app.css`.
+- **Content**: the content elements of the TYPO3 websites, from `site.css`.
