@@ -31,14 +31,13 @@ Composer installs `dist/` only. Load what you use:
 
 ## Sections
 
-- **Foundations**: the design tokens, read live from `app.css`, the icons, text, headings, frames.
-- **Navigation, Actions & forms, Feedback, Cards, Lists & data, Charts**: the components of the
-  Unified UI. Below each story: its HTML, the Twig call of the bundle and the data it was rendered
-  with.
-- **Examples**: whole pages of Forger, my.typo3.org, Exam, get.typo3.org and Reimbursement, built
-  from the components with made-up data.
-- **Content**: the content elements of the TYPO3 websites, from `site.css`.
-- **Symfony**: the Twig functions of the bundle and its PDF layouts.
+- **Foundations**: the design tokens, read live from `app.css`, and the icons.
+- **Components**: every component of the Unified UI, A to Z, for every consumer. Below each story:
+  its HTML, the Twig call of the Symfony bundle and the data it was rendered with.
+- **Symfony apps**: what only Symfony applications use: the Twig functions of the bundle, whole
+  pages of Forger, my.typo3.org, Exam, get.typo3.org and Reimbursement with made-up data, and the
+  PDF layouts.
+- **Website**: the content elements of the TYPO3 websites (`hottie_theme`), from `site.css`.
 
 Stories with JavaScript (pickers, search, kanban, timers) run in a frame of their own: `app.js`
 binds its components once, when a page loads.

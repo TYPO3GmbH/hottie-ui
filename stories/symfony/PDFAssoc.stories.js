@@ -1,8 +1,8 @@
 import { fragment } from '../helpers.js';
 
 export default {
-    title: "Symfony/PDF Assoc",
-    parameters: { docs: { description: { component: "PDF letters in the TYPO3 GmbH or Association layout, built with `SimplePdf`.\n\nFrom the styleguide of `t3g/symfony-template-bundle` (`assoc`)." } } },
+    title: "Symfony apps/PDF Assoc",
+    parameters: { docs: { description: { component: "PDF letters in the TYPO3 GmbH or Association layout, built with `SimplePdf`." } } },
 };
 
 export const Document = {

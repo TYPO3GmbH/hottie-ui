@@ -13,7 +13,7 @@ const Story = ({ story }) => {
             <Canvas of={story.moduleExport} />
             {twig && (
                 <details className="sb-hottie-code">
-                    <summary>Twig</summary>
+                    <summary>Twig (Symfony bundle)</summary>
                     <Source code={twig} language="twig" dark={false} />
                 </details>
             )}
@@ -86,7 +86,6 @@ export default {
     tags: ['autodocs'],
     parameters: {
         layout: 'padded',
-        options: { storySort: { order: ["Introduction", ["Foundations", ["Design tokens", ["Colors", "Typography", "Spacing & shape"], "Icons", "Text", "Heading", "Colors", "Tokens", "Frame", "Content section"]], "Navigation", ["Navigation", "Breadcrumb", "Contents", "View tabs", "Steps", "Dropdown", "Toggle", "Details menu"], "Actions & forms", ["Button", "Icon toolbar", "Form", "Form layout", "Title field", "Chip", "Chip select", "File upload", "Icon picker", "Day picker", "Person search", "Search field", "Dialog", "Live toggle", "Choice card", "Switch to"], "Feedback", ["Alert", "Badge", "Change size", "Timer", "Status", "Tag label", "Progress", "Meter", "Empty state", "Toast", "Notice", "Step list"], "Cards", ["Card", "Detail page", "Info card", "Board card", "Record card", "Link tile", "Action banner", "Certification tile", "Certification & membership badges", "Account summary", "Stat tile", "Pricing", "Dashboard", "Guide", "Panel card", "Widget grid"], "Lists & data", ["Row list", "Timeline", "Change list", "Table", "DataTable", "Fact list", "Code name", "Code box", "Log view", "Aggregation", "Accordion", "Show more", "User", "Avatar", "Kanban board", "Activity feed", "Identity & rank"], "Charts", ["Chart palette & tooltip", "Trend & sparkline", "Bar rows", "Column chart"], "Examples", ["Forger", "my.typo3.org", "Exam", "get.typo3.org", "Reimbursement"], "Content", "Symfony", ["Twig functions", "PDF GmbH", "PDF Assoc"]] } },
         docs: { page, source: { type: 'dynamic', language: 'html' } },
     },
 };

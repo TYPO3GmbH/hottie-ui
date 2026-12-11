@@ -15,7 +15,7 @@ place.
 | `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
 | `site/`                                                   | additions for content `site-typo3` renders and the Unified UI does not style yet | us                                                       |
 | `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
-| `.storybook/`, `stories/`                                 | the Storybook: Foundations from the tokens, every component with its markup     | us                                                       |
+| `.storybook/`, `stories/`                                 | the Storybook: Foundations, Components, Symfony apps, Website                   | us                                                       |
 | `docs/`                                                   | the integration guide and the site-typo3 content inventory                       | us                                                       |
 
 ## Rules
