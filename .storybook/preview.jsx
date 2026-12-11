@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { Canvas, Description, DocsContext, Heading, Source, Title, useOf } from '@storybook/addon-docs/blocks';
 import { loadManifest } from '../stories/helpers.js';
+import theme from './theme.js';
 
 // A docs page: each story once, with its HTML in the canvas and, where a consumer renders it with
 // a template, the Twig call and its data below.
@@ -86,6 +87,6 @@ export default {
     tags: ['autodocs'],
     parameters: {
         layout: 'padded',
-        docs: { page, source: { type: 'dynamic', language: 'html' } },
+        docs: { page, theme, source: { type: 'dynamic', language: 'html' } },
     },
 };
