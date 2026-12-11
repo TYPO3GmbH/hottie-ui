@@ -1,6 +1,6 @@
 // Event list of EXT:sf_event_mgt (news.typo3.com/events): one card per event in a column, grouped by
 // month. From md the logo stands in a grey box on the left and "Read more" on the right, as on
-// typo3.com. The card is a .card-linked; date and certification are Unified UI badges.
+// Hottie. The card is a .card-linked; date and certification are Unified UI badges.
 .events-list-month + .events-list-month {
     margin-top: var(--space-8);
 }
@@ -63,7 +63,7 @@
     .card-subtitle {
         margin-bottom: var(--space-3);
     }
-    // The title keeps its h3 size, as on typo3.com, not the smaller size of a card title
+    // The title keeps its h3 size, as on Hottie, not the smaller size of a card title
     h3 {
         margin-bottom: var(--space-3);
     }
@@ -83,7 +83,7 @@
         height: auto;
     }
 }
-// "Meet TYPO3 at" above the title: an eyebrow in the brand colour, as on typo3.com
+// "Meet TYPO3 at" above the title: an eyebrow in the brand colour, as on Hottie
 .event-feature-label {
     display: block;
     margin-bottom: var(--space-1);

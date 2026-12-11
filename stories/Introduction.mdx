@@ -19,15 +19,16 @@ Composer installs `dist/` only. Load what you use:
 | ----------------------- | -------------------------------------------------------- |
 | `webfont.css`           | Source Sans 3 and Source Code Pro                        |
 | `app.css`, `app.js`     | the Unified UI: Bootstrap, its components, its behaviour |
-| `site.css`              | the content elements of the TYPO3 websites               |
+| `site.css`              | the content elements of Hottie, the TYPO3 installation of Hottie, typo3.org and the other sites               |
 | `icons/`, `images/`     | TYPO3 icons, logo, badges                                |
 | `manifest.json`         | the hashed file of every name                            |
 
 ## Who uses it
 
-- **Symfony** applications through `t3g/symfony-template-bundle` (from 8.3), which renders the
+- **Symfony apps** (Forger, my.typo3.org, Exam …) through `t3g/symfony-template-bundle` (from 8.3), which renders the
   markup with Twig: `icon()`, the layout, the form theme.
-- **TYPO3** websites through the extension `hottie_theme`, which renders it with Fluid.
+- **Hottie**, the TYPO3 installation, through the extension `hottie_theme`, which renders it with
+  Fluid.
 
 ## Sections
 
@@ -37,7 +38,9 @@ Composer installs `dist/` only. Load what you use:
 - **Symfony apps**: what only Symfony applications use: the Twig functions of the bundle, whole
   pages of Forger, my.typo3.org, Exam, get.typo3.org and Reimbursement with made-up data, and the
   PDF layouts.
-- **Website**: the content elements of the TYPO3 websites (`hottie_theme`), from `site.css`.
+- **TYPO3 installation**: the content elements of Hottie, the Home of TYPO3: the one TYPO3
+  installation behind typo3.com, typo3.org, the community, news, suite and analytics sites. It
+  loads the look through the extension `hottie_theme`; the styles come from `site.css`.
 
 Stories with JavaScript (pickers, search, kanban, timers) run in a frame of their own: `app.js`
 binds its components once, when a page loads.

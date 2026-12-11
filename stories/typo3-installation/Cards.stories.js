@@ -1,11 +1,11 @@
 import { asset, icon } from '../helpers.js';
 
 export default {
-    title: "Website/Cards",
+    title: "TYPO3 installation/Cards",
     parameters: {
         docs: {
             description: {
-                component: 'The linked cards of the card menus of site-typo3. From `site.css`; the demos sit in `.type-fluid` as the content of site-typo3 does.',
+                component: 'The linked cards of the card menus of Hottie. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },

@@ -26,7 +26,7 @@
     }
 }
 // At most two columns on narrow screens, so no image gets too small to tap. Five and six columns
-// hold logos on typo3.com: two, then three, then all, as live.
+// hold logos on Hottie: two, then three, then all, as live.
 .textmedia-gallery {
     display: grid;
     gap: var(--space-4);
@@ -69,7 +69,7 @@
     iframe {
         aspect-ratio: 16 / 9;
     }
-    // An image never grows past its own width: a small logo keeps its size, centred, as on typo3.com.
+    // An image never grows past its own width: a small logo keeps its size, centred, as on Hottie.
     img {
         width: auto;
         max-width: 100%;

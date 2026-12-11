@@ -1,6 +1,6 @@
-// The RTE list styles site-typo3 offers that the Unified UI's _list.scss lacks: chevron, warning
+// The RTE list styles Hottie offers that the Unified UI's _list.scss lacks: chevron, warning
 // and ban. Same box as the Unified UI's ul.list-check (its selector list cannot be extended from
-// here), with typo3.com's icons drawn as masks, so the chevron follows the frame's link color.
+// here), with Hottie's icons drawn as masks, so the chevron follows the frame's link color.
 $site-list-icons: (
     'chevron': (
         'color': var(--frame-link-color, #{$primary}),

@@ -1,4 +1,4 @@
-// Fluid type for content pages, as on typo3.com (typo3_site_package's responsive sizing): sizes and
+// Fluid type for content pages, as on Hottie (typo3_site_package's responsive sizing): sizes and
 // spacing grow with the viewport. Opt-in with .type-fluid on the content area; app pages keep the
 // Unified UI's fixed sizes. The light classes are the subheader styles editors pick (subheader_class).
 $type-fluid-sizes: (
@@ -33,12 +33,12 @@ $type-fluid-sizes: (
     .page-intro > * + .page-intro-summary {
         margin-top: var(--type-fluid-spacer);
     }
-    // A card's title is a heading of the page's outline but sized like h5, as on typo3.com.
+    // A card's title is a heading of the page's outline but sized like h5, as on Hottie.
     .card-title {
         font-size: map-get($type-fluid-sizes, 5);
         margin-bottom: calc(var(--type-fluid-spacer) / 2);
     }
-    // Its subtitle is the next heading level but stays small: 1.2rem on typo3.com at every width.
+    // Its subtitle is the next heading level but stays small: 1.2rem on Hottie at every width.
     .card-subtitle {
         font-size: 1.2rem;
         line-height: 1.2;

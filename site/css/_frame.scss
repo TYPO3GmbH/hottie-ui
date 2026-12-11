@@ -1,4 +1,4 @@
-// site-typo3 nests frames: an element inside Columns renders its own frame. The Unified UI's frames
+// Hottie nests frames: an element inside Columns renders its own frame. The Unified UI's frames
 // never nest, so the inner one takes the outer one's width instead of a second container and gutter.
 // It paints no background either: --frame-background is inherited from the outer frame and would
 // cover its background image. An inner element with a colour of its own is a card (hottie_theme).
@@ -39,7 +39,7 @@
 .frame .frame + .frame {
     margin-top: var(--#{$prefix}gutter-y, #{$grid-gutter-width});
 }
-// site-typo3 calls the transparent background 'none', the Unified UI 'default'. Two such frames in a row
+// Hottie calls the transparent background 'none', the Unified UI 'default'. Two such frames in a row
 // collapse into one padding, as the Unified UI does for each of its own backgrounds. An embedded one too:
 // transparent, it shows no box of its own, and live collapses it the same way.
 .frame-size-default.frame-background-none.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage) +
@@ -50,7 +50,7 @@
 .frame.frame-option-no_merge_above {
     --frame-outer-spacing-before: 0 !important;
 }
-// Content pages give their elements typo3.com's room: the frame spacing steps up with the viewport from
+// Content pages give their elements Hottie's room: the frame spacing steps up with the viewport from
 // 20px to 90px (typo3_site_package's $frame-inner-spacing-scaling). Two of its steps lie between the
 // Unified UI's breakpoints, so the widths are written out.
 $frame-spacing-content: (
@@ -62,7 +62,7 @@ $frame-spacing-content: (
     1400px: 4.6875rem,
     1600px: 5.625rem,
 );
-// An element inside Columns spaces its header like typo3.com's content containers: by the column gap up
+// An element inside Columns spaces its header like Hottie's content containers: by the column gap up
 // to 1200px, then by half the page's frame spacing. Its own padding stays 0 (see above).
 $frame-spacing-nested: (
     0: 1.25rem,

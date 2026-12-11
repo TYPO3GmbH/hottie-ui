@@ -4,19 +4,32 @@ Working rules for any coding agent in this repo. `CLAUDE.md` imports this file.
 
 **hottie-ui builds the TYPO3 GmbH look as one dist.** It is the source of the Unified UI, which
 came from `t3g/symfony-template-bundle` (last taken over from its master at c6ef4b70 on
-2026-12-10, since then edited here only), plus what `site-typo3` needs on top. Two consumers load the dist: the bundle from version 8, and the TYPO3
-extension `hottie_theme` (`site-typo3`, branch `task/hottie-theme`). The look changes here, in one
+2026-12-10, since then edited here only), plus what Hottie needs on top. Two consumers load the dist: the bundle from version 8, and the TYPO3
+extension `hottie_theme` (repository `site-typo3`, branch `task/hottie-theme`). The look changes here, in one
 place.
+
+## Terms
+
+| Term           | Means                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| Hottie         | Home of TYPO3: the one TYPO3 installation behind typo3.com, typo3.org, community, news, … |
+| hottie-ui      | this repository: the look as one `dist/`, for every consumer                              |
+| hottie_theme   | the TYPO3 extension that loads hottie-ui into Hottie                                      |
+| Unified UI     | the components in `assets/`                                                               |
+| Symfony apps   | Forger, my.typo3.org, Exam and the others, through `t3g/symfony-template-bundle`          |
+| `site-typo3`   | only the name of Hottie's repository, never of the sites                                  |
+
+Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows the live sites.
 
 ## Layout
 
 | Path                                                      | What it is                                                                       | Who edits it                                             |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
-| `site/`                                                   | additions for content `site-typo3` renders and the Unified UI does not style yet | us                                                       |
+| `site/`                                                   | additions for content Hottie renders and the Unified UI does not style yet | us                                                       |
 | `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
 | `.storybook/`, `stories/`                                 | the Storybook: Foundations, Components, Symfony apps, Website                   | us                                                       |
-| `docs/`                                                   | the integration guide and the site-typo3 content inventory                       | us                                                       |
+| `docs/`                                                   | the integration guide and the Hottie content inventory                       | us                                                       |
 
 ## Rules
 
@@ -26,8 +39,8 @@ place.
   `site/` addition gets a story with the markup its consumers render; Foundations read the tokens
   live from `app.css`, never copy values into a story.
 - **`assets/` is the Unified UI and lives here.** A change to it is made here, not in the bundle.
-  What every consumer needs goes to `assets/`; what only site-typo3 content needs goes to `site/`.
-- **Additions only in `site/`**, and only for content `site-typo3` renders that the Unified UI does
+  What every consumer needs goes to `assets/`; what only Hottie's content needs goes to `site/`.
+- **Additions only in `site/`**, and only for content Hottie renders that the Unified UI does
   not style (`docs/inventory/site-typo3-content-usage.md`). Use the Unified UI's tokens, variables
   and mixins; reuse its class names where its markup already fits.
 - **The reference checkouts are read-only**: the bundle and `site-typo3`, checked out beside this

@@ -9,7 +9,7 @@ export async function loadManifest() {
 
 export const asset = (name) => 'dist/' + (manifest?.[name] ?? name);
 
-// The markup of icon() in the bundle; site-typo3 renders the same box around its SVG.
+// The markup of icon() in the bundle; Hottie renders the same box around its SVG.
 export const icon = (id) =>
     `<span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="${asset('icons/sprites/' + id.split('-')[0] + '.svg')}#${id}"></use></svg></span></span>`;
 

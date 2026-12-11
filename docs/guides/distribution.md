@@ -14,7 +14,7 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 | `app.css`, `app.js` (+ its chunks)  | the Unified UI: Bootstrap 5.3, its components and behaviour, Prism, the TYPO3 icons' CSS |
 | `navbar.js`                         | the navbar's fitting script                                                              |
 | `webfont.css`, `fonts/`             | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
-| `site.css`                          | additions for site-typo3 content the Unified UI does not style                           |
+| `site.css`                          | additions for Hottie content the Unified UI does not style                           |
 | `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and the Unified UI's images                               |
 | `manifest.json`, `entrypoints.json` | the entries and the files each one needs                                                 |
 
@@ -38,7 +38,7 @@ then it lives and changes in hottie-ui only.
 
 ## TYPO3: the `hottie_theme` extension
 
-One extension in `site-typo3` (`packages/hottie_theme`, set `t3/hottie-theme`) becomes everything
+One extension in the repository `site-typo3` (`packages/hottie_theme`, set `t3/hottie-theme`) becomes everything
 the site renders: it replaces `bootstrap_package`, `content`, `t3org_layout` and the presentation
 part of `typo3_site_package` in a single switch. Feature extensions with data and logic of their own
 (blog, case studies, partner, events, membership, donation, roadmap, exam events, partner login,
@@ -64,7 +64,7 @@ FAQ) stay, and render through its templates.
     | `gradient`                                                               | `white` with `.frame-gradient` |
 
     Content also still holds values the backend no longer offers, taken from Bootstrap's theme
-    roles; they map by what they render on `site-typo3`, not by name:
+    roles; they map by what they render on Hottie, not by name:
 
     | Stored value (visible elements) | Renders there               | Renders as                                           |
     | ------------------------------- | --------------------------- | ---------------------------------------------------- |
@@ -74,7 +74,7 @@ FAQ) stay, and render through its templates.
     | `primary` (4)                   | `$orange-600`               | `orange`                                             |
     | `secondary` (1)                 | `$orange-50`, a pale orange | `orange-soft`, not the Unified UI's dark `secondary` |
 
-    Hottie's own extras (`amber`, `teal`, `pink`, `black`) occur nowhere on `site-typo3`, in code or
+    Hottie's own extras (`amber`, `teal`, `pink`, `black`) occur nowhere on Hottie, in code or
     content, and go without a mapping.
 
 5. **In the same switch**, the upgrade wizards migrate the content, and `bootstrap_package`,

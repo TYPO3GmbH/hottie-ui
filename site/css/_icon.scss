@@ -1,4 +1,4 @@
-// site-typo3's content:icon ViewHelper writes only .icon-markup, which the icon CSS positions absolutely
+// Hottie's content:icon ViewHelper writes only .icon-markup, which the icon CSS positions absolutely
 // inside an .icon. Its templates wrap it in .btn-icon (buttons) instead, so .btn-icon takes .icon's box.
 .btn-icon {
     position: relative;

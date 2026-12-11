@@ -1,5 +1,5 @@
 // Partner lists and teasers (EXT:partner, typo3.com/partners): dark cards with the logo in a white box on
-// top, text centred, "Partner profile" at the bottom, as on typo3.com. One card per row, two from md,
+// top, text centred, "Partner profile" at the bottom, as on Hottie. One card per row, two from md,
 // four from xl. All cards are as tall as the tallest (user decision; live only per row), and an
 // incomplete last row is centred like live: every card spans two of twice as many grid tracks, and the
 // first card of a short last row starts one track further in per missing card.
@@ -81,7 +81,7 @@
 }
 
 // Partner detail page (hottie_theme's Detail of EXT:partner): logo in a white card beside the name, then
-// a row of certificate badges and the association badge, measured on typo3.com at 1440px.
+// a row of certificate badges and the association badge, measured on Hottie at 1440px.
 .partner-intro {
     display: flex;
     flex-direction: column;

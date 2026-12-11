@@ -1,6 +1,6 @@
 # Core pages
 
-The pages every before/after comparison of the site-typo3 switch covers, instead of all pages.
+The pages every before/after comparison of the Hottie switch covers, instead of all pages.
 Chosen 2026-12-02 from live data: each site's start page and first navigation level, one page per
 content element and per frame colour (newest element, normal pages before blog posts), and one per
 Text & media position and column count in use, and one detail view per own page type or plugin. Paths are relative to each site's base.

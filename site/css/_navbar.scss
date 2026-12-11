@@ -1,4 +1,4 @@
-// A main menu item of site-typo3 may carry a teaser (image and text) beside its dropdown
+// A main menu item of Hottie may carry a teaser (image and text) beside its dropdown
 // items; the Unified UI's dropdown has none. The menu keeps the Unified UI's items and only
 // widens by the teaser's column.
 .dropdown-menu-teaser {
@@ -44,7 +44,7 @@
 }
 
 // Main menu variants (site/js/navbar.js): .navbar-dropdown-click and .navbar-flyout open an item's menu
-// with the arrow beside it, as on typo3.com; the Unified UI's own dropdowns open on hover.
+// with the arrow beside it, as on Hottie; the Unified UI's own dropdowns open on hover.
 .navbar-mainnavigation .nav-item.dropdown:has(> .nav-dropdown-toggle) {
     display: flex;
     flex-wrap: nowrap;
@@ -107,7 +107,7 @@
 }
 
 // The flyout: the open item's pages over the full width under the navbar, two columns with their
-// subtitles, the item's teaser beside them, as typo3.com's main menu.
+// subtitles, the item's teaser beside them, as Hottie's main menu.
 .flyout {
     display: flex;
     flex-direction: column;

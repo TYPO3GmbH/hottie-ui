@@ -33,7 +33,7 @@ $frame-outer-spacing-scaling:  map-merge(
     ),
     $frame-outer-spacing-scaling
 );
-// The backgrounds in the colors of typo3.com ($background-colors-strong
+// The backgrounds in the colors of Hottie ($background-colors-strong
 // and -soft in _variables.scss). On a strong one the primary button is
 // its tint and the default button a ghost with a white border; on a soft
 // one links and the primary button take the accent, the focus the strong
@@ -217,7 +217,7 @@ $frame-background-button-properties: (
 );
 // The gradient of a background: from the color a small step towards the
 // color of the text, mixed in the browser. White runs into stone, as on
-// typo3.com. --frame-background-gradient-amount is the share of the text
+// Hottie. --frame-background-gradient-amount is the share of the text
 // color: each background sets its own ('gradient-amount' in
 // $frame-backgrounds, else $frame-background-gradient-amount), and a frame
 // or a card can set it itself.

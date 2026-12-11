@@ -1,11 +1,11 @@
 import { asset, icon } from '../helpers.js';
 
 export default {
-    title: "Website/Quote & code",
+    title: "TYPO3 installation/Quote & code",
     parameters: {
         docs: {
             description: {
-                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. From `site.css`; the demos sit in `.type-fluid` as the content of site-typo3 does.',
+                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },

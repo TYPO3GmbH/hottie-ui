@@ -1,4 +1,4 @@
-// The RTE link styles site-typo3 offers: an icon after the link in its text color, as on typo3.com
+// The RTE link styles Hottie offers: an icon after the link in its text color, as on Hottie
 // (bootstrap_package's .link-* box with typo3_site_package's masks). The Unified UI has none.
 $site-link-icons: (
     'arrow': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 9h7.3v2c0 .4.5.6.8.4l3.7-3c.2-.2.2-.6 0-.8l-3.7-3c-.3-.2-.8 0-.8.4v2H2v2z'/></svg>",
@@ -34,7 +34,7 @@ $site-link-icons: (
     }
 }
 
-// A linked element header (header_link) is underlined like a text link, as on typo3.com, so it reads as a
+// A linked element header (header_link) is underlined like a text link, as on Hottie, so it reads as a
 // link; on a coloured frame or card in that background's link decoration colour. Bundle candidate.
 .page-main :is(.element-header, .element-subheader) a {
     color: inherit;

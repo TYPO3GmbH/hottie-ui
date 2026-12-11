@@ -1,8 +1,9 @@
 # hottie-ui
 
 The TYPO3 GmbH look as one build: the Unified UI, which moved here from
-`t3g/symfony-template-bundle`, plus what `site-typo3` needs on top. The bundle (from version 8) and the TYPO3
-extension `hottie_theme` load its `dist/`, so the look changes in one place.
+`t3g/symfony-template-bundle`, plus what Hottie needs on top. Hottie, the Home of TYPO3, is the one TYPO3 installation behind
+typo3.com, typo3.org and the other sites. The Symfony apps load the `dist/` through the bundle (from
+version 8), Hottie through the extension `hottie_theme`, so the look changes in one place.
 
 ```
 npm install
@@ -14,7 +15,7 @@ npm run build            # write dist/, which is committed: consumers install t3
 | `app.css`, `app.js`                 | the Unified UI: Bootstrap, its components, its behaviour |
 | `navbar.js`                         | the navbar's fitting script                              |
 | `webfont.css`, `fonts/`             | Source Sans 3 and Source Code Pro                        |
-| `site.css`                          | additions for site-typo3 content                         |
+| `site.css`                          | additions for Hottie content                         |
 | `icons/`, `images/`                 | TYPO3 icons and the Unified UI's images                  |
 | `manifest.json`, `entrypoints.json` | what each entry needs, for Encore or a template helper   |
 

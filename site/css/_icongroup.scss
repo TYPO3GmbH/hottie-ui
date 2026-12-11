@@ -1,6 +1,6 @@
-// The icon colors and sizes site-typo3's Icon Group offers on top of the Unified UI's .icongroup.
+// The icon colors and sizes Hottie's Icon Group offers on top of the Unified UI's .icongroup.
 // A soft color takes its accent: the background tint itself would vanish on white.
-// Without a color the icon takes the text color, as on typo3.com (user decision 2026-12-04).
+// Without a color the icon takes the text color, as on Hottie (user decision 2026-12-04).
 .icongroup {
     --icongroup-icon-color: currentColor;
 }
@@ -26,7 +26,7 @@ $icongroup-icon-colors: (
 .icongroup-item-icon-size-large {
     --icongroup-icon-size: 120px;
 }
-// bk2k:icon writes width="16" on the svg; it fills the icon's box. Some icons of site-typo3's set reach
+// bk2k:icon writes width="16" on the svg; it fills the icon's box. Some icons of Hottie's set reach
 // past their viewBox (the lock 32 units above it), so the svg draws beyond its box instead of cutting
 // them off, as live does.
 .icongroup-item-icon svg,
@@ -39,7 +39,7 @@ $icongroup-icon-colors: (
     height: 100%;
 }
 // On content pages the item's title is small beside its icon, 1.25 times the fluid body size, with its
-// text right below it in the light weight, as on typo3.com (user decision 2026-12-07).
+// text right below it in the light weight, as on Hottie (user decision 2026-12-07).
 .type-fluid {
     .icongroup-item-text-header {
         font-size: 1.25em;

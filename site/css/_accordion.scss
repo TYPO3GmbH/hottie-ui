@@ -1,4 +1,4 @@
-// Accordion in content as on typo3.com: .accordion-flush rows without a box, the title in the size
+// Accordion in content as on Hottie: .accordion-flush rows without a box, the title in the size
 // of its heading level (subitems_header_layout, sized by .type-fluid) and the item icon before it.
 .type-fluid .accordion-flush {
     --#{$prefix}accordion-btn-padding-x: 0;
@@ -14,7 +14,7 @@
         font-size: inherit;
         font-weight: var(--weight-regular);
         line-height: 1.2;
-        // No line between an open title and its text, as on typo3.com; the focus ring is an outline
+        // No line between an open title and its text, as on Hottie; the focus ring is an outline
         &:not(.collapsed) {
             box-shadow: none;
         }

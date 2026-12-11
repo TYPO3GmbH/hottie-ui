@@ -1,6 +1,6 @@
-# site-typo3 content usage
+# Hottie content usage
 
-What `site-typo3` really renders, counted 2026-12-02 on live data (`ddev sync` into the migration
+What Hottie really renders, counted 2026-12-02 on live data (`ddev sync` into the migration
 instance): visible content elements on visible pages, default language. "Blog" counts elements on
 blog posts (`doktype` 137, 3,719 posts), "Other" everything else. It is the evidence for which
 content elements the `hottie_theme` extension carries (`docs/guides/distribution.md`).

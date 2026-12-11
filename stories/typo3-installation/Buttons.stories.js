@@ -1,11 +1,11 @@
 import { asset, icon } from '../helpers.js';
 
 export default {
-    title: "Website/Buttons & icon group",
+    title: "TYPO3 installation/Buttons & icon group",
     parameters: {
         docs: {
             description: {
-                component: 'The button groups of the content element buttons and the content element icongroup. From `site.css`; the demos sit in `.type-fluid` as the content of site-typo3 does.',
+                component: 'The button groups of the content element buttons and the content element icongroup. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },

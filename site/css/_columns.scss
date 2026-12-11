@@ -36,7 +36,7 @@
     }
 }
 
-// The gap between columns and between stacked elements grows with the screen, as on typo3.com
+// The gap between columns and between stacked elements grows with the screen, as on Hottie
 // (typo3_site_package's $contentcontainer-gaps, on the Unified UI's breakpoints).
 $columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl: 2.5rem);
 .columns {
@@ -48,7 +48,7 @@ $columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl
     }
 }
 
-// A coloured element in Columns (a card) has room inside like a coloured container on typo3.com: 24px at
+// A coloured element in Columns (a card) has room inside like a coloured container on Hottie: 24px at
 // 600px wide, 45px at 1920px. Cards of a card grid inside it keep the Unified UI's.
 .columns .frame-inner > .card > .card-body {
     padding: clamp(1.25rem, calc(.9034rem + 1.5909vw), 2.8125rem);
@@ -56,7 +56,7 @@ $columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl
 
 // Columns with one column may keep its content to a share of the width, clear of a background image:
 // the site package's field "restrict content width", written as --frame-content-width. Below lg the text
-// runs over the image, so a card with an image darkens it and takes the darker colours, as on typo3.com.
+// runs over the image, so a card with an image darkens it and takes the darker colours, as on Hottie.
 // "Darken on mobile" in the background image options does the same for any card.
 $columns-content-width-inner: '.frame-type-hottie_columns[style*="--frame-content-width"] > .frame-group-container > .frame-group-inner > .frame-container > .frame-inner';
 #{$columns-content-width-inner} {

@@ -1,11 +1,11 @@
 import { asset, icon } from '../helpers.js';
 
 export default {
-    title: "Website/Links & lists",
+    title: "TYPO3 installation/Links & lists",
     parameters: {
         docs: {
             description: {
-                component: 'The link and list styles editors pick in the rich text editor of site-typo3, and the lists of the subpage menu and of file downloads. From `site.css`; the demos sit in `.type-fluid` as the content of site-typo3 does.',
+                component: 'The link and list styles editors pick in the rich text editor of Hottie, and the lists of the subpage menu and of file downloads. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },
