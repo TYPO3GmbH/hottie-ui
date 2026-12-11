@@ -12,6 +12,7 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 | File                                | Content                                                                                  |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
 | `app.css`, `app.js` (+ its chunks)  | the Unified UI: Bootstrap 5.3, its components and behaviour, Prism, the TYPO3 icons' CSS |
+| `css/tokens.css`, `css/base.css`, `css/components/<name>.css` | `app.css` in parts: tokens, base, one file per component. Load tokens and base first, then the components in the order of `app.scss`; `bin/split-css.mjs` checks that the parts hold exactly the rules of `app.css` |
 | `navbar.js`                         | the navbar's fitting script                                                              |
 | `webfont.css`, `fonts/`             | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
 | `site.css`                          | additions for Hottie content the Unified UI does not style                           |

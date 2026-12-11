@@ -1,0 +1,1 @@
+.chart-tooltip{position:fixed;z-index:1080;max-width:20rem;padding:.25rem .5rem;border-radius:var(--bs-border-radius);background:var(--bs-emphasis-color);color:var(--bs-body-bg);font-size:var(--text-2xs);font-variant-numeric:tabular-nums;line-height:var(--leading);white-space:pre-line;pointer-events:none}.chart-tooltip[hidden]{display:none}canvas{max-width:100%}

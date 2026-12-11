@@ -13,6 +13,8 @@ npm run build            # write dist/, which is committed: consumers install t3
 | In `dist/`                          | For                                                      |
 | ----------------------------------- | -------------------------------------------------------- |
 | `app.css`, `app.js`                 | the Unified UI: Bootstrap, its components, its behaviour |
+| `css/tokens.css`, `css/base.css`    | the parts of `app.css` to pick from: the tokens, Bootstrap with the icons |
+| `css/components/<name>.css`         | one file per component; load them after `base.css`, in the order of `app.scss` |
 | `navbar.js`                         | the navbar's fitting script                              |
 | `webfont.css`, `fonts/`             | Source Sans 3 and Source Code Pro                        |
 | `site.css`                          | additions for Hottie content                         |

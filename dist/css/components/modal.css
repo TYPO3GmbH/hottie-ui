@@ -1,0 +1,1 @@
+.modal-content{border:var(--bs-border-width) solid var(--line);-webkit-box-shadow:var(--panel-shadow);box-shadow:var(--panel-shadow)}.modal-body,.modal-footer,.modal-header{padding:clamp(.75rem,.75rem + .625vw,1.5625rem)}
