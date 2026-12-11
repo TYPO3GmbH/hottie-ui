@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Links & lists · hottie-ui site/</title>
+    <link rel="stylesheet" href="../dist/webfont.css">
+    <link rel="stylesheet" href="../dist/app.css">
+    <link rel="stylesheet" href="../dist/site.css">
+    <script type="module" src="demo.js"></script>
+</head>
+<body>
+<main class="container py-5">
+    <nav class="mb-4" data-demo-nav></nav>
+    <header class="styleguide-header">
+        <div>
+            <h1 class="styleguide-title">Links & lists</h1>
+            <p class="styleguide-summary">The link and list styles editors pick in the rich text editor of site-typo3, and the lists of the subpage menu and of file downloads.</p>
+        </div>
+    </header>
+    <section class="styleguide-demo" id="links">
+        <header class="styleguide-demo-header">
+            <h2 class="styleguide-demo-title"><a href="#links">Links with an icon</a></h2>
+            <p class="styleguide-demo-description"><code>.link-arrow</code>, <code>.link-chevron</code>, <code>.link-external</code> and <code>.link-mail</code> put a 1em icon after the link in its text colour, joined to the last word so a wrapped label keeps it.</p>
+        </header>
+        <div class="styleguide-demo-frame">
+            <div class="styleguide-demo-preview">
+                <div class="type-fluid">
+                <p><a href="#" class="link-arrow">Get to know us</a></p>
+                <p><a href="#" class="link-chevron"><strong>Learn how to get connected</strong></a></p>
+                <p><a href="https://extensions.typo3.org/extension/deepltranslate_core" target="_blank" class="link-external" rel="noreferrer"><strong>DeepL Extension</strong></a></p>
+                <p><a href="mailto:info@typo3.com" class="link-mail">Get in touch to participate with your association at T3CON!</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="styleguide-demo" id="lists">
+        <header class="styleguide-demo-header">
+            <h2 class="styleguide-demo-title"><a href="#lists">Lists with an icon</a></h2>
+            <p class="styleguide-demo-description"><code>ul.list-chevron</code>, <code>ul.list-warning</code> and <code>ul.list-ban</code> in the box of <code>ul.list-check</code>. The chevron takes the link colour of the frame (<code>--frame-link-color</code>).</p>
+        </header>
+        <div class="styleguide-demo-frame">
+            <div class="styleguide-demo-preview">
+                <div class="type-fluid">
+                <ul class="list-chevron">
+                    <li><span><strong>Attend</strong> an event</span></li>
+                    <li><span><strong>Give a talk</strong> or tutorial</span></li>
+                    <li><span><strong>Organize</strong> an event</span></li>
+                </ul>
+                <ul class="list-warning">
+                    <li>Security vulnerabilities</li>
+                    <li>Browser compatibility problems</li>
+                    <li>Legal compliance issues</li>
+                </ul>
+                <ul class="list-ban">
+                    <li>No security updates</li>
+                    <li>No bug fixes</li>
+                    <li>No support for new PHP versions</li>
+                </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="styleguide-demo" id="subpages">
+        <header class="styleguide-demo-header">
+            <h2 class="styleguide-demo-title"><a href="#subpages">Subpage menu</a></h2>
+            <p class="styleguide-demo-description">The content element menu_subpages: <code>ul.list-chevron.menu-subpages</code>, its links medium.</p>
+        </header>
+        <div class="styleguide-demo-frame">
+            <div class="styleguide-demo-preview">
+                <div class="type-fluid">
+                <ul class="list-chevron menu-subpages">
+                    <li><a href="#" title="Austria">Austria</a></li>
+                    <li><a href="#" title="Austria - Tirol">Austria - Tirol</a></li>
+                    <li><a href="#" title="Rwanda">Rwanda</a></li>
+                    <li><a href="#" title="Ukraine">Ukraine</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="styleguide-demo" id="uploads">
+        <header class="styleguide-demo-header">
+            <h2 class="styleguide-demo-title"><a href="#uploads">File downloads</a></h2>
+            <p class="styleguide-demo-description">The content element uploads as a <code>.list-group</code> with <code>.filelink-list</code>: one row per file with a download icon in the link colour; size and description stand small below the name.</p>
+        </header>
+        <div class="styleguide-demo-frame">
+            <div class="styleguide-demo-preview">
+                <div class="type-fluid">
+                <ul class="list-group filelink-list">
+                    <li class="list-group-item filelink-item">
+                        <i data-icon="actions-download"></i>
+                        <div class="filelink-body">
+                            <a href="#" title="GA_2019.pdf">GA_2019.pdf</a>
+                        </div>
+                    </li>
+                    <li class="list-group-item filelink-item">
+                        <i data-icon="actions-download"></i>
+                        <div class="filelink-body">
+                            <a href="#" title="Protocol_GA_2019.pdf">Protocol_GA_2019.pdf</a>
+                        </div>
+                    </li>
+                    <li class="list-group-item filelink-item">
+                        <i data-icon="actions-download"></i>
+                        <div class="filelink-body">
+                            <a href="#" title="Voting_authorization_2019.pdf">Voting_authorization_2019.pdf</a>
+                        </div>
+                    </li>
+                </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
