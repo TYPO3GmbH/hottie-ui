@@ -5,7 +5,7 @@ import { create } from 'storybook/theming';
 export default create({
     base: 'light',
     // HTML, so the name takes Source Sans 3 from the page; an SVG image could not load the font.
-    brandTitle: '<span style="display:inline-flex;align-items:center;gap:10px;font:700 22px/1 \'Source Sans 3\',sans-serif;color:#1a1a1a"><img src="brand/hottie-ui.svg" alt="" width="32" height="32"><span>hottie<span style="color:#ed6d05">-ui</span></span></span>',
+    brandTitle: '<span style="display:inline-flex;align-items:center;gap:10px;font:900 24px/1 \'Source Sans 3\',sans-serif;letter-spacing:-.045em;color:#1a1a1a"><img src="brand/hottie-ui.svg" alt="" width="32" height="32"><span>hottie<span style="color:#ed6d05">ui</span></span></span>',
     brandUrl: 'https://github.com/TYPO3GmbH/hottie-ui',
     brandTarget: '_self',
     fontBase: '"Source Sans 3", "Source Sans Pro", sans-serif',
