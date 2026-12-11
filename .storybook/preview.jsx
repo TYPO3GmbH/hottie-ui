@@ -1,4 +1,5 @@
-import { Canvas, Description, Heading, Source, Title, useOf } from '@storybook/addon-docs/blocks';
+import { useContext } from 'react';
+import { Canvas, Description, DocsContext, Heading, Source, Title, useOf } from '@storybook/addon-docs/blocks';
 import { loadManifest } from '../stories/helpers.js';
 
 // A docs page: each story once, with its HTML in the canvas and, where a consumer renders it with
@@ -28,11 +29,12 @@ const Story = ({ story }) => {
 
 const page = () => {
     const { csfFile } = useOf('meta', ['meta']);
+    const stories = useContext(DocsContext).componentStoriesFromCSFFile(csfFile);
     return (
         <>
             <Title />
             <Description />
-            {Object.values(csfFile.stories).map((story) => (
+            {stories.map((story) => (
                 <Story key={story.id} story={story} />
             ))}
         </>
@@ -55,21 +57,26 @@ const fitFrame = () => {
     }).observe(root);
 };
 
+// A whole page also takes the fitting of the navbar and the TYPO3 universe bar, as the bundle's
+// layout loads them.
+const script = (src, attributes = {}) =>
+    new Promise((resolve) => {
+        const element = Object.assign(document.createElement('script'), { src, ...attributes });
+        element.onload = element.onerror = resolve;
+        document.head.append(element);
+    });
+
 let app;
-const withApp = (story) => {
+const withApp = (story, { parameters }) => {
     const node = story();
     if (!app) fitFrame();
-    app ??= new Promise((resolve) =>
-        setTimeout(() => {
-            const script = document.createElement('script');
-            script.src = 'dist/app.js';
-            script.onload = () => {
-                document.dispatchEvent(new Event('DOMContentLoaded'));
-                resolve();
-            };
-            document.head.append(script);
-        }, 300),
-    );
+    app ??= new Promise((resolve) => setTimeout(resolve, 300))
+        .then(() => script('dist/app.js'))
+        .then(() => parameters.hottie?.page && script('dist/navbar.js'))
+        .then(() => {
+            document.dispatchEvent(new Event('DOMContentLoaded'));
+            if (parameters.hottie?.page) script('https://cdn.typo3.com/typo3infrastructure/universe/dist/typo3-universe.js', { type: 'module' });
+        });
     return node;
 };
 
@@ -79,7 +86,7 @@ export default {
     tags: ['autodocs'],
     parameters: {
         layout: 'padded',
-        options: { storySort: { order: ["Introduction", ["Foundations", ["Design tokens", ["Colors", "Typography", "Spacing & shape"], "Icons", "Text", "Heading", "Colors", "Tokens", "Frame", "Content section"]], "Navigation", ["Navigation", "Breadcrumb", "Contents", "View tabs", "Steps", "Dropdown", "Toggle", "Details menu"], "Actions & forms", ["Button", "Icon toolbar", "Form", "Form layout", "Title field", "Chip", "Chip select", "File upload", "Icon picker", "Day picker", "Person search", "Search field", "Dialog", "Live toggle", "Choice card", "Switch to"], "Feedback", ["Alert", "Badge", "Change size", "Timer", "Status", "Tag label", "Progress", "Meter", "Empty state", "Toast", "Notice", "Step list"], "Cards", ["Card", "Detail page", "Info card", "Board card", "Record card", "Link tile", "Action banner", "Certification tile", "Certification & membership badges", "Account summary", "Stat tile", "Pricing", "Dashboard", "Guide", "Panel card", "Widget grid"], "Lists & data", ["Row list", "Timeline", "Change list", "Table", "DataTable", "Fact list", "Code name", "Code box", "Log view", "Aggregation", "Accordion", "Show more", "User", "Avatar", "Kanban board", "Activity feed", "Identity & rank"], "Charts", ["Chart palette & tooltip", "Trend & sparkline", "Bar rows", "Column chart"], "Content", "Symfony", ["Twig functions", "PDF GmbH", "PDF Assoc"]] } },
+        options: { storySort: { order: ["Introduction", ["Foundations", ["Design tokens", ["Colors", "Typography", "Spacing & shape"], "Icons", "Text", "Heading", "Colors", "Tokens", "Frame", "Content section"]], "Navigation", ["Navigation", "Breadcrumb", "Contents", "View tabs", "Steps", "Dropdown", "Toggle", "Details menu"], "Actions & forms", ["Button", "Icon toolbar", "Form", "Form layout", "Title field", "Chip", "Chip select", "File upload", "Icon picker", "Day picker", "Person search", "Search field", "Dialog", "Live toggle", "Choice card", "Switch to"], "Feedback", ["Alert", "Badge", "Change size", "Timer", "Status", "Tag label", "Progress", "Meter", "Empty state", "Toast", "Notice", "Step list"], "Cards", ["Card", "Detail page", "Info card", "Board card", "Record card", "Link tile", "Action banner", "Certification tile", "Certification & membership badges", "Account summary", "Stat tile", "Pricing", "Dashboard", "Guide", "Panel card", "Widget grid"], "Lists & data", ["Row list", "Timeline", "Change list", "Table", "DataTable", "Fact list", "Code name", "Code box", "Log view", "Aggregation", "Accordion", "Show more", "User", "Avatar", "Kanban board", "Activity feed", "Identity & rank"], "Charts", ["Chart palette & tooltip", "Trend & sparkline", "Bar rows", "Column chart"], "Examples", ["Forger", "my.typo3.org", "Exam", "get.typo3.org", "Reimbursement"], "Content", "Symfony", ["Twig functions", "PDF GmbH", "PDF Assoc"]] } },
         docs: { page, source: { type: 'dynamic', language: 'html' } },
     },
 };
