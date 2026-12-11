@@ -1,7 +1,7 @@
 import { tokens, tokenTable } from '../helpers.js';
 
 export default {
-    title: 'Foundations/Spacing & shape',
+    title: 'Foundations/Design tokens/Spacing & shape',
     parameters: {
         docs: {
             description: { component: 'Spaces for paddings, margins and gaps, the radii, the shadows from a card (1) to a dialog (4), the panel every card and tile is built from, and the durations of transitions.' },

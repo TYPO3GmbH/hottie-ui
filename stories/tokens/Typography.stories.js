@@ -3,7 +3,7 @@ import { tokens, tokenTable } from '../helpers.js';
 const isSize = (t) => /^--text-(\d|[0-9]*x|sm|base|md|lg|h\d)/.test(t.name);
 
 export default {
-    title: 'Foundations/Typography',
+    title: 'Foundations/Design tokens/Typography',
     parameters: {
         docs: {
             description: {

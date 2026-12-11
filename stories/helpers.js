@@ -50,3 +50,6 @@ export function tokenTable(list, sample, { sampleLabel = 'Preview' } = {}) {
         .join('');
     return `<table class="table align-middle"><thead><tr><th>${sampleLabel}</th><th>Token</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
+
+// Markup as nodes, so an inline <script> of a demo runs as it does on a page.
+export const fragment = (html) => document.createRange().createContextualFragment(html);
