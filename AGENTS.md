@@ -35,7 +35,8 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 
 - **The Unified UI is the target.** Never re-implement or re-measure what it has.
 - **The Storybook is the styleguide**, for every consumer: https://typo3gmbh.github.io/hottie-ui/
-  It replaces the styleguide of the bundle, whose demos move here. Every component and every
+  The bundle's demos moved here; its `/styleguide/` only checks its PHP side (Twig functions,
+  form theme, PDF layouts). Every component and every
   `site/` addition gets a story with the markup its consumers render; Foundations read the tokens
   live from `app.css`, never copy values into a story.
 - **`assets/` is the Unified UI and lives here.** A change to it is made here, not in the bundle.
