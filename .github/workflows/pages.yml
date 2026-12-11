@@ -1,10 +1,10 @@
 name: Pages
 
-# Publishes the demo pages of site/ together with the dist/ they load.
+# Publishes the Storybook, built from stories/ and the committed dist/.
 on:
   push:
     branches: [main]
-    paths: ['demo/**', 'dist/**', '.github/workflows/pages.yml']
+    paths: ['.storybook/**', 'stories/**', 'dist/**', 'package.json', 'package-lock.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -21,16 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}demo/
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble the site
-        run: |
-          mkdir _site
-          cp -R demo dist _site/
-          printf '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=demo/"><title>hottie-ui</title>\n' > _site/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build-storybook
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: storybook-static
       - id: deployment
         uses: actions/deploy-pages@v4
