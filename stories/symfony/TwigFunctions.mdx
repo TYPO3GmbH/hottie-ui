@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Symfony/Twig functions" />
+
+# Twig functions
+
+Symfony applications render the markup of this Storybook with `t3g/symfony-template-bundle`. Its
+layout, its form theme and these Twig extensions write the same HTML the stories show; the Twig tab
+below a story shows the call. TYPO3 renders the same HTML with Fluid.
+
+| Function or filter                                                                    | Extension of the bundle |
+| ------------------------------------------------------------------------------------- | ----------------------- |
+| `icon()`                                                                              | IconExtension           |
+| `avatar()`                                                                            | AvatarExtension         |
+| `frame()`, `example()`                                                                | BlockExtension          |
+| `template_breadcrumb()`, `template_breadcrumb_home()`                                 | BreadcrumbExtension     |
+| `to_datetime()`, `localtime()`, `localdatetime()`, `localdate()`, `relativetime()`, `timediff()` | DateTimeExtension |
+| `text_expand()`                                                                       | TextExtension           |
+| `template_function_exist()`, `template_function_call()`                               | TemplateExtension       |
+| `\|autolink`                                                                          | AutolinkExtension       |
+| `\|markdown`                                                                          | MarkdownExtension       |
+
+The PDF layouts of the bundle are under Symfony as well: they are rendered to PDF on the server.
