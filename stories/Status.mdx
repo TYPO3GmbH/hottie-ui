@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { toId } from 'storybook/internal/csf';
+import open from './status.json';
+
+<Meta title="Status" />
+
+# Status
+
+What is open in the Unified UI and in the pages of the Symfony apps: bugs, tasks and what still needs
+a look. A component shows its own items on its page as well. An item goes when it is done; a new one
+goes into `stories/status.json`.
+
+export const kinds = { bug: 'Bug', task: 'Task', check: 'Check' };
+export const link = (item) => (item.story ? `./?path=/${item.name ? 'story' : 'docs'}/${toId(item.story, item.name ?? 'docs')}` : null);
+export const Open = ({ area }) => (
+    <table>
+        <thead><tr><th>Type</th><th>Where</th><th>What</th></tr></thead>
+        <tbody>
+            {open.filter((item) => item.area === area).map((item, index) => (
+                <tr key={index}>
+                    <td>{kinds[item.type]}</td>
+                    <td>{item.story ? <a href={link(item)} target="_top">{item.story.split('/').pop()}{item.name ? ` › ${item.name}` : ''}</a> : '–'}</td>
+                    <td><strong>{item.title}</strong>{item.note ? <><br />{item.note}</> : null}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+);
+
+## Components
+
+<Open area="Components" />
+
+## Pages of the Symfony apps
+
+<Open area="Examples" />
+
+## Forger
+
+<Open area="Forger" />

@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { Canvas, Description, DocsContext, Heading, Source, Title, useOf } from '@storybook/addon-docs/blocks';
 import { loadManifest } from '../stories/helpers.js';
 import theme from './theme.js';
+import open from '../stories/status.json';
 
 // A docs page: each story once, with its HTML in the canvas and, where a consumer renders it with
 // a template, the Twig call and its data below.
@@ -28,6 +29,24 @@ const Story = ({ story }) => {
     );
 };
 
+// The open items of stories/status.json that belong to this page, as on the Status page.
+const Open = ({ title }) => {
+    const items = open.filter((item) => item.story === title);
+    if (!items.length) return null;
+    return (
+        <div className="sb-hottie-open">
+            <strong>Open</strong>
+            <ul>
+                {items.map((item, index) => (
+                    <li key={index}>
+                        {item.type}: {item.name ? `${item.name}: ` : ''}{item.title}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
+
 const page = () => {
     const { csfFile } = useOf('meta', ['meta']);
     const stories = useContext(DocsContext).componentStoriesFromCSFFile(csfFile);
@@ -35,6 +54,7 @@ const page = () => {
         <>
             <Title />
             <Description />
+            <Open title={csfFile.meta.title} />
             {stories.map((story) => (
                 <Story key={story.id} story={story} />
             ))}
