@@ -11,7 +11,8 @@
         "build": "encore production --progress",
         "build:dev": "encore dev",
         "storybook": "storybook dev -p 6006 --no-open",
-        "build-storybook": "storybook build -o storybook-static"
+        "build-storybook": "storybook build -o storybook-static",
+        "usage": "node bin/usage.mjs"
     },
     "dependencies": {
         "@popperjs/core": "^2.11.8",

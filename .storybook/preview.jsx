@@ -3,6 +3,7 @@ import { Canvas, Description, DocsContext, Heading, Source, Title, useOf } from 
 import { loadManifest } from '../stories/helpers.js';
 import theme from './theme.js';
 import open from '../stories/status.json';
+import usage from '../stories/usage.json';
 
 // A docs page: each story once, with its HTML in the canvas and, where a consumer renders it with
 // a template, the Twig call and its data below.
@@ -47,6 +48,36 @@ const Open = ({ title }) => {
     );
 };
 
+// Where the consumers use the component, from stories/usage.json (node bin/usage.mjs): per consumer
+// the files with the classes of hottie-ui and those that still build the same thing themselves.
+const Usage = ({ title }) => {
+    const perConsumer = usage.components[title];
+    if (!perConsumer) return <p className="sb-hottie-usage">Used by none of {usage.consumers.join(', ')}.</p>;
+    return (
+        <details className="sb-hottie-usage">
+            <summary>
+                Used by{' '}
+                {Object.entries(perConsumer)
+                    .map(([consumer, found]) => `${consumer} (${found.length})`)
+                    .join(', ')}
+            </summary>
+            {Object.entries(perConsumer).map(([consumer, found]) => (
+                <div key={consumer}>
+                    <strong>{consumer}</strong>
+                    <ul>
+                        {found.map((file) => (
+                            <li key={file.file}>
+                                <code>{file.file}</code> {file.via === 'own' ? '(own classes: ' : '('}
+                                {file.matches.join(', ')})
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </details>
+    );
+};
+
 const page = () => {
     const { csfFile } = useOf('meta', ['meta']);
     const stories = useContext(DocsContext).componentStoriesFromCSFFile(csfFile);
@@ -54,6 +85,7 @@ const page = () => {
         <>
             <Title />
             <Description />
+            <Usage title={csfFile.meta.title} />
             <Open title={csfFile.meta.title} />
             {stories.map((story) => (
                 <Story key={story.id} story={story} />

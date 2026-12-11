@@ -19,3 +19,5 @@
 /.nvmrc export-ignore
 /.prettierignore export-ignore
 /.prettierrc.json export-ignore
+/bin export-ignore
+/usage export-ignore

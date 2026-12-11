@@ -1,0 +1,1064 @@
+{
+    "text": {
+        "story": "Components/Text",
+        "bundle": [
+            "text-pre-wrap",
+            "text-inherit",
+            "text-underline"
+        ],
+        "own": [
+            "timeline-comment-text"
+        ]
+    },
+    "heading": {
+        "story": "Components/Heading",
+        "bundle": [
+            "section-heading",
+            "section-title",
+            "hero",
+            "hero-layout",
+            "page-intro",
+            "page-section"
+        ],
+        "own": [
+            "runs-heading",
+            "runs-intro",
+            "runs-section",
+            "runs-list-header",
+            "people-person"
+        ],
+        "patterns": [
+            "/{%\\s*block\\s+page_title\\b/"
+        ]
+    },
+    "color": {
+        "story": "Foundations/Design tokens/Color swatches",
+        "bundle": [
+            "color-swatches",
+            "color-swatch"
+        ],
+        "patterns": [
+            "/var\\(--((color|tone)-[a-z-]+|text(-muted|-faint)?|link(-hover)?|surface(-[23])?|line(-strong|-overlay)?|active)\\)/"
+        ]
+    },
+    "token": {
+        "story": "Foundations/Design tokens/Tokens in use",
+        "bundle": [
+            "token-list",
+            "token-boxes"
+        ],
+        "patterns": [
+            "/var\\(--(text-(?!muted|faint)|weight|leading|duration|space|radius|elev|font|focus|selection|panel|pill|badge)[a-z0-9-]*\\)/"
+        ]
+    },
+    "frame": {
+        "story": "Components/Frame",
+        "patterns": [
+            "/{%\\s*frame\\b/"
+        ]
+    },
+    "contentsection": {
+        "story": "Components/Content section",
+        "bundle": [
+            "content-section"
+        ]
+    },
+    "navigation": {
+        "story": "Components/Navigation",
+        "patterns": [
+            "/extends\\s+[\\\\\\w]*\\\\TemplateBundle\\\\Menu\\\\MenuBuilder|use T3G\\\\Bundle\\\\TemplateBundle\\\\Menu\\\\MenuBuilder/"
+        ]
+    },
+    "breadcrumb": {
+        "story": "Components/Breadcrumb",
+        "bundle": [
+            "breadcrumb-trail"
+        ],
+        "own": [
+            "breadcrumb-nav"
+        ],
+        "patterns": [
+            "/breadcrumb\\.trail\\(|template_breadcrumb\\(/"
+        ]
+    },
+    "viewtabs": {
+        "story": "Components/View tabs",
+        "bundle": [
+            "view-tabs",
+            "view-tab",
+            "view-tab-count"
+        ],
+        "own": [
+            "search-tabs"
+        ]
+    },
+    "steps": {
+        "story": "Components/Steps",
+        "bundle": [
+            "step-cards",
+            "steps"
+        ],
+        "own": [
+            "get-involved-steps",
+            "report-issue-steps"
+        ]
+    },
+    "dropdown": {
+        "story": "Components/Dropdown",
+        "bundle": [
+            "dropdown-menu",
+            "dropdown-toggle",
+            "dropdown-button",
+            "dropdown-item-count",
+            "dropdown-item-body",
+            "dropdown-picks",
+            "dropdown-menu-wide",
+            "dropdown-menu-fit"
+        ]
+    },
+    "toggle": {
+        "story": "Components/Toggle",
+        "bundle": [
+            "toggle-group",
+            "toggle-item"
+        ],
+        "own": [
+            "stream-segmented",
+            "overview-view-toggle",
+            "runs-filters",
+            "rst-segmented",
+            "rst-switch",
+            "review-board-types"
+        ]
+    },
+    "detailsmenu": {
+        "story": "Components/Details menu",
+        "bundle": [
+            "details-menu",
+            "details-menu-picks",
+            "details-menu-pick"
+        ],
+        "own": [
+            "stream-menu",
+            "stream-people-panel",
+            "stream-menu-person",
+            "stream-daypicker-panel",
+            "stream-year-panel",
+            "stream-year-choices",
+            "stream-year-choice"
+        ]
+    },
+    "button": {
+        "story": "Components/Button",
+        "bundle": [
+            "btn",
+            "btn-default",
+            "btn-primary",
+            "btn-secondary",
+            "btn-success",
+            "btn-danger",
+            "btn-light",
+            "btn-xs",
+            "btn-pill",
+            "btn-toggle",
+            "btn-when-busy",
+            "btn-when-idle",
+            "btn-group",
+            "dropdown-toggle-split"
+        ],
+        "own": [
+            "stream-follow"
+        ]
+    },
+    "icontoolbar": {
+        "story": "Components/Icon toolbar",
+        "bundle": [
+            "icon-toolbar",
+            "icon-tool",
+            "icon-toolbar-group"
+        ],
+        "own": [
+            "sprint-board-tools",
+            "sprint-board-tool",
+            "sprint-board-delete",
+            "rst-toolbar",
+            "rst-tool-group",
+            "rst-tool",
+            "rst-tool-code"
+        ]
+    },
+    "form": {
+        "story": "Components/Form",
+        "bundle": [
+            "form-control",
+            "form-select",
+            "form-check",
+            "form-check-input",
+            "form-check-label",
+            "check-grid",
+            "form-frame",
+            "is-attention"
+        ],
+        "own": [
+            "sprint-board-sort",
+            "mywork-interest-categories",
+            "rst-section-editor",
+            "rst-attention"
+        ],
+        "patterns": [
+            "/form_start\\(|form_row\\(|{{\\s*form\\(/"
+        ]
+    },
+    "formlayout": {
+        "story": "Components/Form layout",
+        "bundle": [
+            "form-layout",
+            "form-layout-main",
+            "form-layout-side",
+            "form-layout-actions",
+            "form-section",
+            "form-section-title",
+            "form-hint",
+            "group-title",
+            "form-grid",
+            "form-compact",
+            "form-no-optional",
+            "reveal-group",
+            "reveal-panel",
+            "reveal-trigger"
+        ],
+        "own": [
+            "board-form",
+            "board-form-main",
+            "board-form-side",
+            "board-form-actions",
+            "board-form-section",
+            "board-form-section-title",
+            "board-form-hint",
+            "board-form-group-title",
+            "board-preview-title",
+            "board-form-grid",
+            "board-form-preview",
+            "board-access"
+        ]
+    },
+    "titlefield": {
+        "story": "Components/Title field",
+        "bundle": [
+            "title-field",
+            "title-field-text",
+            "title-field-edit",
+            "title-field-input"
+        ],
+        "own": [
+            "sprint-board-name",
+            "sprint-board-name-field",
+            "board-form-name"
+        ]
+    },
+    "chip": {
+        "story": "Components/Chip",
+        "bundle": [
+            "chips",
+            "chip",
+            "chip-choices",
+            "chip-filter",
+            "chip-filter-head",
+            "chip-filter-label",
+            "chip-filter-summary",
+            "list-toolbar-actions"
+        ],
+        "own": [
+            "mywork-interests",
+            "effort-chip",
+            "rst-chips",
+            "task-card-chips",
+            "board-form-chips",
+            "board-form-trackers",
+            "board-form-trackers-head",
+            "board-form-label",
+            "board-form-trackers-summary"
+        ]
+    },
+    "iconpicker": {
+        "story": "Components/Icon picker",
+        "bundle": [
+            "icon-picker",
+            "icon-picker-grid",
+            "icon-picker-option",
+            "icon-picker-preview",
+            "icon-picker-search"
+        ]
+    },
+    "toc": {
+        "story": "Components/Contents",
+        "bundle": [
+            "toc-layout",
+            "toc",
+            "toc-title",
+            "toc-link"
+        ],
+        "own": [
+            "help-toc",
+            "help-toc-title"
+        ]
+    },
+    "fileupload": {
+        "story": "Components/File upload",
+        "bundle": [
+            "file-upload",
+            "file-upload-input"
+        ],
+        "own": [
+            "custom-file-container",
+            "custom-file-current",
+            "custom-file-preview"
+        ],
+        "patterns": [
+            "/FileUploadType|FileType::class|type=\"file\"/"
+        ]
+    },
+    "chipselect": {
+        "story": "Components/Chip select",
+        "bundle": [
+            "chip-select",
+            "chip-select-chips",
+            "chip-select-chip",
+            "chip-select-field",
+            "chip-select-remove",
+            "chip-select-menu",
+            "chip-select-option"
+        ]
+    },
+    "daypicker": {
+        "story": "Components/Day picker",
+        "bundle": [
+            "daypicker"
+        ],
+        "own": [
+            "stream-daypicker",
+            "stream-calendar"
+        ]
+    },
+    "personsearch": {
+        "story": "Components/Person search",
+        "bundle": [
+            "avatar-initials",
+            "person-picker",
+            "person-picked",
+            "person-picked-item",
+            "person-picked-remove",
+            "person-picked-title",
+            "person-picked-empty",
+            "person-picked-hint"
+        ],
+        "own": [
+            "mywork-following-add",
+            "board-members",
+            "board-members-list",
+            "board-members-item",
+            "board-members-remove",
+            "board-members-title",
+            "board-members-empty",
+            "board-members-hint",
+            "board-owners"
+        ]
+    },
+    "searchfield": {
+        "story": "Components/Search field",
+        "bundle": [
+            "search-field",
+            "search-field-box",
+            "search-field-results",
+            "search-field-option",
+            "search-field-option-body",
+            "search-field-meta",
+            "search-field-advanced",
+            "search-field-advanced-toggle",
+            "search-field-advanced-panel",
+            "search-field-advanced-foot"
+        ],
+        "own": [
+            "person-search",
+            "person-search-field",
+            "person-search-results",
+            "person-search-option"
+        ],
+        "patterns": [
+            "/data-search-suggest/"
+        ]
+    },
+    "dialog": {
+        "story": "Components/Dialog",
+        "bundle": [
+            "search-dialog",
+            "search-dialog-results",
+            "confirm-dialog",
+            "modal"
+        ],
+        "own": [
+            "runs-confirm"
+        ]
+    },
+    "livetoggle": {
+        "story": "Components/Live toggle",
+        "bundle": [
+            "live-toggle",
+            "live-indicator",
+            "live-region"
+        ],
+        "own": [
+            "runs-refresh",
+            "sprint-board-live"
+        ]
+    },
+    "choicecard": {
+        "story": "Components/Choice card",
+        "bundle": [
+            "choice-cards",
+            "choice-card"
+        ],
+        "own": [
+            "report-issue-kinds",
+            "board-access-choices",
+            "board-access-choice",
+            "shop-grid",
+            "membership-type-grid",
+            "form-check-box"
+        ]
+    },
+    "switchto": {
+        "story": "Components/Switch to",
+        "bundle": [
+            "switchto"
+        ]
+    },
+    "alert": {
+        "story": "Components/Alert",
+        "bundle": [
+            "alert"
+        ]
+    },
+    "badge": {
+        "story": "Components/Badge",
+        "bundle": [
+            "badge"
+        ],
+        "own": [
+            "aggregation-title-badge"
+        ]
+    },
+    "changesize": {
+        "story": "Components/Change size",
+        "bundle": [
+            "change-size"
+        ],
+        "own": [
+            "overview-list-size",
+            "overview-list-column-size"
+        ]
+    },
+    "timer": {
+        "story": "Components/Timer",
+        "bundle": [
+            "timer"
+        ],
+        "own": [
+            "exam-timer"
+        ]
+    },
+    "status": {
+        "story": "Components/Status",
+        "bundle": [
+            "status",
+            "status-pill",
+            "status-pills",
+            "status-votes"
+        ]
+    },
+    "taglabel": {
+        "story": "Components/Tag label",
+        "bundle": [
+            "tag-label"
+        ]
+    },
+    "progress": {
+        "story": "Components/Progress",
+        "bundle": [
+            "progress"
+        ]
+    },
+    "meter": {
+        "story": "Components/Meter",
+        "bundle": [
+            "meter",
+            "segment-bar",
+            "share-meter",
+            "history-bars"
+        ],
+        "own": [
+            "runs-history",
+            "overview-segments",
+            "duplicates-score-meter",
+            "stream-meter",
+            "system-tile-meter",
+            "system-versions",
+            "year-bar",
+            "board-preview-columns"
+        ]
+    },
+    "emptystate": {
+        "story": "Components/Empty state",
+        "bundle": [
+            "empty-state"
+        ],
+        "own": [
+            "mywork-empty",
+            "task-card-empty",
+            "overview-list-empty",
+            "sprint-board-column-empty",
+            "stream-empty",
+            "personal-card-empty"
+        ]
+    },
+    "toast": {
+        "story": "Components/Toast",
+        "bundle": [
+            "toast-stack",
+            "toast-note"
+        ],
+        "own": [
+            "copy-tooltip",
+            "runs-toasts",
+            "runs-toast"
+        ]
+    },
+    "notice": {
+        "story": "Components/Notice",
+        "bundle": [
+            "notice",
+            "help-hint"
+        ],
+        "own": [
+            "help-callout",
+            "certification-status-note",
+            "report-issue-security",
+            "runs-notice",
+            "runs-paused",
+            "runs-error",
+            "runs-warnings",
+            "system-why",
+            "detail-notice",
+            "restricted-notice"
+        ]
+    },
+    "steplist": {
+        "story": "Components/Step list",
+        "bundle": [
+            "step-list",
+            "progress-segments",
+            "step-progress"
+        ],
+        "own": [
+            "runs-steps",
+            "runs-segments",
+            "runs-progress"
+        ]
+    },
+    "card": {
+        "story": "Components/Card",
+        "bundle": [
+            "card",
+            "card-body",
+            "card-deck",
+            "card-group-element",
+            "card-grid",
+            "card-media",
+            "card-ribbon"
+        ],
+        "own": [
+            "certification-bundle-widget",
+            "suite-hero",
+            "certification-subscription-teaser"
+        ]
+    },
+    "detail": {
+        "story": "Components/Detail page",
+        "bundle": [
+            "detail",
+            "detail-body",
+            "detail-section-title"
+        ],
+        "own": [
+            "profile-header",
+            "review-header"
+        ]
+    },
+    "boardcard": {
+        "story": "Components/Board card",
+        "bundle": [
+            "board-card",
+            "board-cards",
+            "board-card-link"
+        ],
+        "own": [
+            "sprint-overview-card",
+            "sprint-overview-cards"
+        ]
+    },
+    "infocard": {
+        "story": "Components/Info card",
+        "bundle": [
+            "info-card",
+            "info-cards"
+        ],
+        "own": [
+            "task-card",
+            "overview-merged-card",
+            "person-card",
+            "system-card",
+            "suite-card"
+        ]
+    },
+    "recordcard": {
+        "story": "Components/Record card",
+        "bundle": [
+            "record-card",
+            "record-cards"
+        ],
+        "own": [
+            "runs-card",
+            "runs-jobs",
+            "runs-running"
+        ]
+    },
+    "linktile": {
+        "story": "Components/Link tile",
+        "bundle": [
+            "link-tiles",
+            "link-tile"
+        ]
+    },
+    "actionbanner": {
+        "story": "Components/Action banner",
+        "bundle": [
+            "action-banner"
+        ],
+        "own": [
+            "overview-invite",
+            "dashboard-shoppromotion"
+        ]
+    },
+    "certificationtile": {
+        "story": "Components/Certification tile",
+        "bundle": [
+            "certification-tiles",
+            "certification-tile"
+        ],
+        "own": [
+            "certification",
+            "dashboard-certification-card",
+            "dashboard-item-certification",
+            "cert-item",
+            "certification-mini"
+        ]
+    },
+    "badgeimage": {
+        "story": "Components/Certification & membership badges",
+        "patterns": [
+            "/images\\/badges\\//"
+        ],
+        "own": [
+            "cert-badge",
+            "membership-badge"
+        ]
+    },
+    "accountsummary": {
+        "story": "Components/Account summary",
+        "bundle": [
+            "account-summary"
+        ],
+        "own": [
+            "profile-dashboard-account",
+            "profile-header-item--user"
+        ]
+    },
+    "stattile": {
+        "story": "Components/Stat tile",
+        "bundle": [
+            "stat-tiles",
+            "stat-tile"
+        ],
+        "own": [
+            "stream-exchange",
+            "overview-stats",
+            "overview-stat",
+            "system-figure",
+            "person-card-figure",
+            "stream-tiles",
+            "stream-figure",
+            "runs-stats",
+            "runs-stat",
+            "system-tile",
+            "board-preview-total"
+        ]
+    },
+    "pricing": {
+        "story": "Components/Pricing",
+        "bundle": [
+            "pricing",
+            "pricing-grid",
+            "pricing-items",
+            "pricing-item",
+            "pricing-option"
+        ],
+        "own": [
+            "simple-product-grid",
+            "suite-price"
+        ]
+    },
+    "dashboard": {
+        "story": "Components/Dashboard",
+        "bundle": [
+            "dashboard",
+            "dashboard-item",
+            "dashboard-item-title",
+            "dashboard-item-body",
+            "dashboard-item-footer",
+            "dashboard-item-footer-link",
+            "dashboard-list",
+            "dashboard-actions"
+        ]
+    },
+    "guide": {
+        "story": "Components/Guide",
+        "bundle": [
+            "guide"
+        ]
+    },
+    "panelcard": {
+        "story": "Components/Panel card",
+        "bundle": [
+            "panel-cards",
+            "panel-card"
+        ],
+        "own": [
+            "overview-list",
+            "personal-card",
+            "mywork-overview"
+        ]
+    },
+    "widgetgrid": {
+        "story": "Components/Widget grid",
+        "bundle": [
+            "widget-grid"
+        ],
+        "own": [
+            "overview-lists",
+            "system-cards",
+            "stream-statistics",
+            "stream-dashboard",
+            "stream-widget"
+        ]
+    },
+    "rowlist": {
+        "story": "Components/Row list",
+        "bundle": [
+            "row-list",
+            "row-list-item",
+            "link-list",
+            "row-list-lead",
+            "row-list-sub",
+            "row-list-nested",
+            "row-list-path",
+            "row-list-tool"
+        ],
+        "own": [
+            "detail-files",
+            "detail-file-folder",
+            "detail-file-name",
+            "detail-file-facts",
+            "detail-file-gerrit",
+            "detail-file-comments",
+            "detail-file-status",
+            "duplicates-row",
+            "duplicates-side",
+            "duplicates-pair-issues",
+            "backport",
+            "backport-versions",
+            "detail-chain",
+            "task-card-items",
+            "task-card-empty",
+            "overview-list-item",
+            "overview-list-items",
+            "system-list-item",
+            "board-preview-issues",
+            "board-preview-issue-id",
+            "board-preview-issue-meta",
+            "board-preview-more"
+        ]
+    },
+    "timeline": {
+        "story": "Components/Timeline",
+        "bundle": [
+            "timeline",
+            "timeline-list",
+            "timeline-entry",
+            "release-timeline-row"
+        ],
+        "own": [
+            "certification-timeline",
+            "comments",
+            "year-timeline-row",
+            "message-list"
+        ]
+    },
+    "changelist": {
+        "story": "Components/Change list",
+        "bundle": [
+            "change-list"
+        ],
+        "own": [
+            "changelog"
+        ]
+    },
+    "table": {
+        "story": "Components/Table",
+        "bundle": [
+            "count-table",
+            "data-table",
+            "data-table-scroll",
+            "heatmap",
+            "calendar-heatmap"
+        ],
+        "own": [
+            "people-table",
+            "month-table",
+            "overview-data-table",
+            "leaderboard-table",
+            "leaderboard-channel",
+            "year-people-table",
+            "stream-heatmap",
+            "stream-calendar",
+            "runs-table",
+            "runs-table-card",
+            "runs-log-toggle",
+            "stream-table-scroll"
+        ]
+    },
+    "datatable": {
+        "story": "Components/DataTable",
+        "bundle": [
+            "datatable",
+            "datatable-table",
+            "datatable-action"
+        ]
+    },
+    "factlist": {
+        "story": "Components/Fact list",
+        "bundle": [
+            "fact-list",
+            "fact-tiles"
+        ],
+        "own": [
+            "system-facts",
+            "help-facts",
+            "detail-facts",
+            "runs-facts",
+            "people-accounts"
+        ]
+    },
+    "codename": {
+        "story": "Components/Code name",
+        "bundle": [
+            "code-name"
+        ],
+        "own": [
+            "runs-job"
+        ]
+    },
+    "codebox": {
+        "story": "Components/Code box",
+        "bundle": [
+            "code-box",
+            "code-light",
+            "code-copy"
+        ],
+        "own": [
+            "detail-command-text",
+            "detail-message"
+        ]
+    },
+    "logview": {
+        "story": "Components/Log view",
+        "bundle": [
+            "log-view"
+        ],
+        "own": [
+            "runs-log"
+        ]
+    },
+    "aggregation": {
+        "story": "Components/Aggregation",
+        "bundle": [
+            "aggregations",
+            "aggregation",
+            "aggregation-values"
+        ]
+    },
+    "accordion": {
+        "story": "Components/Accordion",
+        "bundle": [
+            "accordion",
+            "accordion-item"
+        ]
+    },
+    "showmore": {
+        "story": "Components/Show more",
+        "bundle": [
+            "show-more",
+            "show-more-rows",
+            "show-more-link"
+        ],
+        "own": [
+            "runs-more"
+        ]
+    },
+    "user": {
+        "story": "Components/User",
+        "bundle": [
+            "user",
+            "user-large"
+        ]
+    },
+    "avatar": {
+        "story": "Components/Avatar",
+        "bundle": [
+            "avatar",
+            "avatar-stack",
+            "avatar-stack-lg",
+            "avatar-stack-more"
+        ],
+        "own": [
+            "stream-person-header-avatars"
+        ],
+        "patterns": [
+            "/{{\\s*avatar\\(/"
+        ]
+    },
+    "kanban": {
+        "story": "Components/Kanban board",
+        "bundle": [
+            "kanban",
+            "kanban-page",
+            "kanban-page-manage"
+        ],
+        "own": [
+            "sprint-board",
+            "sprint-board-page",
+            "sprint-board-card",
+            "board",
+            "sprint-board-manage"
+        ],
+        "patterns": [
+            "/\\bdata-kanban-move-url\\b/",
+            "/\\bdata-kanban-sort\\b/"
+        ]
+    },
+    "activityfeed": {
+        "story": "Components/Activity feed",
+        "bundle": [
+            "activity-events",
+            "activity-rows"
+        ],
+        "own": [
+            "stream-row",
+            "stream-rows",
+            "stream-events"
+        ]
+    },
+    "identity": {
+        "story": "Components/Identity & rank",
+        "bundle": [
+            "identity",
+            "identity-note",
+            "rank-move"
+        ],
+        "own": [
+            "leaderboard-person",
+            "leaderboard-move",
+            "people-who",
+            "people-match-same",
+            "people-match-other",
+            "people-did",
+            "people-source-link"
+        ]
+    },
+    "trend": {
+        "story": "Components/Trend & sparkline",
+        "bundle": [
+            "sparkline",
+            "stat-tile-delta"
+        ],
+        "own": [
+            "stream-balance",
+            "stream-sparkline",
+            "stream-figure-delta"
+        ]
+    },
+    "barrows": {
+        "story": "Components/Bar rows",
+        "bundle": [
+            "bar-rows",
+            "bar-bands"
+        ],
+        "own": [
+            "stream-partner-rows",
+            "stream-wait-bands"
+        ]
+    },
+    "chart": {
+        "story": "Components/Chart palette & tooltip",
+        "bundle": [
+            "chart-tooltip"
+        ],
+        "own": [
+            "stream-tooltip"
+        ],
+        "patterns": [
+            "/var\\(--chart-(?:seq-)?\\d\\)/"
+        ]
+    },
+    "columnchart": {
+        "story": "Components/Column chart",
+        "bundle": [
+            "column-chart",
+            "column-pairs",
+            "chart-card",
+            "line-chart",
+            "net-chart"
+        ],
+        "own": [
+            "year-chart",
+            "stream-chart",
+            "stream-bars",
+            "stream-bar-stack",
+            "stream-line-chart",
+            "stream-net-bars",
+            "stream-flow-totals"
+        ]
+    },
+    "pdf_gmbh": {
+        "story": "Symfony apps/PDF GmbH",
+        "patterns": [
+            "/\\bGmbhLayoutPdf\\b/",
+            "/new\\s+SimplePdf\\(\\s*\\)/"
+        ]
+    },
+    "pdf_assoc": {
+        "story": "Symfony apps/PDF Assoc",
+        "patterns": [
+            "/\\bAssociationLayoutPdf\\b/"
+        ]
+    }
+}
