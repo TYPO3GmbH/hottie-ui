@@ -15,17 +15,16 @@ place.
 | `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
 | `site/`                                                   | additions for content `site-typo3` renders and the Unified UI does not style yet | us                                                       |
 | `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
-| `demo/`                                                   | static demo pages of `site/`, published with `dist/` on GitHub Pages             | us                                                       |
+| `.storybook/`, `stories/`                                 | the Storybook: Foundations from the tokens, every component with its markup     | us                                                       |
 | `docs/`                                                   | the integration guide and the site-typo3 content inventory                       | us                                                       |
 
 ## Rules
 
-- **The Unified UI is the target.** Never re-implement or re-measure what it has. A visual question
-  is answered by its styleguide, which stays in the bundle because it shows the bundle's Twig
-  functions, form themes and PDF layouts as well, and loads this dist:
-  https://symfony-template-bundle.ddev.site/styleguide/
-- **`site/` is shown in `demo/`**, not in the bundle's styleguide: no Symfony app renders that
-  content. A new addition gets a demo there, with the markup `site-typo3` renders.
+- **The Unified UI is the target.** Never re-implement or re-measure what it has.
+- **The Storybook is the styleguide**, for every consumer: https://typo3gmbh.github.io/hottie-ui/
+  It replaces the styleguide of the bundle, whose demos move here. Every component and every
+  `site/` addition gets a story with the markup its consumers render; Foundations read the tokens
+  live from `app.css`, never copy values into a story.
 - **`assets/` is the Unified UI and lives here.** A change to it is made here, not in the bundle.
   What every consumer needs goes to `assets/`; what only site-typo3 content needs goes to `site/`.
 - **Additions only in `site/`**, and only for content `site-typo3` renders that the Unified UI does
@@ -45,4 +44,5 @@ place.
 ```
 npm install
 npm run build            # dist/: app.css, app.js, navbar.js, webfont.css, site.css, fonts, icons, images
+npm run storybook        # the Storybook on http://localhost:6006, from stories/ and dist/
 ```

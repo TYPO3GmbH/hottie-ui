@@ -20,13 +20,8 @@ npm run build            # write dist/, which is committed: consumers install t3
 
 All URLs inside the CSS are relative, so `dist/` can be served from any path.
 
-Where the look is shown:
-
-- the Unified UI in the styleguide of `t3g/symfony-template-bundle`, beside the bundle's Twig
-  functions, form themes and PDF layouts
-- the `site/` additions in [`demo/`](demo/), published on
-  [GitHub Pages](https://typo3gmbh.github.io/hottie-ui/demo/). Locally:
-  `python3 -m http.server 8098`, then http://127.0.0.1:8098/demo/
+The [Storybook](https://typo3gmbh.github.io/hottie-ui/) shows the tokens and every component with
+its markup. Locally: `npm run storybook`.
 
 How the two consumers integrate it: [docs/guides/distribution.md](docs/guides/distribution.md).
 Working rules: [AGENTS.md](AGENTS.md). MIT-licensed by TYPO3 GmbH; the TYPO3 marks and badges are
