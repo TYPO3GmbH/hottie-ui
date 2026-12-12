@@ -11,16 +11,18 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 
 | File                                | Content                                                                                  |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `app.css`, `app.js` (+ its chunks)  | the Unified UI: Bootstrap 5.3, its components and behaviour, Prism, the TYPO3 icons' CSS |
-| `css/tokens.css`, `css/base.css`, `css/components/<name>.css` | `app.css` in parts: tokens, base, one file per component. Load tokens and base first, then the components in the order of `app.scss`; `bin/split-css.mjs` checks that the parts hold exactly the rules of `app.css` |
-| `navbar.js`                         | the navbar's fitting script                                                              |
-| `webfont.css`, `fonts/`             | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
-| `site.css`                          | additions for Hottie content the Unified UI does not style                           |
+| `app.css`, `app.js` (+ its chunks)  | the Unified UI: the webfonts, Bootstrap 5.3, its components and behaviour, Prism, the TYPO3 icons' CSS |
+| `css/tokens.css`, `css/webfont.css`, `css/base.css`, `css/components/<name>.css` | `app.css` in parts: tokens, webfonts, base, one file per component. Load tokens, webfonts and base first, then the components in the order of `app.scss`; `bin/split-css.mjs` checks that the parts hold exactly the rules of `app.css` |
+| `navbar.js`                         | the navbar's fitting script, loaded blocking right after the navbar so it fits before the first paint |
+| `fonts/`                            | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
+| `site.css`, `site.js`               | additions for Hottie content the Unified UI does not style, and its menu variants        |
 | `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and the Unified UI's images                               |
 | `manifest.json`, `entrypoints.json` | the entries and the files each one needs                                                 |
 
 Entry file names are stable (no hash; the lazily loaded chunks and the copied images, icons and fonts carry one) and every URL inside the CSS is relative, so a consumer serves
-`dist/` from any path and busts caches its own way.
+`dist/` from any path and busts caches its own way. A consumer links the entries by name: `app` for everyone, `navbar.js`
+right after the navbar, `site` on top for Hottie. It never needs to read `manifest.json`; what the
+UI loads on demand, `app.js` loads itself.
 
 The Unified UI's code moved here from the bundle's master (c6ef4b70) on 2026-12-10; the last build
 before the move reproduced the bundle's own `app.css` byte for byte apart from asset paths. Since
@@ -31,7 +33,7 @@ then it lives and changes in hottie-ui only.
 1. `t3g/hottie-ui` becomes a dependency of the bundle, not of each application.
 2. The bundle drops `assets/css`, `assets/js` and `assets/images` apart from what only Symfony has
    (the PDF layouts, its styleguide's own pages), and serves the package's `dist/` through
-   `assets:install`: its Twig layout links `app.css`, `webfont.css`, `app.js` and `navbar.js`.
+   `assets:install`: its Twig layout links `app.css`, `app.js` and `navbar.js`.
 3. Twig templates, form themes, KnpMenu and the PDF layouts stay in the bundle; so does app-only CSS,
    which builds on the Unified UI's tokens.
 4. The applications on the bundle (Forger, my.typo3.org, exam, get.typo3.org, reimbursement) get the
@@ -47,7 +49,7 @@ FAQ) stay, and render through its templates.
 
 1. **Assets.** `site-typo3` requires `t3g/hottie-ui`. A Composer script copies its `dist/` into
    `Resources/Public/HottieUi` (not versioned), since TYPO3 publishes extensions' `Resources/Public`
-   only. The set includes `app.css`, `webfont.css`, `site.css`, `app.js` and `navbar.js`.
+   only. The page loads `app.css`, `site.css`, `app.js`, `navbar.js` and `site.js`.
 2. **Markup.** Its Fluid templates render the same markup as the bundle's Twig templates, so the
    Unified UI's CSS styles them unchanged. Content the Unified UI has no component for gets its
    styles in hottie-ui's `site/`, never in the extension.

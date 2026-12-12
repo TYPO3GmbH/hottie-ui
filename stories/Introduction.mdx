@@ -17,12 +17,13 @@ Composer installs `dist/` only. Load what you use:
 
 | File                    | What it brings                                           |
 | ----------------------- | -------------------------------------------------------- |
-| `webfont.css`           | Source Sans 3 and Source Code Pro                        |
-| `app.css`, `app.js`     | the Unified UI: Bootstrap, its components, its behaviour |
+| `app.css`, `app.js`     | the Unified UI: webfonts, Bootstrap, its components, its behaviour |
+| `navbar.js`             | the navbar's fitting, loaded blocking right after the navbar |
 | `css/tokens.css`        | the tokens alone: every custom property on `:root`       |
+| `css/webfont.css`       | Source Sans 3 and Source Code Pro                        |
 | `css/base.css`          | Bootstrap, the icons, the code highlighting              |
 | `css/components/*.css`  | one file per component, to load only what a page uses    |
-| `site.css`              | the content elements of Hottie: typo3.com, typo3.org and the other sites |
+| `site.css`, `site.js`   | the content elements and menus of Hottie: typo3.com, typo3.org and the other sites |
 | `icons/`, `images/`     | TYPO3 icons, logo, badges                                |
 | `manifest.json`         | the hashed file of every name                            |
 

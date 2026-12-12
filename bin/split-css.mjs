@@ -2,10 +2,11 @@
 // Cuts dist/split.css, app.css with a marker before each part, into files a consumer can pick:
 //
 //   css/tokens.css             every custom property on :root, the Unified UI's tokens
+//   css/webfont.css            Source Sans 3 and Source Code Pro
 //   css/base.css               Bootstrap, the icons, the code highlighting: what every page needs
 //   css/components/<name>.css  one per module or vendor component of assets/css/app.scss
 //
-// Load tokens.css and base.css first, then the components in the order of app.scss. app.css stays
+// Load tokens.css, webfont.css and base.css first, then the components in the order of app.scss. app.css stays
 // the whole: the parts together hold exactly its rules, which this script checks.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -14,7 +15,7 @@ import postcss from 'postcss';
 
 const dist = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'dist');
 const split = postcss.parse(readFileSync(join(dist, 'split.css'), 'utf8'));
-const marker = /^! hottie-split (components|modules)\/_?([\w-]+)$/;
+const marker = /^! hottie-split (?:(?:components|modules)\/_?)?([\w-]+)$/;
 
 const parts = new Map([['base', []]]);
 const tokens = [];
@@ -22,7 +23,7 @@ let current = 'base';
 split.each((node) => {
     const match = node.type === 'comment' ? node.text.trim().match(marker) : null;
     if (match) {
-        current = match[2];
+        current = match[1];
         if (!parts.has(current)) parts.set(current, []);
         return;
     }
@@ -40,9 +41,10 @@ const write = (file, nodes, prefix) => {
 
 rmSync(join(dist, 'css'), { recursive: true, force: true });
 write('css/tokens.css', tokens, '../');
+write('css/webfont.css', parts.get('webfont'), '../');
 write('css/base.css', parts.get('base'), '../');
 for (const [name, nodes] of parts) {
-    if (name !== 'base' && nodes.length) write(`css/components/${name}.css`, nodes, '../../');
+    if (!['base', 'webfont'].includes(name) && nodes.length) write(`css/components/${name}.css`, nodes, '../../');
 }
 
 // The parts hold the rules of app.css: the same rules, in the same order but for the tokens.
@@ -69,4 +71,4 @@ for (const name of ['manifest.json', 'entrypoints.json']) {
     delete data.entrypoints?.split;
     writeFileSync(join(dist, name), JSON.stringify(data, null, 2));
 }
-console.log(`css/: tokens, base and ${parts.size - 1} components (${tokens.length} :root rules).`);
+console.log(`css/: tokens, webfont, base and ${parts.size - 2} components (${tokens.length} :root rules).`);

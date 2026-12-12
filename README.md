@@ -12,12 +12,12 @@ npm run build            # write dist/, which is committed: consumers install t3
 
 | In `dist/`                          | For                                                      |
 | ----------------------------------- | -------------------------------------------------------- |
-| `app.css`, `app.js`                 | the Unified UI: Bootstrap, its components, its behaviour |
-| `css/tokens.css`, `css/base.css`    | the parts of `app.css` to pick from: the tokens, Bootstrap with the icons |
+| `app.css`, `app.js`                 | the Unified UI: webfonts, Bootstrap, its components, its behaviour |
+| `css/tokens.css`, `css/webfont.css`, `css/base.css` | the parts of `app.css` to pick from: the tokens, the webfonts, Bootstrap with the icons |
 | `css/components/<name>.css`         | one file per component; load them after `base.css`, in the order of `app.scss` |
-| `navbar.js`                         | the navbar's fitting script                              |
-| `webfont.css`, `fonts/`             | Source Sans 3 and Source Code Pro                        |
-| `site.css`                          | additions for Hottie content                         |
+| `navbar.js`                         | the navbar's fitting script, loaded blocking right after the navbar |
+| `site.css`, `site.js`               | additions for Hottie content, on top of `app`            |
+| `fonts/`                            | Source Sans 3 and Source Code Pro                        |
 | `icons/`, `images/`                 | TYPO3 icons and the Unified UI's images                  |
 | `manifest.json`, `entrypoints.json` | what each entry needs, for Encore or a template helper   |
 
