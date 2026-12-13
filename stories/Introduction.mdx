@@ -1,50 +1,157 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta, Source, Unstyled } from '@storybook/addon-docs/blocks';
 
 <Meta title="Introduction" />
 
-# hottie-ui
+export const docs = (id) => `./?path=/docs/${id}--docs`;
 
-The TYPO3 GmbH look as one build: the Unified UI and the styles for the content of the TYPO3
-websites. Every story shows the markup a consumer renders, styled by the `dist/` of this package.
+export const load = `<head>
+    <link rel="stylesheet" href="hottie-ui/app.css">
+</head>
+<body>
+    <nav class="navbar">…</nav>
+    <script src="hottie-ui/navbar.js"></script>
 
-## Install
+    <main>…</main>
 
-```
-composer require t3g/hottie-ui
-```
+    <script src="hottie-ui/app.js" defer></script>
+</body>`;
 
-Composer installs `dist/` only. Load what you use:
+<Unstyled>
+<style>{`
+    .hui { font-family: var(--font); color: var(--text); }
+    .hui section { margin-top: var(--space-12); }
+    .hui .page-intro-title { font-size: var(--text-5xl); }
+    .hui h2 { margin-bottom: var(--space-4); }
+    .hui-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: var(--space-3); }
+    .hui-flow-consumers { display: grid; gap: var(--space-3); }
+    .hui-box { padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+    .hui-box.is-source { border-color: var(--active); box-shadow: inset 4px 0 0 var(--active); }
+    .hui-box strong { display: block; }
+    .hui-box span { color: var(--text-muted); font-size: var(--text-sm); }
+    .hui-arrow { color: var(--text-faint); font-size: var(--text-2xl); }
+    @media (max-width: 767px) {
+        .hui-flow { grid-template-columns: 1fr; }
+        .hui-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+`}</style>
 
-| File                    | What it brings                                           |
-| ----------------------- | -------------------------------------------------------- |
-| `app.css`, `app.js`     | the Unified UI: webfonts, Bootstrap, its components, its behaviour |
-| `navbar.js`             | the navbar's fitting, loaded blocking right after the navbar |
-| `css/tokens.css`        | the tokens alone: every custom property on `:root`       |
-| `css/webfont.css`       | Source Sans 3 and Source Code Pro                        |
-| `css/base.css`          | Bootstrap, the icons, the code highlighting              |
-| `css/components/*.css`  | one file per component, to load only what a page uses    |
-| `site.css`, `site.js`   | the content elements and menus of Hottie: typo3.com, typo3.org and the other sites |
-| `icons/`, `images/`     | TYPO3 icons, logo, badges                                |
-| `manifest.json`         | the hashed file of every name                            |
+<div className="hui">
 
-## Who uses it
+<div className="page-intro">
+    <p className="page-intro-eyebrow">TYPO3 GmbH</p>
+    <h1 className="page-intro-title">hottie-ui</h1>
+    <p className="page-intro-summary">The TYPO3 GmbH look in one package. Every app and every site uses it the same way.</p>
+</div>
 
-- **Symfony apps** (Forger, my.typo3.org, Exam …) through `t3g/symfony-template-bundle` (from 8.3), which renders the
-  markup with Twig: `icon()`, the layout, the form theme.
-- **Hottie**, the TYPO3 installation, through the extension `hottie_theme`, which renders it with
-  Fluid.
+<section>
+    <h2>How it fits together</h2>
+    <div className="hui-flow">
+        <div className="hui-box is-source">
+            <strong>hottie-ui</strong>
+            <span>Tokens, components, behaviour. Built into <code>dist/</code></span>
+        </div>
+        <div className="hui-arrow" aria-hidden="true">→</div>
+        <div className="hui-box">
+            <strong>Composer</strong>
+            <span><code>t3g/hottie-ui</code>, one version for everyone</span>
+        </div>
+        <div className="hui-arrow" aria-hidden="true">→</div>
+        <div className="hui-flow-consumers">
+            <div className="hui-box">
+                <strong>symfony-template-bundle</strong>
+                <span>Forger, my.typo3.org, Exam, get.typo3.org, Reimbursement</span>
+            </div>
+            <div className="hui-box">
+                <strong>hottie_theme</strong>
+                <span>Hottie: typo3.com, typo3.org, news and the other sites</span>
+            </div>
+        </div>
+    </div>
+</section>
 
-## Sections
+<section>
+    <h2>Use it in four steps</h2>
+    <ol className="step-cards">
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">1</span>
+            <h3 className="info-card-title">Install</h3>
+            <p className="info-card-text"><code>composer require t3g/hottie-ui</code> and serve its <code>dist/</code> as it is.</p>
+        </li>
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">2</span>
+            <h3 className="info-card-title">Load</h3>
+            <p className="info-card-text">Three files, always in the same places. See below.</p>
+        </li>
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">3</span>
+            <h3 className="info-card-title">Copy the markup</h3>
+            <p className="info-card-text">Every component shows its HTML and its Twig call. Use it unchanged.</p>
+        </li>
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">4</span>
+            <h3 className="info-card-title">Ask, don't build</h3>
+            <p className="info-card-text">Something missing? It is added to hottie-ui, with a story, for everyone.</p>
+        </li>
+    </ol>
+</section>
 
-- **Foundations**: the design tokens, read live from `app.css`, and the icons.
-- **Components**: every component of the Unified UI, A to Z, for every consumer. Below each story:
-  its HTML, the Twig call of the Symfony bundle and the data it was rendered with.
-- **Symfony apps**: what only Symfony applications use: the Twig functions of the bundle, whole
-  pages of Forger, my.typo3.org, Exam, get.typo3.org and Reimbursement with made-up data, and the
-  PDF layouts.
-- **TYPO3 installation**: the content elements of Hottie, the Home of TYPO3: the one TYPO3
-  installation behind typo3.com, typo3.org, the community, news, suite and analytics sites. It
-  loads the look through the extension `hottie_theme`; the styles come from `site.css`.
+<section>
+    <h2>Load it</h2>
+    <p>The same on every page, in every app:</p>
+    <Source code={load} language="html" dark={false} />
+    <table className="table">
+        <thead>
+            <tr><th>File</th><th>Where</th><th>Why there</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>app.css</code></td><td>in the head</td><td>fonts, tokens, every component</td></tr>
+            <tr><td><code>navbar.js</code></td><td>right after the navbar, without <code>defer</code></td><td>fits the menu before the first paint, so it never jumps</td></tr>
+            <tr><td><code>app.js</code></td><td>at the end, with <code>defer</code></td><td>loads what a page needs, such as date pickers or charts, by itself</td></tr>
+        </tbody>
+    </table>
+    <p>The Symfony apps get this from the bundle's layout, Hottie from <code>hottie_theme</code>. Neither writes it on its own.</p>
+</section>
 
-Stories with JavaScript (pickers, search, kanban, timers) run in a frame of their own: `app.js`
-binds its components once, when a page loads.
+<section>
+    <h2>The rules</h2>
+    <ul className="list-check">
+        <li><strong>The three files, nothing else.</strong> No single parts, no own build of the sources.</li>
+        <li><strong>Serve <code>dist/</code> untouched.</strong> Do not merge, minify or rename its files: <code>app.js</code> finds its other files next to itself.</li>
+        <li><strong>Markup from the stories.</strong> If a component looks wrong, the markup differs from its story.</li>
+        <li><strong>No CSS of your own.</strong> Colours, spacing and type come from the tokens, inside hottie-ui.</li>
+        <li><strong>Something missing?</strong> It is added here, with a story. Then every app and site has it.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Find your way</h2>
+    <div className="link-tiles">
+        <a className="link-tile" href={docs('foundations-design-tokens-colors')} target="_top">
+            <span className="link-tile-body">
+                <span className="link-tile-title">Foundations</span>
+                <span className="link-tile-text">Tokens and icons, read live from <code>app.css</code></span>
+            </span>
+        </a>
+        <a className="link-tile" href={docs('components-accordion')} target="_top">
+            <span className="link-tile-body">
+                <span className="link-tile-title">Components</span>
+                <span className="link-tile-text">Every component, A to Z, with HTML and Twig</span>
+            </span>
+        </a>
+        <a className="link-tile" href={docs('symfony-apps-twig-functions')} target="_top">
+            <span className="link-tile-body">
+                <span className="link-tile-title">Symfony apps</span>
+                <span className="link-tile-text">Twig functions and whole pages of the apps</span>
+            </span>
+        </a>
+        <a className="link-tile" href={docs('typo3-installation-page-layout')} target="_top">
+            <span className="link-tile-body">
+                <span className="link-tile-title">TYPO3 installation</span>
+                <span className="link-tile-text">Hottie's pages and content elements</span>
+            </span>
+        </a>
+    </div>
+</section>
+
+</div>
+</Unstyled>
