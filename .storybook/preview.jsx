@@ -94,9 +94,9 @@ const page = () => {
     );
 };
 
-// app.js binds its components once, on page load: load it after the first stories rendered, and
-// tell the modules that wait for DOMContentLoaded. A story with JavaScript sits in its own frame on
-// the docs page (parameters.docs.story.inline false), so it is rendered before app.js runs.
+// app.js loads once, as on a page with defer: it loads each component's script when its markup is
+// there, also for markup rendered after it. A story with JavaScript sits in its own frame on the docs
+// page (parameters.docs.story.inline false).
 // In its frame on a docs page, a story sets the height of the frame to its own.
 const fitFrame = () => {
     const frame = window.frameElement;
@@ -123,13 +123,9 @@ let app;
 const withApp = (story, { parameters }) => {
     const node = story();
     if (!app) fitFrame();
-    app ??= new Promise((resolve) => setTimeout(resolve, 300))
-        .then(() => script('dist/app.js'))
+    app ??= script('dist/app.js')
         .then(() => parameters.hottie?.page && script('dist/navbar.js'))
-        .then(() => {
-            document.dispatchEvent(new Event('DOMContentLoaded'));
-            if (parameters.hottie?.page) script('https://cdn.typo3.com/typo3infrastructure/universe/dist/typo3-universe.js', { type: 'module' });
-        });
+        .then(() => parameters.hottie?.page && script('https://cdn.typo3.com/typo3infrastructure/universe/dist/typo3-universe.js', { type: 'module' }));
     return node;
 };
 
