@@ -452,6 +452,73 @@
     }
 }
 
+// The header of a blog post: category, title and date on top, from lg the featured image (38rem) left of
+// the teaser, the author at the foot of the image; without an image teaser and author stay under the
+// title. As live; the image takes the Unified UI's large radius.
+.postheader {
+    --postheader-gap: clamp(.75rem, calc(.75rem + .625vw), 1.5625rem);
+
+    @include media-breakpoint-up(lg) {
+        display: grid;
+        grid-template-columns: 38rem 1fr;
+        grid-template-areas:
+            "header header"
+            "img desc"
+            "img author";
+        column-gap: calc(2 * var(--postheader-gap));
+        align-items: start;
+
+        &:not(:has(.postheader__featuredimage)) {
+            grid-template-columns: 1fr;
+            grid-template-areas: "header" "desc" "author";
+
+            .postlist__postdescription,
+            .post_authorAndDate {
+                max-width: 800px;
+            }
+        }
+
+        .postheader__featuredimage figure {
+            margin-bottom: 0;
+        }
+    }
+
+    .postheader__titleAndCategory {
+        grid-area: header;
+        max-width: 800px;
+        margin-bottom: var(--postheader-gap);
+
+        .postlist__postcategory {
+            margin-bottom: calc(var(--postheader-gap) / 2);
+        }
+    }
+
+    .postheader__date {
+        display: inline-block;
+        margin-top: calc(var(--postheader-gap) / 4);
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    .postheader__featuredimage {
+        grid-area: img;
+
+        img {
+            border-radius: var(--radius-lg);
+        }
+    }
+
+    .postlist__postdescription {
+        grid-area: desc;
+        line-height: 1.6;
+    }
+
+    .post_authorAndDate {
+        grid-area: author;
+        align-self: end;
+    }
+}
+
 .blogarchiveheader {
     --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
     margin-bottom: calc(var(--postlist-spacer) * 2);

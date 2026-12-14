@@ -8,6 +8,30 @@ export default {
     decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
 };
 
+export const PostHeader = {
+    name: "Post header",
+    parameters: { docs: { description: { story: "The header of a post: category, title and date, from `lg` the featured image left of the teaser with the author at its foot." } } },
+    render: () => `
+<div class="blogpage">
+<div id="c-1600000009" class=" frame frame-default frame-type-blog_header frame-layout-default frame-size-default frame-height-default frame-background-none frame-space-before-none frame-space-after-none frame-no-backgroundimage">
+    <div class="frame-group-container"><div class="frame-group-inner"><div class="frame-container frame-container-default"><div class="frame-inner"><div class="content-main">
+<header class="postheader">
+    <div class="postheader__titleAndCategory">
+        <ul class="postlist__postcategory postmetagroup__list"><li><span class="postmetagroup__listitem" data-blog-category="56"><span class="postmetagroup__listtext"><a href="#">Developer &amp; Technology</a></span></span></li></ul>
+        <h1 class="postheader__title">TYPO3 Contribution in Numbers: November 2026</h1>
+        <time class="postheader__date" datetime="2026-12-01T06:05:23+01:00">1 December 2026</time>
+    </div>
+    <div class="postheader__featuredimage">
+        <figure class="blogimage blogimage--featured"><img src="${asset('images/placeholder.png')}" width="680" height="453" alt=""></figure>
+    </div>
+    <p class="postlist__postdescription h4">See the full recap of TYPO3's November core contributions with 87 contributors, 431 reviews, bug fixes, features, and a big thank-you to our developers.</p>
+    <div class="post_authorAndDate"><ul class="postlist__postauthor postmetagroup__list" aria-label="Authors"><li class="postlist__postauthor-item"><span class="postmetagroup__listitem postlist__postauthor-link" data-blog-author="10"><span class="postmetagroup__listprefix"><img loading="lazy" class="postmetagroup__listavatar blogavatar" height="40" width="40" src="${asset('images/placeholder.png')}" alt=""></span><span class="postmetagroup__listtext" data-prefix="Author"><a rel="author" href="#"><span>Frank Nägler</span></a></span></span></li></ul></div>
+</header>
+    </div></div></div></div></div>
+</div>
+</div>`,
+};
+
 export const PostList = {
     name: "Post list",
     render: () => `
