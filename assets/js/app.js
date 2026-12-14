@@ -44,6 +44,7 @@ const components = [
     ['code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code', () => import('./libs/prism')],
     ['[data-processor]', () => import('./libs/dates')],
     ['.expander', () => import('./libs/expander')],
+    ['a.lightbox', () => import('./libs/lightbox')],
 ];
 
 const pending = new Map(components);

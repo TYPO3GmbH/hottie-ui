@@ -1,0 +1,21 @@
+// PhotoSwipe, opened by a.lightbox (assets/js/libs/lightbox.js). Its own stylesheet loads with the script.
+.pswp {
+    --pswp-bg: #{$black};
+    --pswp-placeholder-bg: #{$gray-900};
+}
+
+.pswp__caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: $spacer * .75 $spacer;
+    color: $white;
+    font-size: $font-size-sm;
+    text-align: center;
+    background: rgba($black, .6);
+}
+
+a.lightbox {
+    cursor: zoom-in;
+}

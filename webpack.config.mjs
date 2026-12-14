@@ -49,7 +49,11 @@ config.output.chunkFilename = '[name].[contenthash:8].js';
 // Relative URLs, so the bundle and the TYPO3 extension can serve the dist from any path.
 config.output.publicPath = 'auto';
 for (const plugin of config.plugins) {
-    if (plugin.constructor.name === 'MiniCssExtractPlugin') plugin.options.publicPath = 'auto';
+    if (plugin.constructor.name === 'MiniCssExtractPlugin') {
+        plugin.options.publicPath = 'auto';
+        // The stylesheet of a lazily loaded chunk (PhotoSwipe's, for example) is named by its content as well.
+        plugin.options.chunkFilename = '[name].[contenthash:8].css';
+    }
 }
 
 export default config;

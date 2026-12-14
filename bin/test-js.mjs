@@ -146,6 +146,19 @@ const checks = {
         if (await page.locator('.alert-success').count()) return 'the success alert did not close itself';
         if (!(await page.locator('.alert-danger').count())) return 'the danger alert closed itself';
     },
+    'components-lightbox--gallery': async (page) => {
+        await page.locator('a.lightbox').first().click();
+        const lightbox = page.locator('.pswp');
+        try { await lightbox.waitFor({ state: 'visible', timeout: 3000 }); } catch { return 'a click on a.lightbox did not open the lightbox'; }
+        await wait(page, 500);
+        if (!(await page.locator('.pswp__counter').innerText()).includes('1 / 2')) return 'the two links of one rel are not one gallery';
+        if (!(await page.locator('.pswp__caption').innerText()).includes('editor')) return 'the lightbox does not show the caption';
+        await page.keyboard.press('ArrowRight');
+        await wait(page, 800);
+        if (!(await page.locator('.pswp__caption').innerText()).includes('Admins')) return 'the arrow key did not page to the next image';
+        await page.keyboard.press('Escape');
+        try { await lightbox.waitFor({ state: 'detached', timeout: 3000 }); } catch { return 'Escape did not close the lightbox'; }
+    },
     'components-expander--short': async (page) => {
         if (!(await page.locator('.expander-checkbox').isChecked())) return 'a short text did not open its expander';
     },
