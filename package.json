@@ -8,7 +8,8 @@
         "url": "https://github.com/TYPO3GmbH/hottie-ui.git"
     },
     "scripts": {
-        "build": "encore production --progress",
+        "build": "node bin/fontawesome.mjs && encore production --progress",
+        "icons": "node bin/fontawesome.mjs",
         "build:dev": "encore dev",
         "storybook": "storybook dev -p 6006 --no-open",
         "build-storybook": "storybook build -o storybook-static",
@@ -42,6 +43,7 @@
         "core-js": "^3.37.0",
         "cssnano": "^9.9.0",
         "file-loader": "^6.2.0",
+        "js-yaml": "^4.3.3",
         "playwright": "1.65.1",
         "postcss": "^8.5",
         "postcss-loader": "^8.2",

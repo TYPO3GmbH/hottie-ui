@@ -18,6 +18,12 @@ const story = (id) => `${base}/iframe.html?id=${id}&viewMode=story`;
 
 // What each component does, on a story that has it. Each returns an error text, or nothing.
 const checks = {
+    'foundations-icons--font-awesome': async (page) => {
+        const missing = await page.locator('i[class*="fa-"]').evaluateAll((icons) =>
+            icons.filter((i) => getComputedStyle(i, '::before').maskImage === 'none').map((i) => i.className),
+        );
+        if (missing.length) return `no icon for ${missing.join(', ')}`;
+    },
     'components-accordion--default': async (page) => {
         const toggle = page.locator('[data-bs-toggle="collapse"]').first();
         const target = await toggle.evaluate((element) => element.dataset.bsTarget || element.getAttribute('href'));

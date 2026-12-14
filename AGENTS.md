@@ -62,6 +62,7 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 npm install
 npm run build            # dist/: app.css, app.js (+ its chunks), navbar.js, fonts, icons, images
 npm run storybook        # the Storybook on http://localhost:6006, from stories/ and dist/
+npm run icons            # the Font Awesome icons of assets/css/fontawesome/icons.json as SVG masks (build runs it)
 npm run usage            # where the Symfony apps and Hottie use each component: stories/usage.json
 npm run test:js          # with the Storybook running: every story, its scripts, each component's job
 ```

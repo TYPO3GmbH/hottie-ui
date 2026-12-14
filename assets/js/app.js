@@ -1,7 +1,5 @@
 import '../css/webfont.scss';
-import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
-import '@fortawesome/fontawesome-free/css/brands.min.css';
-import '@fortawesome/fontawesome-free/css/solid.min.css';
+import '../css/fontawesome/fontawesome.scss';
 import '../css/app.scss';
 // After app.scss as before, so the overrides in _datepicker.scss keep winning the cascade.
 import 'flatpickr/dist/flatpickr.min.css';

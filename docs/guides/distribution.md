@@ -11,7 +11,7 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 
 | File                                | Content                                                                                  |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `app.css`, `app.js` (+ its chunks)  | the Unified UI: the webfonts, Bootstrap 5.3, every component and the elements of content pages, the TYPO3 icons' CSS. `app.js` loads each component's script, Bootstrap's and Prism included, only where its markup is |
+| `app.css`, `app.js` (+ its chunks)  | the Unified UI: the webfonts, Bootstrap 5.3, every component and the elements of content pages, the TYPO3 icons' CSS and the Font Awesome icons in use as SVG masks, without a Font Awesome webfont. `app.js` loads each component's script, Bootstrap's and Prism included, only where its markup is |
 | `navbar.js`                         | the navbar's fitting script, loaded blocking right after the navbar so it fits before the first paint |
 | `fonts/`                            | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
 | `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and the Unified UI's images                               |
