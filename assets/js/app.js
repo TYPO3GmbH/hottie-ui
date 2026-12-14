@@ -91,11 +91,15 @@ function initializeExpander() {
         }
     });
 }
-document.onreadystatechange = function () {
-    if (document.readyState == "interactive") {
-        convertDates();
-        convertDateTimes();
-        convertRelativeTime();
-        initializeExpander();
-    }
+function init() {
+    convertDates();
+    convertDateTimes();
+    convertRelativeTime();
+    initializeExpander();
+}
+// A deferred script runs once the document is already interactive.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
 }
