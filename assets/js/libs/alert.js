@@ -1,20 +1,7 @@
-(function() {
-    'use strict';
-
-    const pageAlerts = document.querySelectorAll('.alert-pagegroup-container [role="alert"]');
-    if (pageAlerts.length >= 1) {
-        pageAlerts.forEach(function (element) {
-            let severity = element.dataset.severity;
-            if (severity !== 'danger') {
-                setTimeout(function () {
-                    let closebtn = element.querySelector('button[data-dismiss="alert"]');
-                    if (closebtn) {
-                        console.log('click');
-                        closebtn.click();
-                    }
-                }, 5000);
-            }
-        });
+// A page alert of the bundle's layout closes itself after 5 seconds, unless it reports an error.
+document.querySelectorAll('.alert-pagegroup-container [role="alert"]').forEach((element) => {
+    if (element.dataset.severity === 'danger') {
+        return;
     }
-
-})();
+    setTimeout(() => element.querySelector('[data-bs-dismiss="alert"]')?.click(), 5000);
+});
