@@ -1,7 +1,7 @@
 import { asset } from '../helpers.js';
 
 export default {
-    title: "TYPO3 installation/Members",
+    title: "Components/Members",
     parameters: {
         docs: { description: { component: "The member directory and the logo wall of the TYPO3 Association (EXT:t3o-membership). Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },

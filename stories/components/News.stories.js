@@ -1,7 +1,7 @@
 import { asset } from '../helpers.js';
 
 export default {
-    title: "TYPO3 installation/News",
+    title: "Components/News",
     parameters: {
         docs: { description: { component: "The Solr Records element on the news home: the latest posts, events, partners and case studies. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },

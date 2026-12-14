@@ -1,7 +1,7 @@
 import { asset, icon } from '../helpers.js';
 
 export default {
-    title: "TYPO3 installation/Links & lists",
+    title: "Components/Links & lists",
     parameters: {
         docs: {
             description: {

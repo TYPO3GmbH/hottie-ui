@@ -1,7 +1,7 @@
 import { asset } from '../helpers.js';
 
 export default {
-    title: "TYPO3 installation/Blog",
+    title: "Components/Blog",
     parameters: {
         docs: { description: { component: "The blog of Hottie (EXT:blog): post lists, the sidebar of a post with its contents, and the overviews of tags. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },

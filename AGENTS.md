@@ -27,7 +27,7 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 | --------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
 | `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
-| `.storybook/`, `stories/`                                 | the Storybook: Foundations, Components, Symfony apps, Website                   | us                                                       |
+| `.storybook/`, `stories/`                                 | the Storybook: Foundations, Components, Symfony apps, TYPO3 installation        | us                                                       |
 | `docs/`                                                   | the integration guide and the Hottie content inventory                       | us                                                       |
 
 ## Rules
