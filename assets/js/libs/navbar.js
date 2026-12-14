@@ -1,68 +1,57 @@
-$(function() {
+// li.dropdown-hover opens its menu under the mouse while the toggler is hidden. On touch the first
+// tap on its link opens the menu, the second follows the link.
+const ITEM = 'li.dropdown-hover';
+const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
-    /**
-     * Toggle collapsed class on navbar toggle button to change
-     * the appearance of the toggle button when navbar is open
-     */
-    $('.navbar-collapse')
-        .on('show.bs.collapse', function () {
-            $('.navbar-toggle').removeClass('collapsed');
-        })
-        .on('hide.bs.collapse', function () {
-            $('.navbar-toggle').addClass('collapsed');
-        });
+const expanded = () => {
+    const toggler = document.querySelector('.navbar-toggler');
+    return toggler !== null && toggler.getClientRects().length === 0;
+};
 
-    /**
-     * Solution to enable links on dropdowns, the link will only be triggered
-     * if the dropdown is visible. On touch devices you will need to double
-     * click on a dropdown, the first click will open the menu.
-     */
-    function navbarPointerOver($element) {
-        if($('.navbar-toggler').is(':hidden') && !$element.hasClass('open')) {
-            $element.parent().parent().find('li').removeClass('show');
-            $element.addClass('show');
-            $element.find('> .dropdown-toggle').attr("aria-expanded", "true");
-            $element.find('> .dropdown-menu').addClass('show');
-        }
+function setOpen(item, open) {
+    item.classList.toggle('show', open);
+    item.querySelector(':scope > .dropdown-toggle')?.setAttribute('aria-expanded', String(open));
+    item.querySelector(':scope > .dropdown-menu')?.classList.toggle('show', open);
+}
+
+function open(item) {
+    if (!expanded()) {
+        return;
     }
-    function navbarPointerLeave($element) {
-        if ($('.navbar-toggler').is(':hidden')) {
-            $element.removeClass('show');
-            $element.find('> .dropdown-toggle').attr("aria-expanded", "false");
-            $element.find('> .dropdown-menu').removeClass('show');
-        }
+    item.parentElement.parentElement.querySelectorAll('li').forEach((other) => other.classList.remove('show'));
+    setOpen(item, true);
+}
+
+function close(item) {
+    if (expanded()) {
+        setOpen(item, false);
     }
-    $(document).on('pointerover', 'li.dropdown-hover', function (e) {
-        if (e.originalEvent.pointerType === "mouse") {
-            navbarPointerOver($(this));
-        }
-    });
-    $(document).on('mouseenter', 'li.dropdown-hover', function () {
-        if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
-            navbarPointerOver($(this));
-        }
-    });
-    $(document).on('pointerleave', 'li.dropdown-hover', function (e) {
-        if (e.originalEvent.pointerType === "mouse") {
-            navbarPointerLeave($(this));
-        }
-    });
-    $(document).on('mouseleave', 'li.dropdown-hover', function () {
-        if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
-            navbarPointerLeave($(this));
-        }
-    });
-    $(document).on('click', '.nav-link', function(e) {
-        if ($(this).parent().hasClass('dropdown-hover') && !$(this).parent().hasClass('show')) {
-            $(this).parent().parent().find('.dropdown-hover').removeClass('show');
-            $(this).parent().parent().find('.dropdown-hover').find('> .dropdown-toggle').attr("aria-expanded", "false");
-            $(this).parent().parent().find('.dropdown-hover').find('> .dropdown-menu').removeClass('show');
-            $(this).parent().addClass('show');
-            $(this).parent().find('> .dropdown-toggle').attr("aria-expanded", "true");
-            $(this).parent().find('> .dropdown-menu').addClass('show');
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            return false;
-        }
-    });
+}
+
+// pointerenter and pointerleave do not bubble: caught in the capture phase on document.
+document.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' && event.target.matches?.(ITEM)) {
+        open(event.target);
+    }
+}, true);
+document.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && event.target.matches?.(ITEM)) {
+        close(event.target);
+    }
+}, true);
+if (isSafari) {
+    document.addEventListener('mouseenter', (event) => event.target.matches?.(ITEM) && open(event.target), true);
+    document.addEventListener('mouseleave', (event) => event.target.matches?.(ITEM) && close(event.target), true);
+}
+
+document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('.nav-link');
+    const item = link?.parentElement;
+    if (!item || !item.matches(ITEM) || item.classList.contains('show')) {
+        return;
+    }
+    item.parentElement.querySelectorAll('.dropdown-hover').forEach((other) => setOpen(other, false));
+    setOpen(item, true);
+    event.stopImmediatePropagation();
+    event.preventDefault();
 });

@@ -1,105 +1,74 @@
-// Load the CSS stuff
 import '../css/webfont.scss';
 import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '../css/app.scss';
+// After app.scss as before, so the overrides in _datepicker.scss keep winning the cascade.
+import 'flatpickr/dist/flatpickr.min.css';
+import 'flatpickr/dist/themes/light.css';
 
-// Load the JS stuff
-import 'bootstrap';
-import './libs/alert';
-import './libs/popover';
-import './libs/dropdown';
-import './libs/details-menu';
-import './libs/navbar';
-import './libs/aggregations';
-import './libs/charts';
-import './libs/datepicker';
-import './libs/daypicker';
-import './libs/searchsuggest';
-import './libs/taginput';
-import './libs/codecopy';
-import './libs/searchdialog';
-import './libs/timer';
-import './libs/kanban';
-import './libs/kanban-move';
-import './libs/toc';
-import './form/collection';
-import './form/choices';
-import './form/local_datalist';
-import './form/remote_datalist';
-import './form/fileupload';
+// Every component with a script: its markup, and the script that loads once that markup is on the
+// page. A new component adds its line here; nothing else loads up front.
+const components = [
+    ['[data-bs-toggle="collapse"]', () => import('bootstrap/js/dist/collapse')],
+    ['[data-bs-toggle="dropdown"], [data-dropdown-more], [data-dropdown-keep]', () => import('./libs/dropdown')],
+    ['[data-bs-toggle="modal"], .modal', () => import('bootstrap/js/dist/modal')],
+    ['[data-bs-dismiss="alert"]', () => import('bootstrap/js/dist/alert')],
+    ['[data-bs-toggle="tab"], [data-bs-toggle="pill"], [data-bs-toggle="list"]', () => import('bootstrap/js/dist/tab')],
+    ['.carousel', () => import('bootstrap/js/dist/carousel')],
+    ['[data-bs-toggle="offcanvas"], .offcanvas', () => import('bootstrap/js/dist/offcanvas')],
+    ['[data-bs-toggle="button"]', () => import('bootstrap/js/dist/button')],
+    ['[data-bs-spy="scroll"]', () => import('bootstrap/js/dist/scrollspy')],
+    ['[data-bs-toggle="popover"]', () => import('./libs/popover')],
+    ['.alert-pagegroup-container [role="alert"]', () => import('./libs/alert')],
+    ['details.details-menu', () => import('./libs/details-menu')],
+    ['li.dropdown-hover', () => import('./libs/navbar')],
+    ['#aggregations', () => import('./libs/aggregations')],
+    ['canvas.js-chart', () => import('./libs/charts')],
+    ['[data-datepicker], [data-datetimepicker]', () => import('./libs/datepicker')],
+    ['[data-day], [data-daypicker]', () => import('./libs/daypicker')],
+    ['[data-search-suggest]', () => import('./libs/searchsuggest')],
+    ['[data-taginput]', () => import('./libs/taginput')],
+    ['[data-copy-code]', () => import('./libs/codecopy')],
+    ['.js-search-dialog-toggle', () => import('./libs/searchdialog')],
+    ['.timer[data-timer-end]', () => import('./libs/timer')],
+    ['.kanban-column-title', () => import('./libs/kanban')],
+    ['.kanban[data-kanban-move]', () => import('./libs/kanban-move')],
+    ['.toc', () => import('./libs/toc')],
+    ['[data-formtype="collection"]', () => import('./form/collection')],
+    ['[data-choicesjs]', () => import('./form/choices')],
+    ['input[list]:not([data-source-url])', () => import('./form/local_datalist')],
+    ['input[list][data-source-url]', () => import('./form/remote_datalist')],
+    ['[data-file-upload]', () => import('./form/fileupload')],
+    ['code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code', () => import('./libs/prism')],
+    ['[data-processor]', () => import('./libs/dates')],
+    ['.expander', () => import('./libs/expander')],
+];
 
-// Syntax Highlighter
-import 'prismjs';
-import 'prismjs/components/prism-markup-templating';
-import 'prismjs/components/prism-bash';
-import 'prismjs/components/prism-php';
-import 'prismjs/components/prism-php-extras';
-import 'prismjs/components/prism-nginx';
-import 'prismjs/components/prism-json';
-import 'prismjs/components/prism-twig';
-import 'prismjs/components/prism-rest';
-import 'prismjs/plugins/command-line/prism-command-line';
-import 'prismjs/plugins/keep-markup/prism-keep-markup';
+const pending = new Map(components);
 
-import {DateTime} from 'luxon';
-
-function convertDateTimes() {
-    Array.from(document.querySelectorAll('[data-processor="localdatetime"]')).forEach(function (element) {
-        let value = element.dataset.value;
-        let text = DateTime.fromISO(value).toLocaleString({
-            month: '2-digit',
-            day: '2-digit',
-            year: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-        });
-        element.textContent = text;
-    });
-}
-function convertDates() {
-    Array.from(document.querySelectorAll('[data-processor="localdate"]')).forEach(function (element) {
-        let value = element.dataset.value;
-        let text = DateTime.fromISO(value).toLocaleString({
-            month: '2-digit',
-            day: '2-digit',
-            year: '2-digit',
-        });
-        element.textContent = text;
-    });
-}
-function convertRelativeTime() {
-    Array.from(document.querySelectorAll('[data-processor="relativetime"]')).forEach(function (element) {
-        let options = {};
-        let unitsValue = element.dataset.units;
-        if (typeof unitsValue === 'string') {
-            options.unit = unitsValue.split(',');
+function load(root) {
+    const all = [...pending.keys()].join(', ');
+    if (!all || !(root.matches(all) || root.querySelector(all))) {
+        return;
+    }
+    for (const [selector, loader] of pending) {
+        if (root.matches(selector) || root.querySelector(selector)) {
+            pending.delete(selector);
+            loader().catch((error) => console.error(error));
         }
-        let value = element.dataset.value;
-        element.textContent = DateTime.fromISO(value).toRelative(options);
-    });
+    }
 }
-function initializeExpander() {
-    Array.from(document.querySelectorAll('.expander')).forEach(function (element) {
-        let checkbox = element.getElementsByClassName('expander-checkbox')[0];
-        let content = element.getElementsByClassName('expander-content')[0];
-        let inner = element.getElementsByClassName('expander-content-inner')[0];
-        if (checkbox && content && inner && inner.clientHeight < content.clientHeight) {
-            checkbox.checked = true;
-        }
-    });
-}
-function init() {
-    convertDates();
-    convertDateTimes();
-    convertRelativeTime();
-    initializeExpander();
-}
-// A deferred script runs once the document is already interactive.
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+
+load(document.documentElement);
+
+// Markup that arrives later, from the parser or from a script, loads its script then.
+const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => node.nodeType === Node.ELEMENT_NODE && load(node));
+    }
+    if (pending.size === 0) {
+        observer.disconnect();
+    }
+});
+observer.observe(document.documentElement, { childList: true, subtree: true });

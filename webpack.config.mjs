@@ -37,12 +37,6 @@ Encore
         options.minify = MinimizerPlugin.cssnanoMinify;
     })
     .disableSingleRuntimeChunk()
-    // jQuery 4 is an ES module; provide its default export, not the namespace
-    .autoProvideVariables({
-        $: ['jquery', 'default'],
-        jQuery: ['jquery', 'default'],
-        'window.jQuery': ['jquery', 'default'],
-    })
 
     .configureBabel((config) => {
         config.plugins.push(['babel-plugin-polyfill-corejs3', {

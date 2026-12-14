@@ -48,6 +48,8 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
   repository (`../symfony-template-bundle`: never switch its branch; fast-forward only).
 - **`dist/` is the bundle's look**: the bundle loads it from version 8.3 on, so a change to
   `assets/` is checked in the bundle's styleguide as well.
+- **Scripts load where their markup is**: a component with JavaScript adds one line, its selector and its
+  import, to the list in `assets/js/app.js`. Nothing else loads up front, and no script needs jQuery.
 - **`dist/` is committed**, because Composer consumers install it: rebuild and commit it together
   with the source change that produced it. Never edit it by hand.
 - Commit as you go, small and thematic: `<scope>: <sentence>`. Code, comments, commits and docs in

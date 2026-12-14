@@ -1,3 +1,6 @@
+import 'bootstrap/js/dist/dropdown';
+
+
 // A .datatable scrolls horizontally, which clips any dropdown menu inside it.
 // The fixed Popper strategy positions the menu relative to the viewport instead.
 const TOGGLE_IN_DATATABLE = '.datatable [data-bs-toggle="dropdown"]';

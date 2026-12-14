@@ -1,7 +1,4 @@
 import { DateTime } from 'luxon';
-// The styles stay in app.css, so the overrides in _datepicker.scss keep winning the cascade
-require("flatpickr/dist/flatpickr.min.css");
-require("flatpickr/dist/themes/light.css");
 
 const elementsWithDatepicker = document.querySelectorAll('[data-datepicker]');
 const elementsWithDateTimepicker = document.querySelectorAll('[data-datetimepicker]');

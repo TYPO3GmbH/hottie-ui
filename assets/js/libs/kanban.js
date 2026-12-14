@@ -44,4 +44,8 @@ function schedule() {
 // The scroll of a full screen element does not bubble: listen while capturing
 document.addEventListener('scroll', schedule, { capture: true, passive: true });
 document.addEventListener('fullscreenchange', schedule);
-document.addEventListener('DOMContentLoaded', schedule);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule);
+} else {
+    schedule();
+}
