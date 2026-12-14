@@ -216,6 +216,13 @@
                 padding-left: var(--bs-gutter-x, .75rem);
             }
         }
+        // A dropdown of the navbar points to its item and moves 9px left; the flyout spans the width.
+        .navbar-nav .nav-flyout > .flyout-menu {
+            transform: none;
+            &::before {
+                display: none;
+            }
+        }
     }
     .flyout {
         flex-direction: row;
