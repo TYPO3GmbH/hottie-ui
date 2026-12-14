@@ -23,6 +23,7 @@ const components = [
     ['.alert-pagegroup-container [role="alert"]', () => import('./libs/alert')],
     ['details.details-menu', () => import('./libs/details-menu')],
     ['li.dropdown-hover', () => import('./libs/navbar')],
+    ['.navbar-dropdown-click, .navbar-flyout', () => import('./libs/navbar-variants')],
     ['#aggregations', () => import('./libs/aggregations')],
     ['canvas.js-chart', () => import('./libs/charts')],
     ['[data-datepicker], [data-datetimepicker]', () => import('./libs/datepicker')],

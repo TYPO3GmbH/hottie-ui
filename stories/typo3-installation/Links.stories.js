@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The link and list styles editors pick in the rich text editor of Hottie, and the lists of the subpage menu and of file downloads. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
+                component: 'The link and list styles editors pick in the rich text editor of Hottie, and the lists of the subpage menu and of file downloads. The demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },

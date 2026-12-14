@@ -3,7 +3,7 @@ import { asset } from '../helpers.js';
 export default {
     title: "TYPO3 installation/Accordion & FAQ",
     parameters: {
-        docs: { description: { component: "The accordion element and the FAQ lists of EXT:faq, both as the flush accordion of the Unified UI. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css` and `site.css`." } },
+        docs: { description: { component: "The accordion element and the FAQ lists of EXT:faq, both as the flush accordion of the Unified UI. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
     decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
 };

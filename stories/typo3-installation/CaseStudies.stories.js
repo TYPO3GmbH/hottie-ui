@@ -3,7 +3,7 @@ import { asset } from '../helpers.js';
 export default {
     title: "TYPO3 installation/Case studies",
     parameters: {
-        docs: { description: { component: "The case studies of Hottie: the teasers in a card grid and the head of a case study page with its key facts. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css` and `site.css`." } },
+        docs: { description: { component: "The case studies of Hottie: the teasers in a card grid and the head of a case study page with its key facts. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
     decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
 };

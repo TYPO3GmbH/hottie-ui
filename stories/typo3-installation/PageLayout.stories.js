@@ -3,7 +3,7 @@ import { asset } from '../helpers.js';
 export default {
     title: "TYPO3 installation/Page layout",
     parameters: {
-        docs: { description: { component: "The frame of every Hottie page as hottie_theme renders it: the navbar with its flyout teasers, the footer with the menus of the sites, and the page header of a content page. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css` and `site.css`." } },
+        docs: { description: { component: "The frame of every Hottie page as hottie_theme renders it: the navbar with its flyout teasers, the footer with the menus of the sites, and the page header of a content page. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
         layout: 'fullscreen',
     },
 };

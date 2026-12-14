@@ -135,3 +135,36 @@
 @import 'modules/change-size';
 @import 'modules/public-profile';
 @import 'modules/styleguide-examples';
+
+// Content pages of a CMS: frames, Columns, Text & media, blog, events, partners and the other
+// elements editors place. Last, as they build on the components above.
+@import 'content/type';
+@import 'content/icon';
+@import 'content/frame';
+@import 'content/columns';
+@import 'content/scrolling-highlights';
+@import 'content/card-linked';
+@import 'content/card-thumbnail';
+@import 'content/accordion';
+@import 'content/blog';
+@import 'content/casestudies';
+@import 'content/events';
+@import 'content/solr-records';
+@import 'content/partner';
+@import 'content/member';
+@import 'content/employees';
+@import 'content/swiper';
+@import 'content/textmedia';
+@import 'content/buttons';
+@import 'content/icongroup';
+@import 'content/links';
+@import 'content/list';
+@import 'content/quote';
+@import 'content/syntax';
+@import 'content/content-action';
+@import 'content/frame-options';
+@import 'content/responsive-image';
+@import 'content/consent';
+@import 'content/navbar';
+@import 'content/footer';
+@import 'content/form';

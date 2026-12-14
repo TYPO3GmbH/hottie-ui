@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The button groups of the content element buttons and the content element icongroup. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
+                component: 'The button groups of the content element buttons and the content element icongroup. The demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },

@@ -3,7 +3,7 @@ import { asset } from '../helpers.js';
 export default {
     title: "TYPO3 installation/Partners",
     parameters: {
-        docs: { description: { component: "The partner lists and the head of a partner page (EXT:partner): dark cards with the logo in a white box. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css` and `site.css`." } },
+        docs: { description: { component: "The partner lists and the head of a partner page (EXT:partner): dark cards with the logo in a white box. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
     decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
 };

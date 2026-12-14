@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The linked cards of the card menus of Hottie. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
+                component: 'The linked cards of the card menus of Hottie. The demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },

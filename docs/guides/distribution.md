@@ -1,6 +1,6 @@
 # Distribution
 
-hottie-ui builds one `dist/` from the Unified UI of `t3g/symfony-template-bundle` plus `site/`. Two
+hottie-ui builds one `dist/` from the Unified UI, which came from `t3g/symfony-template-bundle`. Two
 consumers load it: the bundle from version 8, and the TYPO3 extension `hottie_theme`.
 
 ## The package
@@ -11,17 +11,15 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 
 | File                                | Content                                                                                  |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `app.css`, `app.js` (+ its chunks)  | the Unified UI: the webfonts, Bootstrap 5.3, its components and behaviour, Prism, the TYPO3 icons' CSS |
-| `css/tokens.css`, `css/webfont.css`, `css/base.css`, `css/components/<name>.css` | `app.css` in parts: tokens, webfonts, base, one file per component. Load tokens, webfonts and base first, then the components in the order of `app.scss`; `bin/split-css.mjs` checks that the parts hold exactly the rules of `app.css` |
+| `app.css`, `app.js` (+ its chunks)  | the Unified UI: the webfonts, Bootstrap 5.3, every component and the elements of content pages, the TYPO3 icons' CSS. `app.js` loads each component's script, Bootstrap's and Prism included, only where its markup is |
 | `navbar.js`                         | the navbar's fitting script, loaded blocking right after the navbar so it fits before the first paint |
 | `fonts/`                            | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
-| `site.css`, `site.js`               | additions for Hottie content the Unified UI does not style, and its menu variants        |
 | `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and the Unified UI's images                               |
 | `manifest.json`, `entrypoints.json` | the entries and the files each one needs                                                 |
 
 Entry file names are stable (no hash; the lazily loaded chunks and the copied images, icons and fonts carry one) and every URL inside the CSS is relative, so a consumer serves
-`dist/` from any path and busts caches its own way. A consumer links the entries by name: `app` for everyone, `navbar.js`
-right after the navbar, `site` on top for Hottie. It never needs to read `manifest.json`; what the
+`dist/` from any path and busts caches its own way. Every consumer links the same three files by name: `app.css`, `navbar.js`
+right after the navbar, `app.js` with `defer`. It never needs to read `manifest.json`; what the
 UI loads on demand, `app.js` loads itself.
 
 The Unified UI's code moved here from the bundle's master (c6ef4b70) on 2026-12-10; the last build
@@ -49,10 +47,10 @@ FAQ) stay, and render through its templates.
 
 1. **Assets.** `site-typo3` requires `t3g/hottie-ui`. A Composer script copies its `dist/` into
    `Resources/Public/HottieUi` (not versioned), since TYPO3 publishes extensions' `Resources/Public`
-   only. The page loads `app.css`, `site.css`, `app.js`, `navbar.js` and `site.js`.
+   only. The page loads `app.css`, `navbar.js` and `app.js`, like every other consumer.
 2. **Markup.** Its Fluid templates render the same markup as the bundle's Twig templates, so the
-   Unified UI's CSS styles them unchanged. Content the Unified UI has no component for gets its
-   styles in hottie-ui's `site/`, never in the extension.
+   Unified UI's CSS styles them unchanged. Content the Unified UI has no component for gets one in
+   hottie-ui (`assets/css/content/`), never styles in the extension.
 3. **Content elements, decided one by one** from `docs/inventory/site-typo3-content-usage.md`: _core_
    (offered to editors), _locked_ (still rendered; missing from the editor groups' explicitly allowed
    field values and from the new content element wizard, so only admins edit it and nobody adds one),

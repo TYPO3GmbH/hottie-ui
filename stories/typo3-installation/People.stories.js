@@ -3,7 +3,7 @@ import { asset } from '../helpers.js';
 export default {
     title: "TYPO3 installation/People",
     parameters: {
-        docs: { description: { component: "The employees element of EXT:content: cards with photo, name, role and links. The names here are made up. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css` and `site.css`." } },
+        docs: { description: { component: "The employees element of EXT:content: cards with photo, name, role and links. The names here are made up. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
     decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
 };

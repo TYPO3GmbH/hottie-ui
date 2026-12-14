@@ -12,14 +12,6 @@
       "js": [
         "/navbar.js"
       ]
-    },
-    "site": {
-      "css": [
-        "/site.css"
-      ],
-      "js": [
-        "/site.js"
-      ]
     }
   }
 }

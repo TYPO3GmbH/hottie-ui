@@ -3,7 +3,7 @@ import { asset } from '../helpers.js';
 export default {
     title: "TYPO3 installation/Forms",
     parameters: {
-        docs: { description: { component: "A form of the form framework of TYPO3 as Hottie renders it with the Unified UI. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css` and `site.css`." } },
+        docs: { description: { component: "A form of the form framework of TYPO3 as Hottie renders it with the Unified UI. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
     decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
 };

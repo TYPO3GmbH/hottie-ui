@@ -4,7 +4,7 @@ Working rules for any coding agent in this repo. `CLAUDE.md` imports this file.
 
 **hottie-ui builds the TYPO3 GmbH look as one dist.** It is the source of the Unified UI, which
 came from `t3g/symfony-template-bundle` (last taken over from its master at c6ef4b70 on
-2026-12-10, since then edited here only), plus what Hottie needs on top. Two consumers load the dist: the bundle from version 8, and the TYPO3
+2026-12-10, since then edited here only), now with the elements of content pages too. Two consumers load the dist: the bundle from version 8, and the TYPO3
 extension `hottie_theme` (repository `site-typo3`, branch `task/hottie-theme`). The look changes here, in one
 place.
 
@@ -26,7 +26,6 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 | Path                                                      | What it is                                                                       | Who edits it                                             |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
-| `site/`                                                   | additions for content Hottie renders and the Unified UI does not style yet | us                                                       |
 | `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
 | `.storybook/`, `stories/`                                 | the Storybook: Foundations, Components, Symfony apps, Website                   | us                                                       |
 | `docs/`                                                   | the integration guide and the Hottie content inventory                       | us                                                       |
@@ -36,14 +35,14 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 - **The Unified UI is the target.** Never re-implement or re-measure what it has.
 - **The Storybook is the styleguide**, for every consumer: https://typo3gmbh.github.io/hottie-ui/
   The bundle's demos moved here; its `/styleguide/` only checks its PHP side (Twig functions,
-  form theme, PDF layouts). Every component and every
-  `site/` addition gets a story with the markup its consumers render; Foundations read the tokens
+  form theme, PDF layouts). Every component gets a story with the markup its consumers render;
+  Foundations read the tokens
   live from `app.css`, never copy values into a story.
 - **`assets/` is the Unified UI and lives here.** A change to it is made here, not in the bundle.
-  What every consumer needs goes to `assets/`; what only Hottie's content needs goes to `site/`.
-- **Additions only in `site/`**, and only for content Hottie renders that the Unified UI does
-  not style (`docs/inventory/site-typo3-content-usage.md`). Use the Unified UI's tokens, variables
-  and mixins; reuse its class names where its markup already fits.
+  Every component is there for every consumer, whether one uses it yet or not: no consumer gets
+  files of its own. The elements of content pages (frames, Text & media, blog, …) live in
+  `assets/css/content/`. Use the Unified UI's tokens, variables and mixins; reuse its class names
+  where its markup already fits.
 - **The reference checkouts are read-only**: the bundle and `site-typo3`, checked out beside this
   repository (`../symfony-template-bundle`: never switch its branch; fast-forward only).
 - **`dist/` is the bundle's look**: the bundle loads it from version 8.3 on, so a change to
@@ -61,7 +60,7 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 
 ```
 npm install
-npm run build            # dist/: app.css, app.js, navbar.js, site.css, site.js, fonts, icons, images
+npm run build            # dist/: app.css, app.js (+ its chunks), navbar.js, fonts, icons, images
 npm run storybook        # the Storybook on http://localhost:6006, from stories/ and dist/
 npm run usage            # where the Symfony apps and Hottie use each component: stories/usage.json
 npm run test:js          # with the Storybook running: every story, its scripts, each component's job

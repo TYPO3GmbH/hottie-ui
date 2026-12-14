@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. From `site.css`; the demos sit in `.type-fluid` as the content of Hottie does.',
+                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. The demos sit in `.type-fluid` as the content of Hottie does.',
             },
         },
     },
