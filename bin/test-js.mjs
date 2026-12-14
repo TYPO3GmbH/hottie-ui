@@ -25,6 +25,20 @@ const checks = {
         await wait(page, 500);
         if (!(await page.locator(target).evaluate((element) => element.classList.contains('show')))) return 'the panel did not open';
     },
+    'components-accordion--content-accordion': async (page) => {
+        await page.setViewportSize({ width: 800, height: 400 });
+        const toggle = page.locator('.accordion [data-bs-toggle="collapse"]').first();
+        await toggle.click();
+        await wait(page, 600);
+        const heading = toggle.locator('xpath=ancestor-or-self::*[following-sibling::*[contains(@class, "collapse")]][1]');
+        await page.evaluate(() => window.scrollBy(0, 600));
+        await wait(page, 200);
+        if ((await heading.evaluate((element) => element.getBoundingClientRect().top)) >= 0) return 'the check could not scroll the heading out of view';
+        await page.locator('.accordion .collapse.show').first().evaluate((element) => element.dispatchEvent(new Event('shown.bs.collapse', { bubbles: true })));
+        await wait(page, 900);
+        const top = await heading.evaluate((element) => element.getBoundingClientRect().top);
+        if (top < -1 || top > 50) return `an opened item did not scroll back to its heading (top ${Math.round(top)})`;
+    },
     'components-dropdown--menu': async (page) => {
         await page.locator('[data-bs-toggle="dropdown"]').first().click();
         if (!(await page.locator('.dropdown-menu.show').count())) return 'the menu did not open';

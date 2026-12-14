@@ -11,6 +11,7 @@ import 'flatpickr/dist/themes/light.css';
 // page. A new component adds its line here; nothing else loads up front.
 const components = [
     ['[data-bs-toggle="collapse"]', () => import('bootstrap/js/dist/collapse')],
+    ['.accordion', () => import('./libs/accordion')],
     ['[data-bs-toggle="dropdown"], [data-dropdown-more], [data-dropdown-keep]', () => import('./libs/dropdown')],
     ['[data-bs-toggle="modal"], .modal', () => import('bootstrap/js/dist/modal')],
     ['[data-bs-dismiss="alert"]', () => import('bootstrap/js/dist/alert')],
