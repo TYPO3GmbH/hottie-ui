@@ -1,0 +1,176 @@
+// Every story of the running Storybook: no uncaught error, no script of dist/ missing, each component
+// of assets/js/app.js does its job. Options: --filter <story id part>, --url <storybook>.
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const option = (name, fallback) => {
+    const index = process.argv.indexOf(`--${name}`);
+    return index > -1 ? process.argv[index + 1] : fallback;
+};
+const base = option('url', 'http://localhost:6006').replace(/\/$/, '');
+const filter = option('filter', '');
+
+const source = readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8');
+const selectors = [...source.matchAll(/^\s*\['(.+?)', \(\) => import\('(.+?)'\)\],$/gm)].map(([, selector, module]) => ({ selector, module }));
+
+const wait = (page, ms) => page.waitForTimeout(ms);
+const story = (id) => `${base}/iframe.html?id=${id}&viewMode=story`;
+
+// What each component does, on a story that has it. Each returns an error text, or nothing.
+const checks = {
+    'components-accordion--default': async (page) => {
+        const toggle = page.locator('[data-bs-toggle="collapse"]').first();
+        const target = await toggle.evaluate((element) => element.dataset.bsTarget || element.getAttribute('href'));
+        await toggle.click();
+        await wait(page, 500);
+        if (!(await page.locator(target).evaluate((element) => element.classList.contains('show')))) return 'the panel did not open';
+    },
+    'components-dropdown--menu': async (page) => {
+        await page.locator('[data-bs-toggle="dropdown"]').first().click();
+        if (!(await page.locator('.dropdown-menu.show').count())) return 'the menu did not open';
+    },
+    'components-dialog--modal': async (page) => {
+        await page.locator('[data-bs-toggle="modal"]').first().click();
+        await wait(page, 500);
+        if (!(await page.locator('.modal.show').count())) return 'the dialog did not open';
+        await page.locator('.modal.show [data-bs-dismiss="modal"]').first().click();
+        await wait(page, 500);
+        if (await page.locator('.modal.show').count()) return 'the dialog did not close';
+    },
+    'components-alert--dismissible': async (page) => {
+        const count = await page.locator('.alert').count();
+        await page.locator('[data-bs-dismiss="alert"]').first().click();
+        await wait(page, 500);
+        if ((await page.locator('.alert').count()) !== count - 1) return 'the alert stayed';
+    },
+    'components-form--datepicker': async (page) => {
+        if (!(await page.locator('.flatpickr-calendar').count())) return 'no calendar was built';
+    },
+    'components-form--choices': async (page) => {
+        if (!(await page.locator('.choices').count())) return 'no choices field was built';
+    },
+    'components-form--taginput': async (page) => {
+        if (!(await page.locator('.tagify').count())) return 'no tag input was built';
+    },
+    'components-code-box--highlight': async (page) => {
+        if (!(await page.locator('code .token').count())) return 'the code was not highlighted';
+    },
+    'components-code-box--command': async (page) => {
+        await page.evaluate(() => { navigator.clipboard.writeText = async (text) => { window.copied = text; }; });
+        await page.locator('[data-copy-code]').first().click();
+        await wait(page, 300);
+        if (!(await page.evaluate(() => window.copied))) return 'nothing was copied';
+    },
+    'components-kanban-board--move': async (page) => {
+        if (!(await page.locator('[data-kanban-move-url][draggable="true"]').count())) return 'the cards cannot be moved';
+    },
+    'components-search-field--suggest': async (page) => {
+        const input = page.locator('[data-search-suggest] input').first();
+        await input.fill('back');
+        await wait(page, 500);
+        if (!(await page.locator('.search-field-option').count())) return 'no suggestions';
+        await input.press('ArrowDown');
+        await input.press('Enter');
+        if (!(await input.inputValue()).startsWith('Backend')) return 'the pick was not taken';
+    },
+    'components-details-menu--links': async (page) => {
+        const menu = page.locator('details.details-menu').first();
+        await menu.locator('summary').click();
+        await page.mouse.click(5, 300);
+        if (await menu.evaluate((element) => element.open)) return 'a click outside did not close it';
+    },
+    'components-contents--layout': async (page) => {
+        const links = page.locator('.toc[data-toc-spy] a.toc-link');
+        await links.nth(1).click();
+        await wait(page, 500);
+        if ((await links.nth(1).getAttribute('aria-current')) !== 'true') return 'the link was not marked';
+    },
+    'components-file-upload--avatar': async (page) => {
+        const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
+        await page.locator('[data-file-upload] input[type="file"]').first().setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: png });
+        await wait(page, 300);
+        if (!(await page.locator('[data-file-upload] .file-upload-image[src^="blob:"]').count())) return 'no preview';
+    },
+    'components-form--collection': async (page) => {
+        const count = await page.locator('[data-entry-action="remove"]').count();
+        await page.locator('[data-entry-action="remove"]').first().click();
+        if ((await page.locator('[data-entry-action="remove"]').count()) !== count - 1) return 'the entry stayed';
+    },
+    'components-day-picker--default': async (page) => {
+        if (!(await page.locator('[data-daypicker] [data-day]').count())) return 'no days were built';
+    },
+    'symfony-apps-pages-reimbursement--my-reimbursements': async (page) => {
+        const raw = await page.locator('[data-processor]').first().evaluate((element) => element.textContent.trim() === element.dataset.value);
+        if (raw) return 'the dates were not converted';
+    },
+    'symfony-apps-pages-forger--dashboard': async (page) => {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        const item = page.locator('li.dropdown-hover').first();
+        await item.hover();
+        if (!(await item.evaluate((element) => element.classList.contains('show')))) return 'the menu did not open under the mouse';
+        await page.mouse.move(5, 600);
+        if (await item.evaluate((element) => element.classList.contains('show'))) return 'the menu did not close';
+    },
+    // Markup a script adds later: its component loads then.
+    'components-dialog--search': async (page) => {
+        await page.evaluate(() => {
+            const dialog = document.querySelector('dialog');
+            dialog.id ||= 'search-dialog';
+            const toggle = Object.assign(document.createElement('a'), { href: '#', className: 'js-search-dialog-toggle', textContent: 'Search' });
+            toggle.setAttribute('aria-controls', dialog.id);
+            const popover = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Info' });
+            popover.dataset.bsToggle = 'popover';
+            popover.dataset.bsContent = 'Hello';
+            document.body.prepend(toggle, popover);
+        });
+        await wait(page, 800);
+        await page.locator('.js-search-dialog-toggle').click();
+        if (!(await page.locator('dialog').evaluate((element) => element.open))) return 'the added search toggle did not open its dialog';
+        await page.evaluate(() => document.querySelector('dialog').close());
+        await page.locator('[data-bs-toggle="popover"]').click();
+        await wait(page, 300);
+        if (!(await page.locator('.popover').count())) return 'the added popover did not open';
+    },
+};
+
+const browser = await chromium.launch();
+const index = await (await fetch(`${base}/index.json`)).json();
+const ids = Object.values(index.entries).filter((entry) => entry.type === 'story' && entry.id.includes(filter)).map((entry) => entry.id);
+const found = new Set();
+const failures = [];
+
+const run = async (id) => {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('requestfailed', (request) => request.url().includes('/dist/') && errors.push(`${request.url()} failed`));
+    page.on('response', (response) => response.url().includes('/dist/') && response.status() >= 400 && errors.push(`${response.url()} ${response.status()}`));
+    try {
+        await page.goto(story(id), { waitUntil: 'networkidle' });
+        await wait(page, 300);
+        for (const { selector } of selectors) {
+            if (await page.locator(selector).count()) found.add(selector);
+        }
+        const error = await checks[id]?.(page);
+        if (error) errors.push(error);
+    } catch (error) {
+        errors.push(error.message.split('\n')[0]);
+    }
+    await page.close();
+    if (errors.length) failures.push({ id, errors });
+    process.stdout.write(errors.length ? 'x' : '.');
+};
+
+const queue = [...ids];
+await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length) await run(queue.shift());
+}));
+await browser.close();
+
+const missingChecks = Object.keys(checks).filter((id) => !ids.includes(id) && !filter);
+const uncovered = selectors.filter(({ selector }) => !found.has(selector) && !filter);
+console.log(`\n${ids.length} stories, ${Object.keys(checks).filter((id) => ids.includes(id)).length} with a check of their component`);
+uncovered.forEach(({ selector, module }) => console.log(`no story has the markup of ${module} (${selector})`));
+missingChecks.forEach((id) => console.log(`the check of ${id} has no story any more`));
+failures.forEach(({ id, errors }) => console.log(`\n${id}\n  ${errors.join('\n  ')}`));
+process.exit(failures.length || missingChecks.length ? 1 : 0);
