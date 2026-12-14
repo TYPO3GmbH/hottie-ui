@@ -203,3 +203,24 @@ export const Form = {
         </div>
 `,
 };
+
+export const Fieldset = {
+    name: "Fieldset",
+    parameters: { docs: { description: { story: "A `Fieldset` of the form framework with a label heads its section: the legend is a ruled h4." } } },
+    render: () => `
+<div class="frame frame-default"><div class="frame-container frame-container-default"><div class="frame-inner">
+<form action="#" novalidate="novalidate">
+    <fieldset id="partner-fieldset-contact" class="form-element form-element-fieldset mb-3">
+        <legend>Contact</legend>
+        <div class="form-element form-element-text mb-3">
+            <label class="form-label" for="partner-company">Company</label>
+            <input id="partner-company" class="form-control" type="text" name="company" value="">
+        </div>
+        <div class="form-element form-element-email mb-3">
+            <label class="form-label" for="partner-email">Email</label>
+            <input id="partner-email" class="form-control" type="email" name="email" value="">
+        </div>
+    </fieldset>
+</form>
+</div></div></div>`,
+};

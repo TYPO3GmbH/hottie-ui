@@ -10,3 +10,12 @@
         font-size: inherit;
     }
 }
+// A fieldset of the form framework heads its section: its legend is a ruled h4.
+fieldset.form-element-fieldset > legend {
+    padding-bottom: calc(#{$spacer-responsive} / 4);
+    margin-bottom: $spacer-responsive;
+    font-size: $h4-font-size;
+    font-weight: $headings-font-weight;
+    line-height: $headings-line-height;
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+}
