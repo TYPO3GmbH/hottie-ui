@@ -111,6 +111,44 @@ const checks = {
         await page.mouse.move(5, 600);
         if (await item.evaluate((element) => element.classList.contains('show'))) return 'the menu did not close';
     },
+    'components-tabs--tabs': async (page) => {
+        await page.locator('#tabs-history-tab').click();
+        await wait(page, 400);
+        if (!(await page.locator('#tabs-history').evaluate((element) => element.classList.contains('active')))) return 'the tab did not show its pane';
+    },
+    'components-carousel--default': async (page) => {
+        await page.locator('.carousel-control-next').click();
+        await wait(page, 900);
+        if (!(await page.locator('.carousel-item').nth(1).evaluate((element) => element.classList.contains('active')))) return 'the carousel did not move on';
+    },
+    'components-offcanvas--default': async (page) => {
+        await page.locator('[data-bs-toggle="offcanvas"]').click();
+        await wait(page, 500);
+        if (!(await page.locator('.offcanvas').evaluate((element) => element.classList.contains('show')))) return 'the offcanvas did not open';
+    },
+    'components-button--toggle-button': async (page) => {
+        const button = page.locator('[data-bs-toggle="button"]').first();
+        await button.click();
+        if ((await button.getAttribute('aria-pressed')) !== 'true') return 'the toggle button did not switch';
+    },
+    'components-scrollspy--default': async (page) => {
+        await page.locator('[data-bs-spy="scroll"]').evaluate((element) => { element.scrollTop = element.querySelector('#scrollspy-merge').offsetTop; });
+        await wait(page, 600);
+        if (!(await page.locator('#scrollspy-nav [href="#scrollspy-merge"]').evaluate((element) => element.classList.contains('active')))) return 'scrollspy did not mark the section in view';
+    },
+    'components-popover--default': async (page) => {
+        await page.locator('[data-bs-toggle="popover"]').first().click();
+        await wait(page, 300);
+        if (!(await page.locator('.popover').count())) return 'the popover did not open';
+    },
+    'components-alert--page-alerts': async (page) => {
+        await wait(page, 6000);
+        if (await page.locator('.alert-success').count()) return 'the success alert did not close itself';
+        if (!(await page.locator('.alert-danger').count())) return 'the danger alert closed itself';
+    },
+    'components-expander--short': async (page) => {
+        if (!(await page.locator('.expander-checkbox').isChecked())) return 'a short text did not open its expander';
+    },
     // Markup a script adds later: its component loads then.
     'components-dialog--search': async (page) => {
         await page.evaluate(() => {

@@ -292,3 +292,13 @@ export const Context = {
 
 `),
 };
+
+export const ToggleButton = {
+    name: "Toggle button",
+    parameters: { docs: { description: { story: "A button with `data-bs-toggle=\"button\"` switches `.active` and `aria-pressed` on click." } } },
+    render: () => fragment(`
+<div class="d-flex gap-2">
+    <button type="button" class="btn btn-default" data-bs-toggle="button" aria-pressed="false">Watch issue</button>
+    <button type="button" class="btn btn-primary active" data-bs-toggle="button" aria-pressed="true">Subscribed</button>
+</div>`),
+};

@@ -129,3 +129,25 @@ export const Group = {
 
 `),
 };
+
+const pageAlert = (key, icon, message) => `
+            <div class="alert alert-${key} alert-dismissible fade show" data-severity="${key}" role="alert">
+                <div class="alert-inner">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <div class="alert-icon"><i class="fas fa-${icon}"></i></div>
+                    <div class="alert-message">${message}</div>
+                </div>
+            </div>`;
+
+export const PageAlerts = {
+    name: "Page alerts",
+    parameters: {
+        docs: { description: { story: "The flash messages of a Symfony app, as the bundle's layout renders them above the page. Each closes itself after 5 seconds, except `danger`." } },
+        hottie: { twig: "{% for key, flashMassages in app.session.flashBag.all %}\n    {% for flashMassage in flashMassages %}\n        <div class=\"alert alert-{{ key }} alert-dismissible fade show\" data-severity=\"{{ key }}\" role=\"alert\">…</div>\n    {% endfor %}\n{% endfor %}" },
+    },
+    render: () => fragment(`
+<div class="alert-pagegroup-container">
+    <div class="alert-pagegroup">${pageAlert('success', 'check', 'Your profile was saved.')}${pageAlert('danger', 'exclamation', 'The payment could not be processed.')}
+    </div>
+</div>`),
+};
