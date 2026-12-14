@@ -39,6 +39,13 @@ const checks = {
         const top = await heading.evaluate((element) => element.getBoundingClientRect().top);
         if (top < -1 || top > 50) return `an opened item did not scroll back to its heading (top ${Math.round(top)})`;
     },
+    'components-carousel--content-carousel': async (page) => {
+        await page.locator('.carousel-control-next').click();
+        await wait(page, 900);
+        const active = await page.evaluate(() => [...document.querySelectorAll('.carousel-item')].findIndex((item) => item.classList.contains('active')));
+        if (active !== 1) return 'the arrow did not page to the next slide';
+        if ((await page.locator('.carousel-indicators span').first().boundingBox()).width > 1) return 'the text of an indicator is visible';
+    },
     'components-dropdown--menu': async (page) => {
         await page.locator('[data-bs-toggle="dropdown"]').first().click();
         if (!(await page.locator('.dropdown-menu.show').count())) return 'the menu did not open';

@@ -1,0 +1,121 @@
+// The carousel content element of Hottie (bootstrap_package's markup, now hottie_theme's), as live: slides
+// of a fixed height with the text in the middle, quotes in a light large type, round dots and thin arrows
+// in a band below the slides. The indicators carry the slide's text for screen readers only.
+$content-carousel-arrow-prev: "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23171717'%3e%3cpath fill-rule='evenodd' d='M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8'/%3e%3c/svg%3e";
+$content-carousel-arrow-next: "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23171717'%3e%3cpath fill-rule='evenodd' d='M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8'/%3e%3c/svg%3e";
+
+.frame-type-carousel .carousel {
+    --content-carousel-height: 400px;
+    --content-carousel-band: 50px;
+    padding-bottom: var(--content-carousel-band);
+
+    @include media-breakpoint-up(lg) {
+        --content-carousel-height: 600px;
+    }
+
+    .carousel-item {
+        height: var(--content-carousel-height);
+    }
+
+    .carousel-content,
+    .carousel-content-inner {
+        height: 100%;
+    }
+
+    .carousel-content-inner {
+        display: flex;
+        align-items: center;
+    }
+
+    .carousel-text-inner {
+        width: 100%;
+        max-height: 100%;
+        margin: 0 auto;
+        overflow: auto;
+
+        @include media-breakpoint-up(md) {
+            width: 80%;
+        }
+
+        @include media-breakpoint-up(lg) {
+            width: 65%;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .carousel-header {
+        margin-bottom: .75rem;
+        font-size: 1.8rem;
+        font-weight: 300;
+        line-height: 1.2;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 2.25rem;
+        }
+    }
+
+    .carousel-subheader {
+        margin-bottom: 0;
+        font-size: 1.6rem;
+        font-weight: 300;
+        line-height: 1.2;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 1.875rem;
+        }
+    }
+
+    .carousel-indicators {
+        bottom: 0;
+        height: 32px;
+        margin: 0 40px;
+        align-items: center;
+
+        [data-bs-target] {
+            width: 14px;
+            height: 14px;
+            margin: 0 3px;
+            overflow: hidden;
+            text-indent: -999px;
+            background-color: var(--line);
+            border: 0;
+            border-radius: 50%;
+            opacity: 1;
+
+            &.active {
+                background-color: $gray-900;
+            }
+
+            > span {
+                @include visually-hidden;
+            }
+        }
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        top: auto;
+        bottom: 0;
+        width: 32px;
+        height: 32px;
+        opacity: 1;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 32px;
+        height: 32px;
+        filter: none;
+    }
+
+    .carousel-control-prev-icon {
+        background-image: url($content-carousel-arrow-prev);
+    }
+
+    .carousel-control-next-icon {
+        background-image: url($content-carousel-arrow-next);
+    }
+}
