@@ -1,1 +1,0 @@
-(Array.isArray(globalThis.webpackChunkhottie_ui)?globalThis.webpackChunkhottie_ui:globalThis.webpackChunkhottie_ui=[]).push([[965],{33688(){window.Prism=window.Prism||{},window.Prism.manual=!0},73965(i,h,s){"use strict";s.r(h);s(33688),s(28848),s(19700),s(57022),s(43554),s(55248),s(99486),s(72514),s(1369),s(71806),s(66271),s(34173);window.Prism.highlightAll()}}]);
