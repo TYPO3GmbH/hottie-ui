@@ -36,13 +36,19 @@
 }
 
 // A code block of the editor (pre without a language) looks like the code element, as live: dark,
-// in Okaidia's colors. Its links keep the color of the code, the link color would vanish on it.
+// in Okaidia's colors. Its links keep the color of the code, also on hover: the link colors would vanish on it.
 .page-main pre:not([class*="language-"]) {
     padding: var(--space-6);
     color: #f8f8f2;
     background: #272822;
 
-    a {
+    a,
+    a:hover,
+    a:focus {
         color: inherit;
+    }
+
+    a:hover {
+        text-decoration: underline;
     }
 }
