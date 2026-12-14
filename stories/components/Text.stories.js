@@ -58,3 +58,24 @@ Patch set 4 is rebased onto main.</p>
 
 `),
 };
+
+export const ContentRteBlocks = {
+    name: "Content page: Box, text columns, indent",
+    decorators: [(story) => `<main class="page-main type-fluid"><div class="frame frame-default frame-size-default"><div class="frame-container"><div class="frame-inner">${story()}</div></div></div></main>`],
+    parameters: { docs: { description: { story: "The blocks of the rich text editor's plugins: a box `.well`, text in two columns `.text-column` from `sm` and an indented `.text-indent`. A code block without a language (`pre`) is dark like the code element; its link keeps the color of the code." } } },
+    render: () => `
+<div class="well">
+    <p>Membership fees and donations fund the TYPO3 Association. They pay for code sprints, the infrastructure of typo3.org and the work of the teams.</p>
+</div>
+<div class="text-column">
+    <p>Members of the TYPO3 Association support the project with a yearly fee. Companies join as gold or platinum members and are listed in the member directory.</p>
+    <p>Individuals can donate any amount at any time. Every donation goes to a budget that the community decides on, from documentation to accessibility.</p>
+</div>
+<div class="text-indent">
+    <p>The association publishes its budget and the decisions of the board on typo3.org.</p>
+</div>
+<pre><code>TYPO3 Association
+Mathias Bolt Lesniak
+<a href="#">media(at)typo3.com</a></code></pre>
+`,
+};

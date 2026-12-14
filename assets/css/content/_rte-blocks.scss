@@ -1,0 +1,48 @@
+// Blocks of the rich text editor's plugins on content pages, as live on Hottie: box (.well),
+// text in two columns (.text-column) and indented text (.text-indent). --frame-spacing is the
+// inner spacing of the frame they stand in.
+.well,
+.text-column,
+.text-indent {
+    margin-bottom: $paragraph-margin-bottom;
+
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.well {
+    padding: var(--frame-spacing, #{$spacer * 1.5});
+    background-color: rgba($black, .05);
+
+    .text-column {
+        margin-bottom: 0;
+    }
+}
+
+.text-column {
+    @include media-breakpoint-up(sm) {
+        column-count: 2;
+        column-gap: 40px;
+    }
+}
+
+.text-indent {
+    margin-left: var(--frame-spacing, #{$spacer * 1.5});
+}
+
+// A code block of the editor (pre without a language) looks like the code element, as live: dark,
+// in Okaidia's colors. Its links keep the color of the code, the link color would vanish on it.
+.page-main pre:not([class*="language-"]) {
+    padding: var(--space-6);
+    color: #f8f8f2;
+    background: #272822;
+
+    a {
+        color: inherit;
+    }
+}
