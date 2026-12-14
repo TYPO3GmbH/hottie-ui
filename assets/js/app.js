@@ -42,7 +42,7 @@ const components = [
     ['input[list]:not([data-source-url])', () => import('./form/local_datalist')],
     ['input[list][data-source-url]', () => import('./form/remote_datalist')],
     ['[data-file-upload]', () => import('./form/fileupload')],
-    ['code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code', () => import('./libs/prism')],
+    ['code[class*="language-"], pre[class*="language-"] > code, code[class*="lang-"], pre[class*="lang-"] > code', () => import('./libs/prism')],
     ['[data-processor]', () => import('./libs/dates')],
     ['.expander', () => import('./libs/expander')],
     ['a.lightbox', () => import('./libs/lightbox')],

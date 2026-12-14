@@ -12,4 +12,8 @@ import 'prismjs/components/prism-yaml';
 import 'prismjs/plugins/command-line/prism-command-line';
 import 'prismjs/plugins/keep-markup/prism-keep-markup';
 
-window.Prism.highlightAll();
+// Only code that names its language itself or in its pre. Prism's own highlightAll() also takes any
+// code inside an element with a language class, and Hottie's body carries language-0.
+document
+    .querySelectorAll('code[class*="language-"], pre[class*="language-"] > code, code[class*="lang-"], pre[class*="lang-"] > code')
+    .forEach((element) => window.Prism.highlightElement(element));
