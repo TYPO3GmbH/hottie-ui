@@ -9,8 +9,8 @@
     {
         "type": "task",
         "area": "Components",
-        "title": "Write stories for the modules that have none",
-        "note": "icongroup (my.typo3.org home), list-toolbar (Forger), pagination-section (Forger), section (Forger) and board (Exam) are used but have no page; expander, listbox, yearview and inline-pdf are used nowhere."
+        "title": "Decide on the modules nobody uses",
+        "note": "yearview and inline-pdf have no page and are used nowhere (inline-pdf only by the bundle's PDF check): give each a story or remove it."
     },
     {
         "type": "bug",

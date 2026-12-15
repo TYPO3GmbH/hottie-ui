@@ -22,6 +22,7 @@ export const load = `<head>
     .hui section { margin-top: var(--space-12); }
     .hui .page-intro-title { font-size: var(--text-5xl); }
     .hui h2 { margin-bottom: var(--space-4); }
+    .hui li a, .hui p a { color: inherit; text-decoration: underline; }
     .hui-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: var(--space-3); }
     .hui-flow-consumers { display: grid; gap: var(--space-3); }
     .hui-box { padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
@@ -119,8 +120,36 @@ export const load = `<head>
         <li><strong>Serve <code>dist/</code> untouched.</strong> Do not merge, minify or rename its files: <code>app.js</code> finds its other files next to itself.</li>
         <li><strong>Markup from the stories.</strong> If a component looks wrong, the markup differs from its story.</li>
         <li><strong>No CSS of your own.</strong> Colours, spacing and type come from the tokens, inside hottie-ui.</li>
+        <li><strong>Content pages set <code>.editorial</code></strong> on their content area, for the look of editorial content. It and the variant of the main menu are the only <a href={docs('foundations-options')} target="_top">options</a>; everything else is the same everywhere.</li>
         <li><strong>Something missing?</strong> It is added here, with a story. Then every app and site has it.</li>
     </ul>
+</section>
+
+<section>
+    <h2>Change the look</h2>
+    <p>The look changes here, in one place, and reaches every app and site with the next version.</p>
+    <ol className="step-cards">
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">1</span>
+            <h3 className="info-card-title">Run it</h3>
+            <p className="info-card-text"><code>npm install</code>, then <code>npm run storybook</code>: this Storybook on <code>localhost:6006</code>, from your working copy.</p>
+        </li>
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">2</span>
+            <h3 className="info-card-title">Change and show it</h3>
+            <p className="info-card-text">The SCSS and JS live in <code>assets/</code>, elements of content pages in <code>assets/css/content/</code>; build on the tokens. Each component gets a story with the markup its consumers render; a script adds its line to <code>assets/js/app.js</code> and a check to <code>bin/test-js.mjs</code>.</p>
+        </li>
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">3</span>
+            <h3 className="info-card-title">Check and commit</h3>
+            <p className="info-card-text"><code>npm run build</code> and, with the Storybook running, <code>npm run test:js</code>. Commit the source and <code>dist/</code> together: <code>[FEATURE]</code>, <code>[BUGFIX]</code> or <code>[TASK]</code> and one sentence.</p>
+        </li>
+        <li className="info-card">
+            <span className="info-card-tile is-number" aria-hidden="true">4</span>
+            <h3 className="info-card-title">Release</h3>
+            <p className="info-card-text">A tag on <code>main</code>, e.g. <code>0.2.9</code>. Hottie takes it with <code>composer update t3g/hottie-ui</code> in <code>site-typo3</code>; the Symfony apps with the next release of the bundle.</p>
+        </li>
+    </ol>
 </section>
 
 <section>
