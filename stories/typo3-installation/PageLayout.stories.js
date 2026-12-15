@@ -404,7 +404,7 @@ export const Footer = {
                     <div class="page-footer-nav">
                         <div class="page-footer-brand">
                             <a href="#">
-                                <img src="${asset('images/logo.svg')}" alt="TYPO3 Logo – Open Source CMS" width="110" height="30">
+                                <img src="${asset('images/logo-white.svg')}" alt="TYPO3 Logo – Open Source CMS" width="110" height="30">
                             </a>
                         </div>
     <div class="page-footer-nav-column">
