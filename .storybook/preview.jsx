@@ -132,9 +132,11 @@ const withApp = (story, { parameters }) => {
 export default {
     loaders: [async () => ({ manifest: await loadManifest() })],
     decorators: [withApp],
-    tags: ['autodocs'],
+    // One entry per component in the sidebar that opens its docs page, as in bk2k UI: the stories
+    // stay on that page (and in index.json for the tests), only not as entries of their own.
+    tags: ['autodocs', '!dev'],
     parameters: {
         layout: 'padded',
-        docs: { page, theme, source: { type: 'dynamic', language: 'html' } },
+        docs: { page, theme, toc: { headingSelector: 'h2', title: 'On this page' }, source: { type: 'dynamic', language: 'html' } },
     },
 };
