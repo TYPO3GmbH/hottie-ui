@@ -80,3 +80,19 @@
         font-size: var(--text-sm);
     }
 }
+
+// In .editorial a text outside Columns keeps readable lines: from xl its header and text take 70%,
+// as typo3_site_package did for its text elements. An image above or below keeps the full width;
+// beside an image the two share the width already.
+.editorial .frame-type-textmedia:not(.columns *) {
+    :is(.frame-header, .textmedia-above > .textmedia-text, .textmedia-below > .textmedia-text) {
+        @include media-breakpoint-up(xl) {
+            width: 100%;
+            max-width: 70%;
+            &:has(> .text-center) {
+                margin-right: auto;
+                margin-left: auto;
+            }
+        }
+    }
+}
