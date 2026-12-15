@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import lightbox from './releases/0.2.4-lightbox.png';
+import carousel from './releases/0.2.5-carousel.png';
+import blogHeader from './releases/0.2.5-blog-header.png';
+import fontAwesome from './releases/0.2.6-font-awesome.png';
+import editorial from './releases/0.2.7-editorial.png';
+import breakpoints from './releases/0.2.7-breakpoints.png';
+import textWidth from './releases/0.2.8-text-width.png';
+
+<Meta title="Releases" tags={['dev']} />
+
+export const L = ({ to, children }) => <a href={`./?path=/docs/${to}--docs`} target="_top">{children}</a>;
+export const Shot = ({ src, alt }) => <img src={src} alt={alt} style={{ display: 'block', maxWidth: '100%', margin: '0.5rem 0 1.5rem', border: '1px solid #e5e5e5', borderRadius: 8 }} />;
+
+# Releases
+
+What changed in each version of `t3g/hottie-ui`, newest first: what it means for the apps and for
+content pages, with the stories it concerns. Larger changes come with a screenshot.
+
+## Unreleased
+
+- Storybook only: the footer of <L to="typo3-installation-page-layout">Page layout</L> shows the white logo, now in `dist/images/logo-white.svg`; the sidebar keeps Introduction, Status and Twig functions and sorts Lightbox.
+
+## 0.2.9 · 15 Dec 2026
+
+- Table links are underlined and code is enlarged only inside `.editorial`; apps keep the Unified UI's look. <L to="components-text">Text</L>, <L to="components-quote-code">Quote & code</L>
+
+## 0.2.8 · 15 Dec 2026
+
+- Content pages: in `.editorial`, header and text of a Text & media outside Columns take 70% from 1200px, as live; an image above or below keeps the full width. <L to="components-text-media">Text & media</L>
+
+<Shot src={textWidth} alt="A text on Hottie that takes 70% of the content width at 1440px" />
+
+## 0.2.7 · 15 Dec 2026
+
+- **Apps:** breakpoints as Bootstrap and the old Hottie: `xxl` from 1400px (container 1320px), new `3xl` from 1600px (1440px). Containers between 1400px and 1599px are wider than before. <L to="foundations-design-tokens-spacing-shape">Spacing & shape</L>
+- `.h1-light` to `.h5-light` work on every page. <L to="foundations-design-tokens-typography">Typography</L>
+- Content pages: `.editorial` (formerly `.type-fluid`) is the one option for the look of editorial content: growing type, Columns gaps and room in cards. <L to="foundations-options">Options</L>
+
+<Shot src={breakpoints} alt="The breakpoints xs to 3xl" />
+<Shot src={editorial} alt="The same content without and with .editorial" />
+
+## 0.2.6 · 14 Dec 2026
+
+- Font Awesome without its webfonts (234 KB less): the icons in use are SVG masks in `app.css`, the markup stays `<i class="fa-solid fa-check">`. A new icon goes into `assets/css/fontawesome/icons.json`. <L to="foundations-icons">Icons</L>
+
+<Shot src={fontAwesome} alt="The Font Awesome icons in use" />
+
+## 0.2.5 · 14 Dec 2026
+
+- Content pages: the carousel element, the header of a blog post with the image beside the teaser, and the box, text columns, indent and code block of the rich text editor. <L to="components-carousel">Carousel</L>, <L to="components-blog">Blog</L>, <L to="components-text">Text</L>
+- Code is highlighted only where it names its language.
+
+<Shot src={carousel} alt="The carousel element of content pages" />
+<Shot src={blogHeader} alt="The header of a blog post" />
+
+## 0.2.4 · 14 Dec 2026
+
+- `a.lightbox` opens images in a lightbox. <L to="components-lightbox">Lightbox</L>
+- An accordion item that opens above the viewport scrolls back to its heading. <L to="components-accordion">Accordion</L>
+- YAML in code blocks, a ruled legend for fieldsets of the form framework. <L to="components-quote-code">Quote & code</L>, <L to="components-form">Form</L>
+- Scrollspy, carousels and page alerts also start when `app.js` loads late.
+
+<Shot src={lightbox} alt="An image opened in the lightbox" />
+
+## 0.2.3 · 14 Dec 2026
+
+- **Apps:** one `app.css` and one `app.js` for every consumer; each component's script loads only where its markup is, without jQuery. `site.css`, `site.js` and the css parts are gone: load the three files of the <L to="introduction">Introduction</L>.
+
+## 0.2.0 to 0.2.2 · 10 Dec 2026
+
+- The Unified UI moves here from the bundle's master (c6ef4b70) and ships as the Composer package `t3g/hottie-ui`.
