@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: { description: { component: "The member directory and the logo wall of the TYPO3 Association (EXT:t3o-membership). Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
 };
 
 export const MemberCards = {

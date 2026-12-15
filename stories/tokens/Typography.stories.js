@@ -8,7 +8,7 @@ export default {
         docs: {
             description: {
                 component:
-                    'Source Sans 3 for text, Source Code Pro for code, both shipped in `webfont.css`. Headlines take smaller steps on a phone. Content of Hottie sits in `.type-fluid`, which scales sizes and spacing with the screen. Source: `assets/css/modules/_token.scss`.',
+                    'Source Sans 3 for text, Source Code Pro for code, both shipped in `webfont.css`. Headlines take smaller steps on a phone. Content of Hottie sits in `.editorial`, which scales sizes and spacing with the screen. Source: `assets/css/modules/_token.scss`.',
             },
             source: { code: null },
         },
@@ -34,9 +34,18 @@ export const Families = {
 };
 
 export const Headings = {
-    parameters: { docs: { description: { story: 'The headline elements, as in an application and inside `.type-fluid` as in Hottie.' } } },
+    parameters: { docs: { description: { story: 'The headline elements, as in an application and inside `.editorial` as in Hottie.' } } },
     render: () => {
         const set = [1, 2, 3, 4, 5, 6].map((n) => `<h${n}>Heading ${n}</h${n}>`).join('');
-        return `<div class="row"><div class="col-md-6"><p class="text-muted">Application</p>${set}</div><div class="col-md-6 type-fluid"><p class="text-muted">.type-fluid</p>${set}</div></div>`;
+        return `<div class="row"><div class="col-md-6"><p class="text-muted">Application</p>${set}</div><div class="col-md-6 editorial"><p class="text-muted">.editorial</p>${set}</div></div>`;
+    },
+};
+
+export const LightHeadings = {
+    name: 'Light headings',
+    parameters: { docs: { description: { story: '`.h1-light` to `.h5-light`: the size of a headline in the light weight, the subheader styles editors pick. On every page; inside `.editorial` they take its sizes.' } } },
+    render: () => {
+        const set = [1, 2, 3, 4, 5].map((n) => `<p class="h${n}-light">Light heading ${n}</p>`).join('');
+        return `<div class="row"><div class="col-md-6"><p class="text-muted">Application</p>${set}</div><div class="col-md-6 editorial"><p class="text-muted">.editorial</p>${set}</div></div>`;
     },
 };

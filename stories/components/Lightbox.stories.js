@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: { description: { component: "An image link `a.lightbox` opens the image large, as live on Hottie with \"Click to enlarge\". Links with the same `rel` (`lightbox-group-<element uid>`) page through as one gallery; `data-lightbox-width`/`-height` give the size of the large image and `data-lightbox-caption` its caption. app.js loads PhotoSwipe only where such a link is." } },
     },
-    decorators: [(story) => `<main class="page-main type-fluid"><div class="container py-4">${story()}</div></main>`],
+    decorators: [(story) => `<main class="page-main editorial"><div class="container py-4">${story()}</div></main>`],
 };
 
 const link = (group, caption, alt) => `

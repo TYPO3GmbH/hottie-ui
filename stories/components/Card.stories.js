@@ -1033,7 +1033,7 @@ export const Group = {
 };
 
 export const ContentGrid = {
-    decorators: [(story) => `<div class="type-fluid">${story()}</div>`],
+    decorators: [(story) => `<div class="editorial">${story()}</div>`],
     name: 'Card grid',
     parameters: { docs: { description: { story: '`.card-grid` with three `.card-linked`: the whole card is the link of its footer.' } } },
     render: () => `

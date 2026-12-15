@@ -46,7 +46,7 @@ const jury = [
 export const ContentCarousel = {
     name: "Content page: Carousel",
     parameters: { docs: { description: { story: "The carousel content element of Hottie: slides of a fixed height with the text in the middle, round dots and thin arrows in a band below. The indicators carry each slide's text for screen readers." } } },
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     render: () => `
 <div id="c14787" class=" frame frame-default frame-type-carousel frame-layout-default frame-size-default frame-height-default frame-background-none frame-space-before-none frame-space-after-none frame-no-backgroundimage">
     <div class="frame-group-container"><div class="frame-group-inner"><div class="frame-container frame-container-default"><div class="frame-inner">

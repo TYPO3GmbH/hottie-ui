@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: { description: { component: "The scrolling highlights of the analytics site: cards that change the image beside them while the page scrolls. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
 };
 
 export const ScrollingHighlights = {

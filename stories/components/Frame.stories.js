@@ -1587,7 +1587,7 @@ export const Options = {
 };
 
 export const ContentColumnsWithCards = {
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     name: "Content page: Columns with cards",
     render: () => `
 <div id="c28144" class=" frame frame-default frame-type-hottie_columns frame-layout-default frame-size-default frame-height-default frame-background-stone frame-space-before-none frame-space-after-none frame-option-shadow frame-no-backgroundimage">
@@ -1850,7 +1850,7 @@ export const ContentColumnsWithCards = {
 
 
 export const ContentLogoGallery = {
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     name: "Content page: Logo gallery",
     render: () => `
 <div id="c15480" class=" frame frame-default frame-type-textmedia frame-layout-default frame-size-default frame-height-default frame-background-darker frame-space-before-none frame-space-after-none frame-option-same-height frame-no-backgroundimage">

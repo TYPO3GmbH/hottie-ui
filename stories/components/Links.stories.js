@@ -5,11 +5,11 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The link and list styles editors pick in the rich text editor of Hottie, and the lists of the subpage menu and of file downloads. The demos sit in `.type-fluid` as the content of Hottie does.',
+                component: 'The link and list styles editors pick in the rich text editor of Hottie, and the lists of the subpage menu and of file downloads. The demos sit in `.editorial` as the content of Hottie does.',
             },
         },
     },
-    decorators: [(story) => `<div class="type-fluid">${story()}</div>`],
+    decorators: [(story) => `<div class="editorial">${story()}</div>`],
 };
 
 export const Links = {

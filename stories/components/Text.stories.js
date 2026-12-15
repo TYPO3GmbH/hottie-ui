@@ -61,7 +61,7 @@ Patch set 4 is rebased onto main.</p>
 
 export const ContentRteBlocks = {
     name: "Content page: Box, text columns, indent",
-    decorators: [(story) => `<main class="page-main type-fluid"><div class="frame frame-default frame-size-default"><div class="frame-container"><div class="frame-inner">${story()}</div></div></div></main>`],
+    decorators: [(story) => `<main class="page-main editorial"><div class="frame frame-default frame-size-default"><div class="frame-container"><div class="frame-inner">${story()}</div></div></div></main>`],
     parameters: { docs: { description: { story: "The blocks of the rich text editor's plugins: a box `.well`, text in two columns `.text-column` from `sm` and an indented `.text-indent`. A code block without a language (`pre`) is dark like the code element; its link keeps the color of the code." } } },
     render: () => `
 <div class="well">

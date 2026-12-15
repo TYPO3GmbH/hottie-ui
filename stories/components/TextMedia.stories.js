@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: { description: { component: "Text & media, the one element for text, image, gallery and video; a video waits behind the consent message. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
 };
 
 export const TextAndImage = {

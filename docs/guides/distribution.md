@@ -50,7 +50,10 @@ FAQ) stay, and render through its templates.
    only. The page loads `app.css`, `navbar.js` and `app.js`, like every other consumer.
 2. **Markup.** Its Fluid templates render the same markup as the bundle's Twig templates, so the
    Unified UI's CSS styles them unchanged. Content the Unified UI has no component for gets one in
-   hottie-ui (`assets/css/content/`), never styles in the extension.
+   hottie-ui (`assets/css/content/`), never styles in the extension. Its page layouts set
+   `.editorial` on the content area, the global option for the look of editorial content (growing type,
+   gaps and room in cards; Storybook: Foundations/Options), and the site setting
+   `hottieTheme.mainNavigation.type` picks one of the three main menu variants.
 3. **Content elements, decided one by one** from `docs/inventory/site-typo3-content-usage.md`: _core_
    (offered to editors), _locked_ (still rendered; missing from the editor groups' explicitly allowed
    field values and from the new content element wizard, so only admins edit it and nobody adds one),
@@ -89,9 +92,10 @@ FAQ) stay, and render through its templates.
   Whatever stands on its own goes to `main` ahead in small pull requests: the extension's skeleton,
   the inclusion of the dist, removing dead content (`templavoila_pi1`, `ce_textwithteaser`, the news
   leftovers).
-- **The migration is a repeatable run**, not an event: upgrade wizards and one command that runs
-  them all, each step idempotent, with a dry run that only counts what it would change. It maps
-  exactly what `docs/inventory/site-typo3-content-usage.md` decides.
+- **The migration is a repeatable run**, not an event: hottie_theme's upgrade wizards, each
+  idempotent; `upgrade:list` counts what each would change. `deploy.yaml` runs them by name after
+  `extension:setup` and before the new release goes live, so every deploy migrates and later ones
+  skip. It maps exactly what `docs/inventory/site-typo3-content-usage.md` decides.
 - **A second DDEV instance** on the branch (`site-typo3-migration`, hosts
   `*.site-typo3-migration.ddev.site`, branch `task/hottie-theme`), apart from the everyday one, takes live data with
   `ddev sync` (`sync-from.sh`: live from `t3o05`, `-f stage` from `t3o04`; backend users, sessions

@@ -983,7 +983,7 @@ export const SymfonyStates = {
 };
 
 export const ContentForm = {
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     name: "Content page: Form",
     render: () => `
 <div id="c15035" class=" frame frame-default frame-type-hottie_columns frame-layout-default frame-size-default frame-height-default frame-background-none frame-space-before-none frame-space-after-none frame-no-backgroundimage">
@@ -1181,7 +1181,7 @@ export const ContentForm = {
 
 
 export const ContentFieldset = {
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     name: "Content page: Fieldset",
     parameters: { docs: { description: { story: "A `Fieldset` of the form framework with a label heads its section: the legend is a ruled h4." } } },
     render: () => `

@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: { description: { component: "The event list of EXT:sf_event_mgt: one card per event with logo, date and certification. Taken from the migration instance of Hottie, with placeholder images and links to `#`; styled by `app.css`." } },
     },
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
 };
 
 export const EventList = {

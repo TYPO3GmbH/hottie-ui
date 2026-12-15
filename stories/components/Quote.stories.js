@@ -5,11 +5,11 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. The demos sit in `.type-fluid` as the content of Hottie does.',
+                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. The demos sit in `.editorial` as the content of Hottie does.',
             },
         },
     },
-    decorators: [(story) => `<div class="type-fluid">${story()}</div>`],
+    decorators: [(story) => `<div class="editorial">${story()}</div>`],
 };
 
 export const Quote = {

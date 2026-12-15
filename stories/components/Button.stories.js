@@ -304,7 +304,7 @@ export const ToggleButton = {
 };
 
 export const ContentHorizontal = {
-    decorators: [(story) => `<div class="type-fluid">${story()}</div>`],
+    decorators: [(story) => `<div class="editorial">${story()}</div>`],
     name: 'Buttons in a row',
     parameters: { docs: { description: { story: '`.buttons-group.buttons-horizontal`, here centred.' } } },
     render: () => `
@@ -317,7 +317,7 @@ export const ContentHorizontal = {
 
 
 export const ContentVertical = {
-    decorators: [(story) => `<div class="type-fluid">${story()}</div>`],
+    decorators: [(story) => `<div class="editorial">${story()}</div>`],
     name: 'Buttons in a column',
     parameters: { docs: { description: { story: '`.buttons-group.buttons-vertical.buttons-block` with an icon in front.' } } },
     render: () => `
@@ -330,9 +330,9 @@ export const ContentVertical = {
 
 
 export const ContentIcongroup = {
-    decorators: [(story) => `<div class="type-fluid">${story()}</div>`],
+    decorators: [(story) => `<div class="editorial">${story()}</div>`],
     name: 'Icon group',
-    parameters: { docs: { description: { story: '`.icongroup` with the colours and sizes editors pick per item.' } } },
+    parameters: { docs: { description: { story: '`.icongroup` with the colours and sizes editors pick per item. Without a colour an icon takes the text colour.' } } },
     render: () => `
 <div class="icongroup icongroup-align-left icongroup-columns-2 icongroup-iconposition-left-center">
     <div class="icongroup-item">

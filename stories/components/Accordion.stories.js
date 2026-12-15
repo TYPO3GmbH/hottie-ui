@@ -246,7 +246,7 @@ export const Card = {
 };
 
 export const ContentAccordion = {
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     name: "Content page: Accordion",
     render: () => `
 <div id="c380" class=" frame frame-default frame-type-hottie_columns frame-layout-default frame-size-default frame-height-default frame-background-none frame-space-before-none frame-space-after-none frame-no-backgroundimage">
@@ -510,7 +510,7 @@ export const ContentAccordion = {
 
 
 export const ContentFaq = {
-    decorators: [(story) => `<main class="page-main type-fluid">${story()}</main>`],
+    decorators: [(story) => `<main class="page-main editorial">${story()}</main>`],
     name: "Content page: FAQ",
     render: () => `
 <div id="c29318" class=" frame frame-default frame-type-hottie_columns frame-layout-default frame-size-default frame-height-default frame-background-none frame-space-before-none frame-space-after-none frame-no-backgroundimage">

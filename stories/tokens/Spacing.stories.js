@@ -4,10 +4,15 @@ export default {
     title: 'Foundations/Design tokens/Spacing & shape',
     parameters: {
         docs: {
-            description: { component: 'Spaces for paddings, margins and gaps, the radii, the shadows from a card (1) to a dialog (4), the panel every card and tile is built from, and the durations of transitions.' },
+            description: { component: 'The breakpoints, spaces for paddings, margins and gaps, the radii, the shadows from a card (1) to a dialog (4), the panel every card and tile is built from, and the durations of transitions.' },
             source: { code: null },
         },
     },
+};
+
+export const Breakpoints = {
+    parameters: { docs: { description: { story: 'Where the layout steps, with the width of a container from there: `sm` 540px, `md` 720px, `lg` 960px, `xl` 1140px, `xxl` 1320px, `3xl` 1440px. As Bootstrap, plus `3xl` as on Hottie. Every breakpoint has its classes, e.g. `col-xxl-6`, `d-3xl-none`.' } } },
+    render: () => tokenTable(tokens(['--bs-breakpoint-']), (t) => `<span style="display:block; height:var(--space-4); width:${t.name.endsWith('-xs') ? '2px' : `calc(var(${t.name}) / 8)`}; background:var(--active)"></span>`),
 };
 
 export const Space = {
