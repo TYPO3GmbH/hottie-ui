@@ -84,9 +84,9 @@ $frame-spacing-nested: (
         }
     }
 }
-.type-fluid .frame-size-default {
+.editorial .frame-size-default {
     @include frame-spacing-steps($frame-spacing-content);
 }
-.type-fluid .frame .frame-size-default {
+.editorial .frame .frame-size-default {
     @include frame-spacing-steps($frame-spacing-nested);
 }

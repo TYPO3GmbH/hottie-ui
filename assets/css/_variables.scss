@@ -191,7 +191,8 @@ $grid-breakpoints: (
     md: 768px,
     lg: 992px,
     xl: 1200px,
-    xxl: 1600px
+    xxl: 1400px,
+    '3xl': 1600px
 );
 
 //
@@ -202,8 +203,10 @@ $container-max-widths: (
     md: 720px,
     lg: 960px,
     xl: 1140px,
-    xxl: 1440px
+    xxl: 1320px,
+    '3xl': 1440px
 );
+
 
 //
 // Fonts

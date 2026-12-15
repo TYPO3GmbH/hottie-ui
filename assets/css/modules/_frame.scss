@@ -380,11 +380,7 @@ $frame-background-tokens: (
     background: transparent;
     .frame-group-container {
         @include make-container();
-        @each $breakpoint, $container-max-width in $container-max-widths {
-            @include media-breakpoint-up($breakpoint, $grid-breakpoints) {
-                max-width: $container-max-width;
-            }
-        }
+        @include make-container-max-widths();
         &-full {
             max-width: 100%;
         }
@@ -419,11 +415,7 @@ $frame-background-tokens: (
     position: relative;
     @include make-container();
     &-default {
-        @each $breakpoint, $container-max-width in $container-max-widths {
-            @include media-breakpoint-up($breakpoint, $grid-breakpoints) {
-                max-width: $container-max-width;
-            }
-        }
+        @include make-container-max-widths();
     }
     &-full {
         max-width: 100%;

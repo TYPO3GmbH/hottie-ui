@@ -1,8 +1,8 @@
 // Accordion in content as on Hottie: .accordion-flush rows without a box, the title in the size
-// of its heading level (subitems_header_layout, sized by .type-fluid) and the item icon before it.
-.type-fluid .accordion-flush {
+// of its heading level (subitems_header_layout, sized by .editorial) and the item icon before it.
+.editorial .accordion-flush {
     --#{$prefix}accordion-btn-padding-x: 0;
-    --#{$prefix}accordion-btn-padding-y: var(--type-fluid-spacer);
+    --#{$prefix}accordion-btn-padding-y: var(--editorial-spacer);
     --#{$prefix}accordion-body-padding-x: 0;
     --#{$prefix}accordion-body-padding-y: 0;
     --#{$prefix}accordion-active-bg: transparent;
@@ -20,7 +20,7 @@
         }
     }
     .accordion-body {
-        padding-bottom: var(--type-fluid-spacer);
+        padding-bottom: var(--editorial-spacer);
     }
 }
 .accordion-icon {

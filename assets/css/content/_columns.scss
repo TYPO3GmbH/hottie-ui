@@ -36,10 +36,10 @@
     }
 }
 
-// The gap between columns and between stacked elements grows with the screen, as on Hottie
-// (typo3_site_package's $contentcontainer-gaps, on the Unified UI's breakpoints).
-$columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl: 2.5rem);
-.columns {
+// In .editorial the gap between columns and between stacked elements grows with the screen, as on
+// Hottie (typo3_site_package's $contentcontainer-gaps, on the Unified UI's breakpoints).
+$columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl: 2.5rem, '3xl': 2.5rem);
+.editorial .columns {
     @each $breakpoint, $gap in $columns-gaps {
         @include media-breakpoint-up($breakpoint) {
             --#{$prefix}gutter-x: #{$gap};
@@ -48,9 +48,9 @@ $columns-gaps: (xs: 1.25rem, sm: 1.5rem, md: 1.75rem, lg: 2rem, xl: 2.25rem, xxl
     }
 }
 
-// A coloured element in Columns (a card) has room inside like a coloured container on Hottie: 24px at
-// 600px wide, 45px at 1920px. Cards of a card grid inside it keep the Unified UI's.
-.columns .frame-inner > .card > .card-body {
+// In .editorial a coloured element in Columns (a card) has room inside like a coloured container on
+// Hottie: 24px at 600px wide, 45px at 1920px. Cards of a card grid inside it keep the Unified UI's.
+.editorial .columns .frame-inner > .card > .card-body {
     padding: clamp(1.25rem, calc(.9034rem + 1.5909vw), 2.8125rem);
 }
 

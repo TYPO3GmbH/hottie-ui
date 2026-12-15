@@ -2,7 +2,7 @@
 .blogpage-meta-column {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--type-fluid-spacer) * 2);
+    gap: calc(var(--editorial-spacer) * 2);
 }
 
 // The Unified UI's .toc as a black card with lines between the links, like live. Bundle candidate.
@@ -11,8 +11,8 @@
     --panel-border-color: #{$black};
     display: flex;
     flex-direction: column;
-    gap: var(--type-fluid-spacer);
-    padding: var(--type-fluid-spacer);
+    gap: var(--editorial-spacer);
+    padding: var(--editorial-spacer);
     color: $white;
     // The sidebar column itself is sticky: the card does not scroll on its own like the Unified UI's .toc
     position: static;
@@ -48,7 +48,7 @@
 // The newsletter logo 200px wide, with room above the text, like live
 .blogpage-newsletter__logo {
     max-width: 200px;
-    margin-bottom: var(--type-fluid-spacer);
+    margin-bottom: var(--editorial-spacer);
     svg {
         display: block;
         width: 100%;
@@ -102,7 +102,7 @@
     }
     .bloglist__title {
         margin: 0;
-        font-size: map-get($type-fluid-sizes, 3);
+        font-size: map-get($editorial-type-sizes, 3);
         a {
             color: inherit;
             text-decoration: none;
@@ -195,7 +195,7 @@
 
 // Inside the blog (list and post pages) posts stack, image on top
 :is(.blogcontainer-main, .blogcontainer-sidebar) {
-    --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
+    --postlist-spacer: var(--editorial-spacer, 1.5625rem);
     .postlist {
         > .postlist__post {
             .postlist__featuredimage {
@@ -232,7 +232,7 @@
 }
 
 .postlist {
-    --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
+    --postlist-spacer: var(--editorial-spacer, 1.5625rem);
     // base grid
     display: grid;
     gap: calc(var(--postlist-spacer) * 2);
@@ -289,7 +289,7 @@
         }
         .postlist__posttitle {
             grid-area: title;
-            font-size: map-get($type-fluid-sizes, 3);
+            font-size: map-get($editorial-type-sizes, 3);
         }
         .postlist__postdescription { grid-area: desc; }
 
@@ -520,7 +520,7 @@
 }
 
 .blogarchiveheader {
-    --postlist-spacer: var(--type-fluid-spacer, 1.5625rem);
+    --postlist-spacer: var(--editorial-spacer, 1.5625rem);
     margin-bottom: calc(var(--postlist-spacer) * 2);
 
     &__main {
