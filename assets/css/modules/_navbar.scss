@@ -99,6 +99,11 @@
     }
 }
 @mixin make-navbar-breakpoint-down() {
+    // Bootstrap never breaks the brand: a long name pushed the toggler down and the page wider
+    .navbar-brand {
+        max-width: calc(100% - 34px - var(--space-4));
+        white-space: normal;
+    }
     .nav-link {
         height: 2.5rem;
         border-top: var(--bs-border-width) solid rgba(0, 0, 0, .1);
