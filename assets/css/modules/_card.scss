@@ -651,6 +651,21 @@ img.card-ribbon {
     a:not([class]) {
         color: var(--bs-white);
     }
+    // An alert has a light ground of its own
+    .alert {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        a:not([class]) {
+            color: inherit;
+        }
+        .text-muted {
+            color: inherit !important;
+        }
+    }
 }
 
 //
