@@ -989,3 +989,12 @@ export const HeroPeople = {
 
 `),
 };
+
+export const Anchor = {
+    name: "Link to a heading",
+    parameters: {"docs": {"description": {"story": "An `a.heading-anchor` after the text of a heading with an id. It shows while the pointer is on the heading or the link has the focus, and always on touch screens."}, "source": {"code": "<h2 id=\"usage\">Usage <a class=\"heading-anchor\" href=\"#usage\" aria-label=\"Link to Usage\"><span class=\"icon icon-size-auto icon-state-default\"><span class=\"icon-markup\"><svg role=\"img\" class=\"icon-color\"><use xlink:href=\"dist/icons/sprites/actions.9d05ea9e.svg#actions-link\"></use></svg></span></span></a></h2>\n<p>Every heading of a long page can be linked to.</p>", "language": "html"}}},
+    render: () => fragment(`
+<h2 id="usage">Usage <a class="heading-anchor" href="#usage" aria-label="Link to Usage"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-link"></use></svg></span></span></a></h2>
+<p>Every heading of a long page can be linked to.</p>
+`),
+};

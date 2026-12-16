@@ -1,0 +1,212 @@
+//
+// Code block
+//
+// Code with a head: what it is, a file or a language, and its actions.
+//
+//   <figure class="code-block">
+//     <figcaption class="code-block-head">
+//       <span class="code-block-title">Configuration/Services.yaml</span>
+//       <button type="button" class="code-block-action" data-code-unfold hidden>...</button>
+//       <a class="code-block-action" href="..." aria-label="Edit on GitHub">...</a>
+//       <button type="button" class="code-copy-button" data-copy-code>...</button>
+//     </figcaption>
+//     <pre tabindex="0"><code>...</code></pre>
+//   </figure>
+//
+// Long lines scroll, so the numbers stay with their lines. A line takes
+// data-line-number and data-emphasize-line on a <span>. Lines in a
+// .code-fold fold behind the button.code-fold-toggle before them, whose
+// text is its data-fold-label (assets/js/libs/code-fold.js). Highlighted
+// by Prism in the browser or by highlight.js on the server, the colors are
+// those of the light scheme of the code box.
+//
+.code-block {
+    margin: 0 0 var(--space-4);
+    border: var(--bs-border-width) solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bs-lighter);
+    > pre,
+    > pre[class*="language-"] {
+        margin: 0;
+        padding: var(--space-3) var(--space-4);
+        overflow-x: auto;
+        border: 0;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        background: none;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        line-height: 1.6;
+        text-shadow: none;
+        white-space: pre;
+        &:focus-visible {
+            @include focus-ring(var(--focus-offset-inset));
+        }
+    }
+    // As wide as its longest line, so a marked line reaches the end
+    > pre > code {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        white-space: inherit;
+    }
+}
+.code-block-head {
+    display: flex;
+    gap: var(--space-1-5);
+    align-items: center;
+    padding: var(--space-1-5) var(--space-1-5) var(--space-1-5) var(--space-4);
+    border-bottom: var(--bs-border-width) solid var(--line);
+    .code-copy-button {
+        position: static;
+        flex: none;
+    }
+}
+.code-block-title {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+}
+.code-block-action {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text-muted);
+    &[hidden] {
+        display: none;
+    }
+    &:hover {
+        background: var(--surface-2);
+        color: var(--text);
+    }
+    &:focus-visible {
+        @include focus-ring();
+    }
+}
+
+//
+// Lines
+//
+.code-block {
+    [data-line-number]::before {
+        content: attr(data-line-number);
+        display: inline-block;
+        width: 3ch;
+        margin-right: 2ch;
+        color: var(--text-muted);
+        text-align: right;
+        user-select: none;
+    }
+    // The line break follows the <span>, so it fills its line without a second one
+    [data-emphasize-line] {
+        display: inline-block;
+        min-width: calc(100% + 2 * var(--space-4));
+        margin: 0 calc(-1 * var(--space-4));
+        padding: 0 var(--space-4);
+        background: var(--active-soft);
+        box-shadow: inset 3px 0 0 var(--active);
+    }
+}
+
+//
+// Folded lines
+//
+// The script folds: without it every line shows
+.code-fold-toggle {
+    display: none;
+}
+.code-block.is-folded {
+    .code-fold:not(.is-open) {
+        display: none;
+    }
+    .code-fold-toggle:not(.is-open) {
+        display: block;
+        width: 100%;
+        margin: var(--space-0) 0;
+        padding: 0 var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: var(--line);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: var(--text-sm);
+        text-align: left;
+        &::before {
+            content: '\22EF\00A0' attr(data-fold-label);
+        }
+        &:hover {
+            text-decoration: underline;
+        }
+        &:focus-visible {
+            @include focus-ring(var(--focus-offset-inset));
+        }
+    }
+}
+
+//
+// Colors
+//
+$code-light-hljs: (
+    (comment, quote, formula): $gray-600,
+    (operator, punctuation, params, subst, property): $gray-800,
+    (keyword, doctag, template-tag, type): tone-text-color($red, $lighter),
+    (string, regexp): tone-text-color(shade-color($blue, 40%), $lighter),
+    (title, section): tone-text-color($purple, $lighter),
+    (variable, template-variable, symbol, bullet): tone-text-color($orange, $lighter),
+    (number, literal, meta, attr, attribute, built_in): tone-text-color($blue, $lighter),
+    (tag, name, selector-tag, selector-class, selector-id, selector-attr, selector-pseudo): tone-text-color($green, $lighter),
+);
+.code-block,
+.code-box,
+.code-light {
+    @each $tokens, $color in $code-light-hljs {
+        @each $token in $tokens {
+            .hljs-#{$token} {
+                color: $color;
+            }
+        }
+    }
+    .hljs-emphasis {
+        font-style: italic;
+    }
+    .hljs-strong {
+        font-weight: var(--weight-semibold);
+    }
+    .hljs-addition {
+        background: var(--tone-success);
+        color: var(--tone-success-text);
+    }
+    .hljs-deletion {
+        background: var(--tone-danger);
+        color: var(--tone-danger-text);
+    }
+}
+.code-block {
+    @each $tokens, $color in $code-light-tokens {
+        @each $token in $tokens {
+            .token.#{$token} {
+                background: none;
+                color: $color;
+                opacity: 1;
+            }
+        }
+    }
+    // The line is marked already, the sign and the color say what changed
+    [data-emphasize-line] :is(.hljs-addition, .hljs-deletion) {
+        background: none;
+    }
+}

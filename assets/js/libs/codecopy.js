@@ -1,14 +1,14 @@
 /*
- * A button with "data-copy-code" copies the code of the <pre> beside it and
- * says so for a moment with its label and the class "is-copied", see the
- * .code-copy of the code box.
+ * A button with "data-copy-code" copies the code of the <pre> beside it, or of
+ * its .code-block, and says so for a moment with its label and the class
+ * "is-copied", see the .code-copy of the code box.
  */
 document.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-copy-code]');
     if (!button) {
         return;
     }
-    const code = button.parentElement.querySelector('pre code, pre');
+    const code = (button.closest('.code-block') ?? button.parentElement).querySelector('pre code, pre');
     if (!code || !navigator.clipboard) {
         return;
     }

@@ -1,0 +1,86 @@
+//
+// Reference card
+//
+// One entry of a reference, for example a configuration value, a PHP method
+// or a command: its name, its facts and what it does.
+//
+//   <section class="reference-card" id="confval-cache">
+//     <div class="reference-card-head">
+//       <code class="reference-card-name">cache</code>
+//       <a class="heading-anchor" ...>
+//       <div class="reference-card-actions">...</div>
+//     </div>
+//     <div class="reference-card-body">
+//       <dl class="fact-list is-aligned">...</dl>
+//       <p>...</p>
+//     </div>
+//   </section>
+//
+// A card in the body of another one has no frame: an indent with a line
+// shows the level. .reference-name indents a name in an overview by its
+// --reference-level.
+//
+.reference-card {
+    @include panel();
+    margin-bottom: var(--space-4);
+    overflow-wrap: anywhere;
+}
+.reference-card-head {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--bs-border-width) solid var(--line);
+    border-radius: var(--focus-inset-radius) var(--focus-inset-radius) 0 0;
+    background: var(--bs-lighter);
+}
+.reference-card-name {
+    min-width: 0;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+}
+.reference-card-actions {
+    display: flex;
+    flex: none;
+    gap: var(--space-1);
+    margin-left: auto;
+}
+.reference-card-body {
+    padding: var(--space-4);
+    > :last-child {
+        margin-bottom: 0;
+    }
+    > .fact-list:not(:last-child) {
+        margin-bottom: var(--space-4);
+    }
+    .reference-card {
+        margin-top: var(--space-4);
+        padding-left: var(--space-4);
+        border: 0;
+        border-left: 3px solid var(--line);
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        > .reference-card-head {
+            padding: 0 0 var(--space-2);
+            border-bottom: 0;
+            border-radius: 0;
+            background: none;
+        }
+        > .reference-card-body {
+            padding: 0;
+        }
+        @include media-breakpoint-down(sm) {
+            padding-left: var(--space-2-5);
+        }
+    }
+}
+.reference-name {
+    display: block;
+    padding-left: calc(var(--reference-level, 0) * var(--space-5));
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+}
