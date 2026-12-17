@@ -6,6 +6,10 @@ import fontAwesome from './releases/0.2.6-font-awesome.png';
 import editorial from './releases/0.2.7-editorial.png';
 import breakpoints from './releases/0.2.7-breakpoints.png';
 import textWidth from './releases/0.2.8-text-width.png';
+import navigation from './releases/0.2.14-navigation.png';
+import codeBlock from './releases/0.2.14-code-block.png';
+import referenceCard from './releases/0.2.14-reference-card.png';
+import pageAlerts from './releases/0.2.14-page-alerts.png';
 
 <Meta title="Releases" tags={['dev']} />
 
@@ -19,10 +23,53 @@ content pages, with the stories it concerns. Larger changes come with a screensh
 
 ## Unreleased
 
-- New for documentation: <L to="components-navigation-tree">Navigation tree</L>, <L to="components-code-block">Code block</L> with line numbers, marked and folded lines, <L to="components-reference-card">Reference card</L>, <L to="components-file-tree">File tree</L>, <L to="components-inline-code">Inline code</L> and the <L to="components-heading">link to a heading</L>.
-- New: <L to="components-skip-links">Skip links</L>. With the first Tab on a page they lead to its content, navigation or footer.
-- Code highlighted by highlight.js on the server (`hljs-*`) takes the light scheme of the code box.
-- 32 more Font Awesome icons, among them the first outlined ones and brands. <L to="foundations-icons">Icons</L>
+**Everything a documentation needs, and messages that stay until they are read.** Seven new components
+bring manuals and references into the look of TYPO3. They are there for every consumer, not only for
+documentation.
+
+### Find your way through a manual
+
+The <L to="components-navigation-tree">Navigation tree</L> shows the pages of a manual in as many levels as it has.
+The branch of the current page is open, a line shows which entry a list belongs to, and headings split a long
+manual into parts. The <L to="components-file-tree">File tree</L> does the same for folders and files, with a note
+beside a name where it helps.
+
+<Shot src={navigation} alt="The navigation tree of a manual beside the file tree of an extension" />
+
+### Code that explains itself
+
+The <L to="components-code-block">Code block</L> names its file or language in a head and has its actions there.
+It numbers lines, marks the one that matters, shows the lines of a diff and folds what only distracts. A copy always
+takes the whole code, folded lines included. Code highlighted on the server by highlight.js (`hljs-*`) and in the
+browser by Prism has the same colors.
+
+<Shot src={codeBlock} alt="A code block with line numbers and a marked line, and one with folded lines" />
+
+### References at a glance
+
+The <L to="components-reference-card">Reference card</L> is one entry of a reference, such as a configuration value,
+a PHP method or a command: its name, its facts and what it does. Entries nest, and a long signature never makes the
+page wider. <L to="components-inline-code">Inline code</L> sets a name in a text, with a button that explains it
+where needed, and every <L to="components-heading">heading</L> can carry a link to itself.
+
+<Shot src={referenceCard} alt="The reference cards of a content object and of a PHP method" />
+
+### Faster with the keyboard
+
+With the first Tab on a page, the <L to="components-skip-links">Skip links</L> lead straight to its content,
+navigation or footer.
+
+### Messages stay until they are read
+
+**Apps:** only a success message closes itself after 5 seconds, and it waits while the pointer or the focus is on it.
+Information and warnings stay until they are closed, as errors do. Since 0.2.4 they closed themselves as well.
+<L to="components-alert">Alert</L>
+
+<Shot src={pageAlerts} alt="The four messages of an app: success, information, warning and error" />
+
+### Also new
+
+- 32 more Font Awesome icons, among them the first outlined ones and the brands GitHub and TYPO3. <L to="foundations-icons">Icons</L>
 
 ## 0.2.13 · 16 Dec 2026
 
