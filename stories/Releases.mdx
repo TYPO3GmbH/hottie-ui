@@ -23,6 +23,16 @@ export const Shot = ({ src, alt, density = 2 }) => <img srcSet={`${src} ${densit
 What changed in each version of `t3g/hottie-ui`, newest first: what it means for the apps and for
 content pages, with the stories it concerns. Larger changes come with a screenshot.
 
+## 1.0.1 · 17 Dec 2026
+
+**Stories that leaned on the styles of a site stand on their own.** The filter of the <L to="components-case-studies">Case
+studies</L> has a <L to="components-chip-select">Chip select</L> in place of a field that only Hottie could style, the
+<L to="components-blog">Blog</L> brings the list and image styles it took from EXT:blog, and the history of a
+reimbursement is a <L to="components-timeline">Timeline</L> as in the app. A check now finds such cases in every story.
+
+The <L to="components-chip-select">Chip select</L> follows when another script sets its values or the form resets, and
+leaves out empty and disabled options.
+
 ## 1.0.0 · 17 Dec 2026
 
 **One look and one set of scripts for every TYPO3 application.** The seven Symfony apps drop their own CSS and

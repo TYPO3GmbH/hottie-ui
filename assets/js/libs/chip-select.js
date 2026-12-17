@@ -58,7 +58,6 @@ onPage('select[multiple][data-chip-select]', (select) => {
     function change(option, selected) {
         option.selected = selected;
         select.dispatchEvent(new Event('change', { bubbles: true }));
-        renderChips();
     }
 
     function close() {
@@ -83,7 +82,7 @@ onPage('select[multiple][data-chip-select]', (select) => {
     function renderMenu() {
         const term = field.value.trim().toLowerCase();
         suggestions = [...select.options]
-            .filter((option) => !option.selected && option.text.toLowerCase().includes(term))
+            .filter((option) => !option.selected && !option.disabled && option.text.trim() !== '' && option.text.toLowerCase().includes(term))
             .slice(0, MAX_SUGGESTIONS);
         menu.replaceChildren(...suggestions.map((option, index) => {
             const item = Object.assign(document.createElement('li'), { id: `${menu.id}-${index}`, className: 'chip-select-option', textContent: option.text });
@@ -133,5 +132,8 @@ onPage('select[multiple][data-chip-select]', (select) => {
             renderMenu();
         }
     });
+    // Another script sets or clears the values, or the form resets: the chips follow
+    select.addEventListener('change', renderChips);
+    select.form?.addEventListener('reset', () => setTimeout(renderChips));
     renderChips();
 });

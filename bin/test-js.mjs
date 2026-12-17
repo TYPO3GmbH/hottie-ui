@@ -1,5 +1,5 @@
 // Every story of the running Storybook: no uncaught error, no script of dist/ missing, each component
-// of assets/js/app.js does its job. Options: --filter <story id part>, --url <storybook>.
+// of assets/js/app.js does its job, and nothing needs styles that hottie-ui does not have. Options: --filter <story id part>, --url <storybook>.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -209,6 +209,18 @@ const checks = {
         await wait(page, 300);
         if (!(await page.locator('.search-dialog-message').innerText()).endsWith('Paste a number to pin it.')) return 'the hint is missing';
         await Promise.all([page.waitForURL(/type=issue&item=4712/), input.press('Enter')]);
+    },
+    'components-case-studies--teasers': async (page) => {
+        await page.locator('.list-filter-toggle').click();
+        await wait(page, 600);
+        const fields = page.locator('.list-filter .chip-select');
+        if ((await fields.count()) !== 5) return 'the selects of the filter are no chip selects';
+        await fields.first().locator('input').pressSequentially('1001');
+        await page.keyboard.press('Enter');
+        if ((await page.locator('#filter-employees').evaluate((select) => select.value)) !== '1001+') return 'the filter did not pick a value';
+        await page.locator('.list-filter form').evaluate((form) => form.reset());
+        await wait(page, 100);
+        if (await fields.first().locator('.chip-select-chip').count()) return 'a reset left a chip';
     },
     'components-chip-select--script': async (page) => {
         const values = () => page.locator('select').evaluate((select) => [...select.selectedOptions].map((option) => option.value).join());
@@ -474,6 +486,35 @@ const checks = {
     },
 };
 
+// Classes that are meant to have no style: hooks for scripts, names from TYPO3 and the highlighter.
+const unstyled = new Set(readFileSync(new URL('unstyled-classes.txt', import.meta.url), 'utf8').split('\n').filter(Boolean));
+
+// Markup taken over from a site can lean on styles or scripts of that site. Opened first, as it often hides in a panel.
+const foreign = (page) => page.evaluate((allowed) => {
+    const root = document.querySelector('#storybook-root');
+    const styled = new Set();
+    const collect = (rules) => [...rules].forEach((rule) => {
+        (rule.selectorText?.match(/\.-?[_a-z][\w-]*/gi) ?? []).forEach((name) => styled.add(name.slice(1)));
+        if (rule.cssRules) collect(rule.cssRules);
+    });
+    [...document.styleSheets].forEach((sheet) => { try { collect(sheet.cssRules); } catch { /* another origin */ } });
+    root.querySelectorAll('.collapse').forEach((panel) => panel.classList.add('show'));
+    root.querySelectorAll('details').forEach((details) => { details.open = true; });
+
+    const classes = new Set([...root.querySelectorAll('[class]')].flatMap((element) => [...element.classList]));
+    const unknown = [...classes].filter((name) => !styled.has(name) && !allowed.includes(name));
+    const wide = [...root.querySelectorAll('img, svg')].filter((media) => {
+        const { width } = media.getBoundingClientRect();
+        const parent = media.parentElement;
+        return width > 48 && parent.clientWidth > 0 && width > parent.clientWidth + 1
+            && getComputedStyle(media).position === 'static' && getComputedStyle(parent).overflow === 'visible';
+    }).map((media) => `${media.localName} in .${media.parentElement.className || media.parentElement.localName}`);
+    return [
+        ...(unknown.length ? [`no style for ${unknown.map((name) => `.${name}`).join(', ')}`] : []),
+        ...(wide.length ? [`wider than its parent: ${[...new Set(wide)].join(', ')}`] : []),
+    ];
+}, [...unstyled]);
+
 const browser = await chromium.launch();
 const index = await (await fetch(`${base}/index.json`)).json();
 const ids = Object.values(index.entries).filter((entry) => entry.type === 'story' && entry.id.includes(filter)).map((entry) => entry.id);
@@ -494,6 +535,9 @@ const run = async (id) => {
         }
         const error = await checks[id]?.(page);
         if (error) errors.push(error);
+        // A fresh page: the check of the component has used this one
+        if (checks[id]) await page.goto(story(id), { waitUntil: 'networkidle' });
+        errors.push(...await foreign(page));
     } catch (error) {
         errors.push(error.message.split('\n')[0]);
     }

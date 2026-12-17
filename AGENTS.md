@@ -50,6 +50,9 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 - **Scripts load where their markup is**: a component with JavaScript adds one line, its selector and its
   import, to the list in `assets/js/app.js`, and a check in `bin/test-js.mjs` on a story that has it.
   Nothing else loads up front, and no script needs jQuery. `npm run test:js` passes before a commit.
+- **A story needs nothing but hottie-ui.** Take markup from a site's template, not from its rendered page: there its
+  own scripts and styles have already run. `npm run test:js` opens every panel and fails on a class without a style;
+  one that is meant to have none goes into `bin/unstyled-classes.txt`.
 - **Every release gets an entry in `stories/Releases.mdx`**, the Storybook page Releases, newest first:
   what it means for the apps and for content pages, links to the stories it concerns, and for larger
   changes (a new component or option, anything the apps see) a screenshot in `stories/releases/`.

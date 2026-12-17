@@ -164,6 +164,33 @@
     }
 }
 
+// What EXT:blog's own frontend.css gives its lists and images, so that they hold without it.
+.postmetagroup__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li:not(:last-child)::after {
+        content: ", ";
+        margin-right: .25rem;
+    }
+}
+.postmetagroup__listitem {
+    display: inline-flex;
+    align-items: center;
+}
+.postmetagroup__listprefix {
+    margin-right: .25rem;
+    line-height: 1;
+}
+.blogavatar {
+    display: block;
+    border-radius: 50%;
+}
+.blogimage img {
+    max-width: 100%;
+    height: auto;
+}
+
 // Blog post lists (EXT:blog's postlist: category pages, recent posts, blog lists): two columns from lg,
 // from xl a 11rem image left of category, title, author and text, lines between the posts, 3:2 images,
 // meta lines in the muted colour. Taken over from typo3_site_package's blog.scss with the Unified UI's
