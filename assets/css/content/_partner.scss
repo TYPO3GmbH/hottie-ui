@@ -3,6 +3,35 @@
 // four from xl. All cards are as tall as the tallest (user decision; live only per row), and an
 // incomplete last row is centred like live: every card spans two of twice as many grid tracks, and the
 // first card of a short last row starts one track further in per missing card.
+// The list plugin: its bar (view toggle, reset, filter), then the results, pagination and count
+.partner-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer;
+}
+.partner-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $spacer;
+}
+.partner-buttons-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacer * .5;
+}
+.partner-list-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: $spacer;
+    .pagination {
+        margin-bottom: 0;
+    }
+}
+.partner-list-count {
+    text-align: end;
+}
+
 .partner-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

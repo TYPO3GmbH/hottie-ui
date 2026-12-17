@@ -34,6 +34,23 @@ $site-link-icons: (
     }
 }
 
+// The Unified UI leaves out lists with a class and headings, so the RTE list styles and RTE
+// headings get the underline of a text link too, in the frame's link colors.
+.editorial :is(ul.list-normal, ul.list-check, ul.list-info, ul.list-link, ul.list-times, ul.list-chevron, ul.list-warning, ul.list-ban):not(.menu-subpages) > li > a:not(.btn),
+.editorial :is(h1, h2, h3, h4, h5, h6):not([class]) a:not(.btn) {
+    color: var(--frame-link-color);
+    text-decoration-line: underline;
+    text-decoration-color: var(--frame-link-decoration-color);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    transition: all .1s ease-in;
+    &:hover,
+    &:focus {
+        color: var(--frame-link-hover-color);
+        text-decoration-color: var(--frame-link-decoration-hover-color);
+    }
+}
+
 // A linked element header (header_link) is underlined like a text link, as on Hottie, so it reads as a
 // link; on a coloured frame or card in that background's link decoration colour. Bundle candidate.
 .page-main :is(.element-header, .element-subheader) a {

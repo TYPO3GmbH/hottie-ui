@@ -7,6 +7,11 @@
     --#{$prefix}accordion-body-padding-y: 0;
     --#{$prefix}accordion-active-bg: transparent;
     --#{$prefix}accordion-active-color: inherit;
+    // The rows lie on the frame's background, in its text color, as on Hottie
+    --#{$prefix}accordion-bg: transparent;
+    --#{$prefix}accordion-color: inherit;
+    --#{$prefix}accordion-btn-color: inherit;
+    --#{$prefix}accordion-border-color: #{color-mix(in srgb, currentcolor 15%, transparent)};
     .accordion-header {
         margin-bottom: 0;
     }
@@ -17,6 +22,13 @@
         // No line between an open title and its text, as on Hottie; the focus ring is an outline
         &:not(.collapsed) {
             box-shadow: none;
+        }
+        // The chevron as a mask in the text color, so it shows on a dark background too
+        &::after,
+        &:not(.collapsed)::after {
+            background-image: none;
+            background-color: currentcolor;
+            mask: var(--#{$prefix}accordion-btn-icon) center / var(--#{$prefix}accordion-btn-icon-width) no-repeat;
         }
     }
     .accordion-body {
