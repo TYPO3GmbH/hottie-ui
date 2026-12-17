@@ -39,8 +39,10 @@ $swiper-arrow-next: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/s
         display: flex;
         align-items: center;
         justify-content: center;
+        // Only as wide as its bullets: across the full width it lay over the arrows and took their clicks
+        width: fit-content !important;
         min-height: var(--swiper-navigation-size);
-        margin-top: var(--space-2);
+        margin: var(--space-2) auto 0;
     }
 }
 .swiper-slide-inner {

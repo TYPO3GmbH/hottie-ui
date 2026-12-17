@@ -35,9 +35,10 @@ $site-link-icons: (
 }
 
 // The Unified UI leaves out lists with a class and headings, so the RTE list styles and RTE
-// headings get the underline of a text link too, in the frame's link colors.
+// headings get the underline of a text link too, in the frame's link colors. An RTE heading has no
+// class or only its alignment; headings of components (cards, element headers) carry their own.
 .editorial :is(ul.list-normal, ul.list-check, ul.list-info, ul.list-link, ul.list-times, ul.list-chevron, ul.list-warning, ul.list-ban):not(.menu-subpages) > li > a:not(.btn),
-.editorial :is(h1, h2, h3, h4, h5, h6):not([class]) a:not(.btn) {
+.editorial :is(h1, h2, h3, h4, h5, h6):is(:not([class]), [class='text-start'], [class='text-center'], [class='text-end'], [class='text-justify']) a:not(.btn) {
     color: var(--frame-link-color);
     text-decoration-line: underline;
     text-decoration-color: var(--frame-link-decoration-color);
