@@ -1,0 +1,57 @@
+//
+// File tree
+//
+// Folders and files, each with its icon and an optional note:
+//
+//   <div class="file-tree">
+//     <ul class="file-tree-list">
+//       <li>
+//         <div class="file-tree-row">
+//           <button type="button" class="file-tree-toggle" aria-expanded="true" aria-label="Content of Classes">...</button>
+//           {{ icon('actions-folder') }}
+//           <span class="file-tree-name">Classes</span>
+//           <span class="file-tree-note">PHP classes</span>
+//         </div>
+//         <ul class="file-tree-list">...</ul>
+//       </li>
+//     </ul>
+//   </div>
+//
+@include tree('file-tree');
+.file-tree {
+    --tree-toggle-size: 1.5rem;
+    margin-bottom: var(--space-4);
+    font-size: var(--text-base);
+    .file-tree-list .file-tree-list {
+        padding-left: var(--tree-toggle-size);
+    }
+}
+.file-tree-row {
+    display: flex;
+    gap: var(--space-1-5);
+    align-items: flex-start;
+    padding: var(--space-0) 0;
+    line-height: var(--tree-toggle-size);
+    // An entry without a list keeps the room of the button
+    &:not(:has(> .file-tree-toggle)) {
+        padding-left: calc(var(--tree-toggle-size) + var(--space-1-5));
+    }
+    > .icon {
+        flex: none;
+        height: var(--tree-toggle-size);
+        color: var(--text-faint);
+    }
+}
+.file-tree-name {
+    // The note beside it wraps first, the name only where it is too long for the row
+    flex: none;
+    max-width: calc(100% - 2 * var(--tree-toggle-size) - 2 * var(--space-1-5));
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+}
+.file-tree-note {
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}

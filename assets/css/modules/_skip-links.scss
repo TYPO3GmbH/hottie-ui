@@ -1,0 +1,70 @@
+//
+// Skip links
+//
+// The first thing in the body: keyboard users jump to the parts of a page
+// instead of tabbing through the header. The panel shows with all its links
+// as soon as one has the focus.
+//
+//   <nav class="skip-links" aria-label="Skip links">
+//     <p class="skip-links-label">Skip to</p>
+//     <ul class="skip-links-list">
+//       <li><a class="skip-links-link" href="#content">Content</a></li>
+//     </ul>
+//   </nav>
+//   <main id="content" tabindex="-1">
+//
+.skip-links {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: $zindex-tooltip;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: center;
+    max-width: calc(100% - 2 * var(--space-2));
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--line), var(--elev-4);
+    &:not(:focus-within) {
+        transform: translateY(calc(-100% - 3rem));
+    }
+    @media print {
+        display: none;
+    }
+}
+.skip-links-label {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+.skip-links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.skip-links-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    text-decoration: none;
+    &:hover {
+        background: var(--surface-2);
+    }
+    &:focus-visible {
+        @include focus-ring(var(--focus-offset-inset));
+        background: var(--surface-2);
+    }
+}
+// The part of the page a skip link leads to has the focus, but is no control
+[tabindex="-1"]:target:focus-visible {
+    outline: 0;
+}

@@ -15,6 +15,7 @@
 @import 'mixins/svg';
 @import 'mixins/focus';
 @import 'mixins/panel';
+@import 'mixins/tree';
 @import 'mixins/picked';
 @import 'mixins/link';
 
@@ -35,6 +36,7 @@
 @import 'modules/color';
 @import 'modules/token';
 @import 'modules/navbar';
+@import 'modules/skip-links';
 @import 'modules/dropdown';
 @import 'modules/modal';
 @import 'modules/alert';
@@ -128,6 +130,12 @@
 @import 'modules/change-list';
 @import 'modules/styleguide';
 @import 'modules/code-box';
+@import 'modules/code-block';
+@import 'modules/code-inline';
+@import 'modules/heading-anchor';
+@import 'modules/nav-tree';
+@import 'modules/file-tree';
+@import 'modules/reference-card';
 @import 'modules/detail';
 @import 'modules/timeline';
 @import 'modules/search-field';

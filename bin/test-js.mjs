@@ -88,6 +88,39 @@ const checks = {
         await wait(page, 300);
         if (!(await page.evaluate(() => window.copied))) return 'nothing was copied';
     },
+    'components-code-block--folded': async (page) => {
+        const lines = page.locator('.code-fold');
+        if (await lines.isVisible()) return 'the lines are not folded';
+        await page.evaluate(() => { navigator.clipboard.writeText = async (text) => { window.copied = text; }; });
+        await page.locator('[data-copy-code]').click();
+        await wait(page, 300);
+        if (!(await page.evaluate(() => window.copied))?.includes('strict_types')) return 'the copy lacks the folded lines';
+        await page.locator('.code-fold-toggle').click();
+        if (!(await lines.isVisible())) return 'the lines did not open';
+        await page.locator('[data-code-unfold]').click();
+        if (await lines.isVisible()) return 'the lines did not fold again';
+    },
+    'components-navigation-tree--default': async (page) => {
+        const toggle = page.locator('.nav-tree-toggle[aria-expanded="false"]').first();
+        const list = page.locator('.nav-tree-list .nav-tree-list').first();
+        if (await list.isVisible()) return 'a closed list is visible';
+        await toggle.click();
+        if (!(await list.isVisible())) return 'the list did not open';
+    },
+    'components-file-tree--default': async (page) => {
+        const list = page.locator('.file-tree-list .file-tree-list').first();
+        await page.locator('.file-tree-toggle').first().click();
+        if (await list.isVisible()) return 'the list did not close';
+    },
+    'components-skip-links--default': async (page) => {
+        const top = () => page.locator('.skip-links').evaluate((element) => element.getBoundingClientRect().top);
+        if ((await top()) >= 0) return 'the links are visible without the focus';
+        await page.keyboard.press('Tab');
+        if ((await top()) < 0) return 'the first Tab did not show the links';
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Tab');
+        if ((await page.evaluate(() => document.activeElement.textContent)) !== 'A link in the content') return 'the focus did not go on in the content';
+    },
     'components-kanban-board--move': async (page) => {
         if (!(await page.locator('[data-kanban-move-url][draggable="true"]').count())) return 'the cards cannot be moved';
     },

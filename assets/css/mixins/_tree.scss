@@ -1,0 +1,44 @@
+// What the navigation tree and the file tree share: an entry is a row, and
+// the list below it. The button in the row opens and closes that list with
+// its aria-expanded (assets/js/libs/tree.js).
+@mixin tree($name) {
+    .#{$name}-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .#{$name}-row:has(> .#{$name}-toggle[aria-expanded="false"]) + .#{$name}-list {
+        display: none;
+    }
+    .#{$name}-toggle {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: var(--tree-toggle-size);
+        height: var(--tree-toggle-size);
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: none;
+        color: var(--text-faint);
+        &:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+        &:focus-visible {
+            @include focus-ring(var(--focus-offset-inset));
+        }
+        .icon {
+            transition: transform var(--duration-fast);
+        }
+        &[aria-expanded="true"] .icon {
+            transform: rotate(90deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .icon {
+                transition: none;
+            }
+        }
+    }
+}

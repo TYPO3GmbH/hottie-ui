@@ -1,0 +1,43 @@
+//
+// Inline code
+//
+// Code in a line of text, with an optional button that explains it:
+//
+//   <code class="code-inline">stdWrap</code>
+//   <span class="code-inline"><code>GeneralUtility</code><button type="button" class="code-inline-info" aria-label="About GeneralUtility">...</button></span>
+//
+.code-inline {
+    padding: .1em .35em;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: .875em;
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+    > code {
+        color: inherit;
+        font-size: inherit;
+    }
+    // In a headline it is the headline, not a chip in it
+    :is(h1, h2, h3, h4, h5, h6) & {
+        padding: 0;
+        background: none;
+        color: inherit;
+    }
+}
+.code-inline-info {
+    margin-left: .25em;
+    padding: 0 .1em;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text-muted);
+    line-height: 1;
+    &:hover {
+        color: var(--active);
+    }
+    &:focus-visible {
+        @include focus-ring(0);
+    }
+}

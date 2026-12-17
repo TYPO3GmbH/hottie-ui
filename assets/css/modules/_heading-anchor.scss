@@ -1,0 +1,25 @@
+//
+// Heading anchor
+//
+// The link to a heading, after its text. It shows while the pointer is on
+// the heading or the link has the focus, and always where nothing hovers.
+//
+//   <h2 id="usage">Usage <a class="heading-anchor" href="#usage" aria-label="Link to Usage">...</a></h2>
+//
+.heading-anchor {
+    margin-left: .15em;
+    color: var(--text-faint);
+    font-size: .7em;
+    text-decoration: none;
+    opacity: 0;
+    &:hover {
+        color: var(--active);
+    }
+    :hover > &,
+    &:focus-visible {
+        opacity: 1;
+    }
+    @media (hover: none) {
+        opacity: 1;
+    }
+}

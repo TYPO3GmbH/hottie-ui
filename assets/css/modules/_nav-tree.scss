@@ -1,0 +1,88 @@
+//
+// Navigation tree
+//
+// The pages of a manual in as many levels as it has, beside its content:
+//
+//   <nav class="nav-tree" aria-label="Pages">
+//     <p class="nav-tree-heading">Guide</p>
+//     <ul class="nav-tree-list">
+//       <li>
+//         <div class="nav-tree-row">
+//           <a class="nav-tree-link is-active" href="...">Caching</a>
+//           <button type="button" class="nav-tree-toggle" aria-expanded="true" aria-label="Pages below Caching">...</button>
+//         </div>
+//         <ul class="nav-tree-list">...</ul>
+//       </li>
+//     </ul>
+//   </nav>
+//
+// aria-current="page" marks the page shown, .is-active the pages above it.
+//
+@include tree('nav-tree');
+.nav-tree {
+    --tree-toggle-size: 2rem;
+    font-size: var(--text-base);
+    // Larger targets where the tree is used by touch
+    @include media-breakpoint-down(lg) {
+        --tree-toggle-size: 2.75rem;
+    }
+}
+.nav-tree-heading {
+    margin: 0;
+    padding: var(--space-1) var(--space-2-5) var(--space-2);
+    color: var(--text-faint);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    .nav-tree-list + & {
+        margin-top: var(--space-5);
+    }
+}
+.nav-tree-list {
+    > li + li {
+        margin-top: 1px;
+    }
+    // The line shows which entry the list belongs to
+    .nav-tree-list {
+        margin: 1px 0 var(--space-1) var(--space-3);
+        padding-left: var(--space-2);
+        border-left: var(--bs-border-width) solid var(--line);
+    }
+}
+.nav-tree-row {
+    display: flex;
+    align-items: flex-start;
+    border-radius: var(--radius-md);
+    &:has(> .nav-tree-link:hover) {
+        background: var(--bs-lighter);
+    }
+    &:has(> .nav-tree-link[aria-current]:not([aria-current="false"])) {
+        background: var(--active-soft);
+    }
+}
+.nav-tree-link {
+    // No flex container: Firefox would split a text with <wbr> into columns
+    display: block;
+    flex: 1;
+    align-content: center;
+    min-width: 0;
+    min-height: var(--tree-toggle-size);
+    padding: var(--space-1) var(--space-2-5);
+    border-radius: var(--radius-md);
+    color: var(--bs-gray-800);
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    &:hover {
+        color: var(--text);
+    }
+    &:focus-visible {
+        @include focus-ring(var(--focus-offset-inset));
+    }
+    &.is-active,
+    &[aria-current]:not([aria-current="false"]) {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+    }
+}
