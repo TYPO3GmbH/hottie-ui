@@ -30,6 +30,9 @@
     :where(p) {
         margin: 0;
     }
+    :where(.notice-body ul, .notice-body ol) {
+        padding-left: 1.1rem;
+    }
     .text-muted {
         font-weight: var(--weight-regular);
     }
