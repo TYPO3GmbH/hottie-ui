@@ -54,6 +54,14 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
   what it means for the apps and for content pages, links to the stories it concerns, and for larger
   changes (a new component or option, anything the apps see) a screenshot in `stories/releases/`.
   Changes not tagged yet go under Unreleased; tagging moves them under the new version.
+- **Versions say what a consumer has to do.** Until 1.0.0: `0.2.x` for everything that works without a
+  change in a consumer (fixes, new components and options), `0.x.0` when a consumer has to change its
+  templates or how it loads hottie-ui (a class, token or file renamed or removed), with the steps in
+  Releases. `^0.2.x` does not take `0.3.0`. No version when `dist/` stays the same.
+- **1.0.0 comes when the Symfony apps no longer carry JS and CSS of their own for what hottie-ui has.**
+  From then on: patch for fixes, minor for new components, major for changes a consumer has to make.
+- **Tag when a consumer needs it, once a day at most**; at once only for something broken live or a
+  security fix. Before it: fetch, build `dist/`, `npm run test:js`, the entry in Releases.
 - **`dist/` is committed**, because Composer consumers install it: rebuild and commit it together
   with the source change that produced it. Never edit it by hand.
 - Commit as you go, small and thematic, as in the bundle and the TYPO3 GmbH: `[TASK]`, `[BUGFIX]`,
