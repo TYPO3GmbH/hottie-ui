@@ -151,3 +151,13 @@ export const PageAlerts = {
     </div>
 </div>`),
 };
+
+export const FromScript = {
+    name: "Added by a script",
+    parameters: {
+        docs: { description: { story: "A script adds only `<div role=\"alert\" data-severity=\"danger\">` with the text to the `.alert-pagegroup`. It becomes a page alert with its icon and its button, and closes itself like the others." } },
+    },
+    render: () => fragment(`
+<div class="alert-pagegroup-container"><div class="alert-pagegroup"><div role="alert" data-severity="danger">Something went wrong. Please try again.</div></div></div>
+<button type="button" class="btn btn-default" onclick="document.querySelector('.alert-pagegroup').append(Object.assign(document.createElement('div'), { role: 'alert', textContent: 'Your offer was created.' }))">Add a message</button>`),
+};

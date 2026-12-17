@@ -95,3 +95,16 @@ export const StackCard = {
 
 `),
 };
+
+export const Status = {
+    name: "Status",
+    parameters: {
+        docs: { description: { story: "A dot on the avatar tells whether someone is there: `.avatar-status` in an `.avatar-container`, gray by default, `.is-online` or `.is-offline`. Say it in words as well." } },
+    },
+    render: () => fragment(`
+<div class="d-flex gap-3">
+    <span class="avatar-container"><span class="avatar-initials" style="--avatar-size: 2.5rem">BM</span><span class="avatar-status is-online" title="Connected"></span></span>
+    <span class="avatar-container"><span class="avatar-initials" style="--avatar-size: 2.5rem">SP</span><span class="avatar-status is-offline" title="Disconnected"></span></span>
+    <span class="avatar-container"><span class="avatar-initials" style="--avatar-size: 2.5rem">LW</span><span class="avatar-status" title="Not started"></span></span>
+</div>`),
+};

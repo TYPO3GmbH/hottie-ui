@@ -138,3 +138,15 @@ Issues: 8</div>
 
 `),
 };
+
+export const TooltipScript = {
+    name: "Tooltip of a chart",
+    parameters: {
+        docs: { description: { story: "Any element with `data-tip` shows its text in the `.chart-tooltip` while the pointer is over it. A line break in the text starts a new line. Say the same in the table or the label of the chart: the keyboard does not reach it." } },
+    },
+    render: () => fragment(`
+<div class="d-flex gap-2 align-items-end" style="height: 6rem">
+    <span data-tip="Monday&#10;12 reviews" style="width: 2rem; height: 50%; background: var(--bs-chart-1, var(--active))"></span>
+    <span data-tip="Tuesday&#10;24 reviews" style="width: 2rem; height: 100%; background: var(--bs-chart-1, var(--active))"></span>
+</div>`),
+};

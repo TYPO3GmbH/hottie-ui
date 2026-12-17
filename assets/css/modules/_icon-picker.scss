@@ -7,8 +7,8 @@
 // hidden. Optional: a `.icon-picker-head` above the grid with the
 // `.icon-picker-preview` of the picked one (`.icon-picker-preview-icon`
 // and its name) and an `input.form-control.icon-picker-search`, and a
-// muted `.icon-picker-empty` below it when a search matches nothing. An
-// application's script filters the options and updates the preview.
+// muted `.icon-picker-empty` below it when a search matches nothing. The
+// script filters the options by their title and updates the preview.
 //
 .icon-picker {
     min-width: 0;

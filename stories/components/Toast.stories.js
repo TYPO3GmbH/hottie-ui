@@ -62,3 +62,17 @@ export const Context = {
 
 `),
 };
+
+export const Copy = {
+    name: "Copy a value",
+    parameters: {
+        docs: { description: { story: "`data-copy` copies its value, `data-copy-target` the value or the text of another element, and on a link the address of the link. A toast says that it worked. For the code of a code box use `data-copy-code`." } },
+    },
+    render: () => fragment(`
+<div class="d-flex gap-2">
+    <button type="button" class="btn btn-default" data-copy="composer require t3g/hottie-ui">Copy the command</button>
+    <button type="button" class="btn btn-default" data-copy data-copy-target="#copy-token">Copy the token</button>
+    <a class="btn btn-default" href="/offer/12" data-copy>Copy the link</a>
+    <input class="form-control w-auto" id="copy-token" value="abc-123" aria-label="Token" readonly>
+</div>`),
+};

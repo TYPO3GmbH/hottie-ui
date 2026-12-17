@@ -92,9 +92,11 @@ const checks = {
         const lines = page.locator('.code-fold');
         if (await lines.isVisible()) return 'the lines are not folded';
         await page.evaluate(() => { navigator.clipboard.writeText = async (text) => { window.copied = text; }; });
+        await page.locator('.code-block pre').evaluate((pre) => pre.prepend('$ '));
         await page.locator('[data-copy-code]').click();
         await wait(page, 300);
         if (!(await page.evaluate(() => window.copied))?.includes('strict_types')) return 'the copy lacks the folded lines';
+        if ((await page.evaluate(() => window.copied)).startsWith('$ ')) return 'more than the code was copied';
         await page.locator('.code-fold-toggle').click();
         if (!(await lines.isVisible())) return 'the lines did not open';
         await page.locator('[data-code-unfold]').click();
@@ -133,6 +135,225 @@ const checks = {
         await input.press('Enter');
         if (!(await input.inputValue()).startsWith('Backend')) return 'the pick was not taken';
     },
+    'components-person-search--filter': async (page) => {
+        // The same search with an endpoint that answers late, on a page with search words
+        const asked = [];
+        await page.route('**/people?*', async (route) => {
+            asked.push(new URL(route.request().url()).searchParams.toString());
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            await route.fulfill({ json: [{ name: 'Benni Mack', key: 'benni' }, { name: 'Sybille Peters', key: 'sybille' }, { name: 'Ben', key: 'ben' }] });
+        });
+        const input = page.locator('[data-search-suggest] input');
+        const checked = (key) => page.locator(`input[name="filters[owner][${key}]"]`).evaluate((element) => element.type === 'hidden' || element.checked);
+        await input.fill('ben');
+        await wait(page, 300);
+        if ((await page.locator('.search-field-option.is-selected').allTextContents()).join().includes('Benni Mack') === false) return 'the person checked is not marked';
+        await input.fill('syb');
+        await input.press('Enter');
+        await wait(page, 100);
+        if (!(await checked('sybille'))) return 'the pick did not check the box';
+        await input.fill('lina');
+        await input.press('Enter');
+        await wait(page, 100);
+        if (!(await checked('lina'))) return 'the pick did not add the filter';
+
+        await page.addInitScript(() => {
+            new MutationObserver(() => {
+                const field = document.querySelector('[data-search-suggest][data-items]');
+                if (!field) return;
+                field.removeAttribute('data-items');
+                Object.assign(field.dataset, { url: '/people', keep: 'query searchClosed' });
+            }).observe(document, { childList: true, subtree: true });
+        });
+        await page.goto(`${page.url()}&query=cache`, { waitUntil: 'networkidle' });
+        await wait(page, 300);
+        await input.fill('ben');
+        await input.press('Enter');
+        if (await input.evaluate((element) => element.value !== 'ben')) return 'Enter did not wait for the answer';
+        await wait(page, 700);
+        if (asked.join() !== 'term=ben&query=cache') return `the endpoint was asked for ${asked.join()}`;
+        if (!(await checked('ben'))) return 'Enter before the answer did not pick the exact match';
+    },
+    'components-person-search--picker': async (page) => {
+        const value = page.locator('[data-person-picker-value]');
+        if (await value.isVisible()) return 'the field of the keys is visible';
+        const input = page.locator('.search-field-input');
+        await input.fill('ben');
+        await wait(page, 300);
+        await input.press('Enter');
+        if ((await value.inputValue()) !== 'lina, benni') return `the field has ${await value.inputValue()}`;
+        if ((await input.inputValue()) !== '') return 'the search was not emptied';
+        await page.locator('.person-picked-remove').first().click();
+        if ((await value.inputValue()) !== 'benni') return 'the person was not removed';
+    },
+    'components-person-search--submit': async (page) => {
+        const input = page.locator('.search-field-input');
+        await input.fill('syb');
+        await wait(page, 300);
+        if (!(await page.locator('.search-field-option').innerText()).includes('sybille')) return 'the key is missing';
+        await Promise.all([page.waitForURL(/person=sybille/), page.locator('.search-field-option').click()]);
+    },
+    'components-search-field--preview-script': async (page) => {
+        const address = page.url();
+        const input = page.locator('.search-dialog-input');
+        await input.fill('cache');
+        await wait(page, 300);
+        if ((await page.locator('.search-field-option .search-field-option-icon svg').count()) !== 2) return 'the previews have no icons';
+        await page.locator('.search-field-option').first().click({ force: true });
+        if ((await input.inputValue()) !== 'cache') return 'a disabled result was picked';
+        await input.press('ArrowDown');
+        await Promise.all([page.waitForURL(/type=change&item=815/), input.press('Enter')]);
+        await page.goto(address, { waitUntil: 'networkidle' });
+        await wait(page, 300);
+        await input.fill('4712');
+        await wait(page, 300);
+        if (!(await page.locator('.search-dialog-message').innerText()).endsWith('Paste a number to pin it.')) return 'the hint is missing';
+        await Promise.all([page.waitForURL(/type=issue&item=4712/), input.press('Enter')]);
+    },
+    'components-chip-select--script': async (page) => {
+        const values = () => page.locator('select').evaluate((select) => [...select.selectedOptions].map((option) => option.value).join());
+        const input = page.locator('.chip-select-field');
+        await page.locator('label').click();
+        await input.pressSequentially('fr');
+        await input.press('Enter');
+        if ((await values()) !== 'Backend,DataHandler,Frontend') return `picked ${await values()}`;
+        await input.press('Backspace');
+        await page.locator('.chip-select-remove').first().click();
+        if ((await values()) !== 'DataHandler') return `left ${await values()}`;
+    },
+    'components-icon-picker--picker': async (page) => {
+        await page.locator('.icon-picker-search').fill('rock');
+        if ((await page.locator('.icon-picker-option:visible').count()) !== 1) return 'the search did not filter the icons';
+        await page.locator('.icon-picker-option:visible').click();
+        if ((await page.locator('.icon-picker-preview').innerText()).trim() !== 'actions-rocket') return 'the preview did not follow';
+    },
+    'components-title-field--in-form': async (page) => {
+        const input = page.locator('.title-field-input');
+        const text = page.locator('.title-field-text');
+        await page.locator('.title-field-edit').click();
+        await input.fill('');
+        await input.press('Enter');
+        if (!(await input.isVisible())) return 'an empty name closed the field';
+        await input.press('Escape');
+        if ((await text.innerText()) !== 'Sprint 2026-48') return 'Escape did not bring the old name back';
+        await page.locator('.title-field-edit').click();
+        await input.fill('Sprint 49');
+        await input.press('Enter');
+        if ((await text.innerText()) !== 'Sprint 49' || (await input.isVisible())) return 'Enter did not take the name';
+    },
+    'components-title-field--rename': async (page) => {
+        let fails = false;
+        const sent = [];
+        await page.route('**/rename', (route) => {
+            sent.push(route.request().postData());
+            return fails ? route.fulfill({ status: 422, json: { error: 'The name is taken.' } }) : route.fulfill({ json: { name: 'Sprint 49' } });
+        });
+        const text = page.locator('.title-field-text');
+        const rename = async (name) => {
+            await text.click();
+            await page.locator('.title-field-input').fill(name);
+            await page.locator('.title-field-input').press('Enter');
+            await wait(page, 300);
+        };
+        await rename('Sprint 49');
+        if ((await text.innerText()) !== 'Sprint 49' || sent.join() !== 'name=Sprint+49&_token=token') return `sent ${sent.join(' | ')}`;
+        fails = true;
+        await rename('Sprint 50');
+        if ((await text.innerText()) !== 'Sprint 49' || (await text.getAttribute('title')) !== 'The name is taken.') return 'a failed name did not go back';
+    },
+    'components-dialog--confirm-script': async (page) => {
+        const address = page.url();
+        const dialog = page.locator('dialog.confirm-dialog');
+        await page.locator('form button').first().click();
+        if (page.url().includes('#deleted') || !(await dialog.isVisible())) return 'the form was sent without a question';
+        await page.keyboard.press('Escape');
+        if (await dialog.isVisible() || page.url().includes('#deleted')) return 'Escape did not stop it';
+        await page.locator('form button').first().click();
+        await Promise.all([page.waitForURL(/#deleted/), dialog.locator('.btn-danger').click()]);
+        await page.goto(address, { waitUntil: 'networkidle' });
+        await wait(page, 300);
+        let sent = null;
+        await page.route('**/delete', (route) => { sent = route.request().postData(); return route.fulfill({ body: 'ok' }); });
+        await page.locator('a[data-confirm]').click();
+        await Promise.all([page.waitForURL(/\/delete/), dialog.locator('.btn-danger').click()]);
+        if (sent !== '_token=token') return `the link sent ${sent}`;
+    },
+    'components-dialog--modal-by-script': async (page) => {
+        const modal = page.locator('#modal-by-script');
+        const is = (state) => modal.evaluate((element, wanted) => element.dataset.modal === wanted && element.classList.contains('show') === (wanted === 'open'), state);
+        await page.locator('.btn-default').click();
+        await wait(page, 600);
+        if (!(await is('open'))) return 'the attribute did not open it';
+        await modal.locator('[data-bs-dismiss]').click();
+        await wait(page, 600);
+        if (!(await is('closed'))) return 'the attribute did not follow the reader';
+        await modal.evaluate((element) => { element.dataset.modal = 'open'; setTimeout(() => { element.dataset.modal = 'closed'; }, 50); });
+        await wait(page, 900);
+        if (!(await is('closed'))) return 'it stayed open when it was closed while it opened';
+        await page.evaluate(() => {
+            const copy = document.getElementById('modal-by-script').cloneNode(true);
+            copy.id = 'added';
+            copy.dataset.modal = 'open';
+            document.body.append(copy);
+        });
+        await wait(page, 600);
+        if (!(await page.locator('#added.show').count())) return 'an added modal did not open';
+    },
+    'components-icon-toolbar--fullscreen': async (page) => {
+        const button = page.locator('[data-fullscreen]');
+        if (!(await button.isVisible())) return 'the button stayed hidden';
+        await button.click();
+        await wait(page, 500);
+        if ((await page.evaluate(() => document.fullscreenElement?.id)) !== 'fullscreen-board') return 'the board is not in full screen';
+        if ((await button.getAttribute('title')) !== 'Exit full screen') return 'the title did not follow';
+    },
+    'components-chart-palette-tooltip--tooltip-script': async (page) => {
+        await page.locator('[data-tip]').first().hover();
+        if ((await page.locator('.chart-tooltip:visible').innerText()) !== 'Monday\n12 reviews') return 'the tooltip has another text';
+        await page.mouse.move(400, 400);
+        if (await page.locator('.chart-tooltip').isVisible()) return 'the tooltip stayed';
+    },
+    'components-chip--switch': async (page) => {
+        const summary = page.locator('.chip-filter-summary');
+        if ((await summary.innerText()) !== 'The board shows every tracker except Epic and Story.') return await summary.innerText();
+        await page.locator('[data-chip-mode-set="only"]').click();
+        if ((await summary.innerText()) !== 'The board shows only Epic and Story.') return await summary.innerText();
+        if (await page.locator('[name="except[]"]:checked').count()) return 'both rows have chips';
+    },
+    'components-toast--copy': async (page) => {
+        await page.evaluate(() => { navigator.clipboard.writeText = async (text) => { (window.copied ??= []).push(text); }; });
+        for (const button of await page.locator('[data-copy]').all()) await button.click();
+        const copied = await page.evaluate(() => window.copied);
+        if (copied?.[0] !== 'composer require t3g/hottie-ui' || copied[1] !== 'abc-123' || !copied[2].endsWith('/offer/12')) return `copied ${copied}`;
+        if ((await page.locator('.toast-note').count()) !== 3) return 'no toast says so';
+    },
+    'components-alert--from-script': async (page) => {
+        if (!(await page.locator('.alert-danger .alert-icon i').count())) return 'the message did not become an alert';
+        await page.locator('.btn-default').click();
+        await page.evaluate(() => { document.querySelector('.alert-pagegroup').lastElementChild.dataset.severity = 'success'; });
+        await page.locator('.alert-danger .btn-close').click();
+        await wait(page, 500);
+        if (await page.locator('.alert-danger').count()) return 'the added alert did not close';
+    },
+    'components-form--follow-choice': async (page) => {
+        const sent = () => page.locator('form').evaluate((form) => [...new FormData(form).keys()].join());
+        if ((await sent()) !== 'type,iban') return `sends ${await sent()}`;
+        await page.locator('#follow-paypal').check();
+        await page.locator('#follow-note').check();
+        if ((await sent()) !== 'type,mail,note,text') return `sends ${await sent()}`;
+        if (!(await page.locator('#follow-mail').evaluate((element) => element.required)) || (await page.locator('#follow-iban').isVisible())) return 'the parts did not follow';
+        if (await page.locator('.choices.is-disabled').count()) return 'the shown select is still disabled';
+    },
+    'components-form--length-bar': async (page) => {
+        const width = () => page.locator('.form-length-bar .progress-bar').evaluate((element) => element.style.width);
+        if ((await width()) !== '50%') return `the bar is at ${await width()}`;
+        await page.locator('input').fill('x'.repeat(20));
+        if (!(await page.locator('.progress-bar.bg-danger').count())) return 'a full field is not red';
+    },
+    'components-form--select-link': async (page) => {
+        await page.locator('select').selectOption('#12.4');
+        if (!page.url().endsWith('#12.4')) return 'the choice did not open its page';
+    },
     'components-details-menu--links': async (page) => {
         const menu = page.locator('details.details-menu').first();
         await menu.locator('summary').click();
@@ -158,6 +379,9 @@ const checks = {
     },
     'components-day-picker--default': async (page) => {
         if (!(await page.locator('[data-daypicker] [data-day]').count())) return 'no days were built';
+        const picker = page.locator('[data-daypicker]').first();
+        await picker.evaluate((element) => { element.dataset.max = 'today'; element.dataset.from = '2026-03-05'; element.dataset.to = '2026-03-09'; });
+        if ((await picker.locator('.is-end').count()) !== 2 || !(await picker.locator('.daypicker-title').innerText()).includes('March 2026')) return 'new days did not start it anew';
     },
     'symfony-apps-pages-reimbursement--my-reimbursements': async (page) => {
         const raw = await page.locator('[data-processor]').first().evaluate((element) => element.textContent.trim() === element.dataset.value);

@@ -1,4 +1,4 @@
-import { fragment } from '../helpers.js';
+import { fragment, icon } from '../helpers.js';
 
 export default {
     title: "Components/Search field",
@@ -390,4 +390,21 @@ export const Preview = {
 
 
 `),
+};
+
+export const PreviewScript = {
+    name: "Suggestions with a preview, with the script",
+    parameters: {
+        docs: { description: { story: "In a search dialog, too. A result can have a `prefix` before its name, a `meta` line with a `swatch` before it, an `icon` from a `template[data-icon]` of the field, and `disabled` for one that cannot be picked. With `data-free` Enter sends what is typed while no suggestion is marked; `data-empty-hint` adds a sentence to the message." } },
+    },
+    render: () => fragment(`
+<form action="#pinned" class="search-dialog-panel" style="max-width: 36rem; padding-bottom: 9rem" data-search-suggest data-fields='{"item": "key", "type": "icon"}' data-submit data-first data-free data-empty-hint="Paste a number to pin it."
+    data-items='[{"name": "Cache is not flushed", "key": 4711, "prefix": "#4711", "meta": "Pinned already · Core", "swatch": "board-state-open", "icon": "issue", "disabled": true}, {"name": "Flush the cache of pages", "key": 815, "prefix": "815", "meta": "In review · main", "swatch": "board-state-review", "icon": "change"}]'>
+    <input type="hidden" name="type" value="issue">
+    <div class="search-dialog-form"><span class="search-dialog-icon" aria-hidden="true">${icon('actions-search')}</span><input type="search" name="item" class="search-dialog-input" placeholder="Search issues and reviews" aria-label="Find an issue or a review" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="preview-results"></div>
+    <ul class="search-dialog-results" id="preview-results" role="listbox" aria-label="Issues and reviews" hidden></ul>
+    <p class="search-dialog-message" aria-live="polite" hidden></p>
+    <template data-icon="issue">${icon('actions-ticket')}</template>
+    <template data-icon="change">${icon('actions-code-pull-request')}</template>
+</form>`),
 };

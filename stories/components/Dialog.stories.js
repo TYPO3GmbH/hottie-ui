@@ -267,3 +267,35 @@ export const Modal = {
 
 `),
 };
+
+export const ConfirmScript = {
+    name: "Ask before a form is sent",
+    parameters: {
+        docs: { description: { story: "`data-confirm` with the question is all a form or a link needs: the script builds the dialog and sends the form only after its button. `data-confirm-title` and `data-confirm-button` name the dialog and the button. A link with `data-confirm-post` sends a POST there, with `data-confirm-token` as `_token`; without JavaScript it opens its page, which asks itself." } },
+    },
+    render: () => fragment(`
+<div class="d-flex gap-2">
+    <form action="#deleted" data-confirm="It has no boards. You can add it again later." data-confirm-title="Delete the category Core?" data-confirm-button="Delete the category">
+        <button type="submit" class="btn btn-default">Delete the category</button>
+    </form>
+    <a class="btn btn-default" href="#page" data-confirm="The sprint and its board are gone for good." data-confirm-title="Delete the sprint?" data-confirm-post="/delete" data-confirm-token="token">Delete the sprint</a>
+</div>`),
+};
+
+export const ModalByScript = {
+    name: "Modal a script opens",
+    parameters: {
+        docs: { description: { story: "A script of an application opens and closes a `.modal` with an attribute, `modal.dataset.modal = 'open'` and `'closed'`, without Bootstrap of its own. The attribute follows when the reader closes the modal. Also a modal added with `data-modal=\"open\"` opens." } },
+    },
+    render: () => fragment(`
+<button type="button" class="btn btn-default" onclick="document.getElementById('modal-by-script').dataset.modal = 'open'">Open</button>
+<div class="modal fade" id="modal-by-script" tabindex="-1" aria-labelledby="modal-by-script-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="modal-by-script-title">Connection lost</h2></div>
+            <div class="modal-body">Please check your internet connection.</div>
+            <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Try again</button></div>
+        </div>
+    </div>
+</div>`),
+};

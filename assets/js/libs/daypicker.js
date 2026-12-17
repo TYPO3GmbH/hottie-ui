@@ -1,3 +1,6 @@
+import { iconMarkup } from './icons';
+import { onPage } from './on-page';
+
 /**
  * A small calendar to pick a day or a window of days, see css/modules/_daypicker.scss.
  *
@@ -5,7 +8,8 @@
  *      data-to="2026-11-18" data-max="2026-12-01"></div>
  *
  * Attributes: data-from and data-to (YYYY-MM-DD, empty for an end left open), data-min and data-max (the first
- * and the last day to pick), data-name (adds the hidden fields "<name>[from]" and "<name>[to]").
+ * and the last day to pick, "today" for the day of the reader), data-name (adds the hidden fields "<name>[from]" and
+ * "<name>[to]"). New days in data-from, data-to or data-max start the calendar anew.
  *
  * A day clicked sets the active end of the window, after the first day the last one is active. Arrow keys move
  * through the days, Page up and Page down through the months. The title opens the months, the year there the
@@ -38,27 +42,18 @@
         return /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value : '';
     }
 
-    // The icons of @typo3/icons: actions-close and the chevrons
-    const ICONS = {
-        close: 'M11.9 5.5 9.4 8l2.5 2.5c.2.2.2.5 0 .7l-.7.7c-.2.2-.5.2-.7 0L8 9.4l-2.5 2.5c-.2.2-.5.2-.7 0l-.7-.7c-.2-.2-.2-.5 0-.7L6.6 8 4.1 5.5c-.2-.2-.2-.5 0-.7l.7-.7c.2-.2.5-.2.7 0L8 6.6l2.5-2.5c.2-.2.5-.2.7 0l.7.7c.2.2.2.5 0 .7',
-        'chevron-start': 'M6.414 8 9.95 4.464l-.707-.707L5 8l4.243 4.243.707-.707z',
-        'chevron-end': 'M9.586 8 6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z',
-        'chevron-down': 'm4.464 6.05-.707.707L8 11l4.243-4.243-.707-.707L8 9.586z'
-    };
-
     function icon(name) {
-        return '<svg class="daypicker-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' +
-            '<path fill="currentColor" d="' + ICONS[name] + '"/></svg>';
+        return iconMarkup(name, 'daypicker-icon');
     }
 
     function init(root) {
         const today = keyOf(new Date());
-        const max = validKey(root.dataset.max);
+        let max = '';
         const min = validKey(root.dataset.min) || (new Date().getFullYear() - 25) + '-01-01';
         const name = root.dataset.name || '';
         const state = {
-            first: validKey(root.dataset.from),
-            last: validKey(root.dataset.to),
+            first: '',
+            last: '',
             end: 'first',
             view: 'days',
             hover: null,
@@ -342,17 +337,20 @@
             render();
         });
 
-        show(state.first || state.last || stepper());
-        render();
+        function start() {
+            max = root.dataset.max === 'today' ? today : validKey(root.dataset.max);
+            state.first = validKey(root.dataset.from);
+            state.last = validKey(root.dataset.to);
+            state.end = 'first';
+            state.view = 'days';
+            state.hover = null;
+            show(state.first || state.last || stepper());
+            render();
+        }
+
+        new MutationObserver(start).observe(root, {attributes: true, attributeFilter: ['data-from', 'data-to', 'data-max']});
+        start();
     }
 
-    function initAll() {
-        document.querySelectorAll('[data-daypicker]').forEach(init);
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initAll);
-    } else {
-        initAll();
-    }
+    onPage('[data-daypicker]', init);
 }());

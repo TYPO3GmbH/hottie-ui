@@ -8,7 +8,8 @@ document.addEventListener('click', async (event) => {
     if (!button) {
         return;
     }
-    const code = (button.closest('.code-block') ?? button.parentElement).querySelector('pre code, pre');
+    const box = button.closest('.code-block') ?? button.parentElement;
+    const code = box.querySelector('pre code') ?? box.querySelector('pre');
     if (!code || !navigator.clipboard) {
         return;
     }

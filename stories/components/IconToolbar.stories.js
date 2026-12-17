@@ -1,4 +1,4 @@
-import { fragment } from '../helpers.js';
+import { fragment, icon } from '../helpers.js';
 
 export default {
     title: "Components/Icon toolbar",
@@ -87,4 +87,16 @@ export const Text = {
 
 
 `),
+};
+
+export const Fullscreen = {
+    name: "Full screen",
+    parameters: {
+        docs: { description: { story: "`data-fullscreen` names the part of the page the button shows in full screen. Render the button `hidden`: it shows where the browser can. Its title and text follow the state, Escape ends it." } },
+    },
+    render: () => fragment(`
+<div class="icon-toolbar">
+    <button type="button" class="icon-tool" data-fullscreen="#fullscreen-board" title="Full screen" hidden>${icon('actions-fullscreen')}<span class="visually-hidden">Full screen</span></button>
+</div>
+<div class="info-card mt-3" id="fullscreen-board">A board on a shared screen</div>`),
 };

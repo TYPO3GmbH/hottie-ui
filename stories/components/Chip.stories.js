@@ -304,3 +304,23 @@ export const Exclude = {
 
 `),
 };
+
+export const Switch = {
+    name: "Show or hide, with its script",
+    parameters: {
+        docs: { description: { story: "`data-chip-mode` makes the two rows one filter: the switch moves the chips picked from one row to the other, so the form never sends both, and the summary says what they mean together. `data-chip-mode-subject` and `data-chip-mode-noun` are the words of that sentence, `data-chip-mode-hide` ends the hint while nothing is hidden. Without JavaScript both rows show." } },
+    },
+    render: () => fragment(`
+<form class="chip-filter" data-chip-mode="except" data-chip-mode-subject="The board" data-chip-mode-noun="tracker" data-chip-mode-hide="hide it, like epics">
+    <div class="chip-filter-head">
+        <span class="chip-filter-label" id="chip-mode-label">Trackers</span>
+        <span class="toggle-group" role="group" aria-labelledby="chip-mode-label" hidden>
+            <button type="button" class="toggle-item" data-chip-mode-set="only">Show only</button>
+            <button type="button" class="toggle-item" data-chip-mode-set="except">Hide</button>
+        </span>
+    </div>
+    <div class="chip-choices" data-chip-mode-group="only"><div class="form-group"><legend class="form-label">Show only these</legend><div><div class="form-check"><input type="checkbox" id="chip-mode-only-0" name="only[]" class="form-check-input" value="Bug"><label class="form-check-label" for="chip-mode-only-0">Bug</label></div><div class="form-check"><input type="checkbox" id="chip-mode-only-1" name="only[]" class="form-check-input" value="Epic"><label class="form-check-label" for="chip-mode-only-1">Epic</label></div><div class="form-check"><input type="checkbox" id="chip-mode-only-2" name="only[]" class="form-check-input" value="Story"><label class="form-check-label" for="chip-mode-only-2">Story</label></div></div></div></div>
+    <div class="chip-choices is-excluding" data-chip-mode-group="except"><div class="form-group"><legend class="form-label">Hide these</legend><div><div class="form-check"><input type="checkbox" id="chip-mode-except-0" name="except[]" class="form-check-input" value="Bug"><label class="form-check-label" for="chip-mode-except-0">Bug</label></div><div class="form-check"><input type="checkbox" id="chip-mode-except-1" name="except[]" class="form-check-input" value="Epic" checked><label class="form-check-label" for="chip-mode-except-1">Epic</label></div><div class="form-check"><input type="checkbox" id="chip-mode-except-2" name="except[]" class="form-check-input" value="Story" checked><label class="form-check-label" for="chip-mode-except-2">Story</label></div></div></div></div>
+    <p class="chip-filter-summary" aria-live="polite"></p>
+</form>`),
+};

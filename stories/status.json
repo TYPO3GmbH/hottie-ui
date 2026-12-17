@@ -104,13 +104,6 @@
     {
         "type": "check",
         "area": "Components",
-        "title": "Try the search with a URL in the browser",
-        "note": "searchsuggest.js is checked with a static list: typing, arrow keys, Enter, Escape, a pick. A URL as the source is not.",
-        "story": "Components/Person search"
-    },
-    {
-        "type": "check",
-        "area": "Components",
         "title": "Try the day picker in the browser",
         "note": "daypicker.js is only checked for its syntax: a day, a range, month and year view, keyboard, Show.",
         "story": "Components/Day picker"

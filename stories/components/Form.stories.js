@@ -1201,3 +1201,44 @@ export const ContentFieldset = {
 </form>
 </div></div></div>`,
 };
+
+export const FollowChoice = {
+    name: "Parts that follow a choice",
+    parameters: {
+        docs: { description: { story: "`data-show-when=\"type=bank paypal\"` shows a part while the field `type` of the form has one of these values, `!=` for any other value, and only the name while a checkbox is checked. The fields of a hidden part are disabled: neither required nor sent. `data-required-when` does the same for `required`. Without JavaScript every part shows." } },
+    },
+    render: () => fragment(`
+<form style="max-width: 24rem">
+    <div class="form-check"><input type="radio" class="form-check-input" id="follow-bank" name="type" value="bank" checked><label class="form-check-label" for="follow-bank">Bank account</label></div>
+    <div class="form-check"><input type="radio" class="form-check-input" id="follow-paypal" name="type" value="paypal"><label class="form-check-label" for="follow-paypal">PayPal</label></div>
+    <div class="form-group mt-3" data-show-when="type=bank"><label class="form-label" for="follow-iban">IBAN</label><input class="form-control" id="follow-iban" name="iban" required></div>
+    <div class="form-group mt-3" data-show-when="type!=bank"><label class="form-label" for="follow-mail">Email address</label><input class="form-control" id="follow-mail" name="mail" data-required-when="type=paypal"></div>
+    <div class="form-check"><input type="checkbox" class="form-check-input" id="follow-note" name="note"><label class="form-check-label" for="follow-note">Add a note</label></div>
+    <div class="form-group mt-3" data-show-when="note"><label class="form-label" for="follow-text">Note</label><textarea class="form-control" id="follow-text" name="text"></textarea></div>
+    <div class="form-group mt-3" data-show-when="note"><label class="form-label" for="follow-for">For</label><select class="form-select" id="follow-for" name="for" multiple data-choicesjs><option>Accounting</option><option>Management</option></select></div>
+</form>`),
+};
+
+export const LengthBar = {
+    name: "Bar for the length",
+    parameters: {
+        docs: { description: { story: "In an element with `data-length-bars`, every field with a `maxlength` gets a thin bar that fills up and turns red when nothing more fits." } },
+    },
+    render: () => fragment(`
+<form data-length-bars style="max-width: 24rem">
+    <label class="form-label" for="length-bar-name">Name</label>
+    <input class="form-control" id="length-bar-name" maxlength="20" value="Benni Mack">
+</form>`),
+};
+
+export const SelectLink = {
+    name: "Select that leads to a page",
+    parameters: {
+        docs: { description: { story: "With `data-select-link` the values of the options are addresses, and a choice opens its page. An empty value stays here." } },
+    },
+    render: () => fragment(`
+<select class="form-select w-auto" data-select-link aria-label="Version">
+    <option value="">Version 13.4</option>
+    <option value="#12.4">Version 12.4</option>
+</select>`),
+};

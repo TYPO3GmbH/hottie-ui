@@ -1,4 +1,4 @@
-import { fragment } from '../helpers.js';
+import { fragment, icon } from '../helpers.js';
 
 export default {
     title: "Components/Person search",
@@ -22,6 +22,32 @@ export const Static = {
 </div>
 
 
+`),
+};
+
+export const Filter = {
+    name: "In the filters of a list",
+    parameters: {"docs": {"description": {"story": "In the filters of a list, `data-filter=\"owner\"` ties the search to the checkboxes `filters[owner][<key>]` of its form: a person checked there is marked in the suggestions, a pick checks the box, or adds the filter for a person without one. `data-submit` then sends the form. With `data-url`, `data-keep=\"query searchClosed\"` hands these parameters of the page on to the endpoint, so it finds people in the same list. Enter picks the only or the exact match, also before the suggestions are there."}, "source": {"code": "<form style=\"max-width: 20rem\">\n    <div class=\"search-field\" data-search-suggest=\"person\" data-items=\"[{&quot;name&quot;: &quot;Benni Mack&quot;, &quot;key&quot;: &quot;benni&quot;, &quot;count&quot;: 53}, {&quot;name&quot;: &quot;Benjamin Franzke&quot;, &quot;key&quot;: &quot;franzke&quot;, &quot;count&quot;: 36}, {&quot;name&quot;: &quot;Sybille Peters&quot;, &quot;key&quot;: &quot;sybille&quot;, &quot;count&quot;: 42}, {&quot;name&quot;: &quot;Lina Wolf&quot;, &quot;key&quot;: &quot;lina&quot;, &quot;count&quot;: 41}, {&quot;name&quot;: &quot;Oliver Hader&quot;, &quot;key&quot;: &quot;oliver&quot;, &quot;count&quot;: 36}]\" data-filter=\"owner\" data-empty=\"Nobody in this list\">\n        <label class=\"visually-hidden\" for=\"person-search-filter\">Find an owner</label>\n        <div class=\"search-field-box\">\n            <span class=\"search-field-icon\" aria-hidden=\"true\"><span class=\"icon icon-size-auto icon-state-default\"><span class=\"icon-markup\"><svg role=\"img\" class=\"icon-color\"><use xlink:href=\"dist/icons/sprites/actions.9d05ea9e.svg#actions-search\"></use></svg></span></span></span>\n            <input type=\"search\" id=\"person-search-filter\" class=\"form-control form-control-sm search-field-input\" placeholder=\"Find an owner\" autocomplete=\"off\" spellcheck=\"false\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"person-search-filter-results\">\n        </div>\n        <ul class=\"search-field-results\" id=\"person-search-filter-results\" role=\"listbox\" aria-label=\"Find an owner\" hidden></ul>\n        <p class=\"search-field-message\" aria-live=\"polite\" hidden></p>\n    </div>\n    <div class=\"form-check\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"owner-benni\" name=\"filters[owner][benni]\" value=\"true\" checked>\n        <label class=\"form-check-label\" for=\"owner-benni\">Benni Mack</label>\n    </div>\n    <div class=\"form-check\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"owner-sybille\" name=\"filters[owner][sybille]\" value=\"true\">\n        <label class=\"form-check-label\" for=\"owner-sybille\">Sybille Peters</label>\n    </div>\n</form>", "language": "html"}}},
+    render: () => fragment(`
+<form style="max-width: 20rem">
+    <div class="search-field" data-search-suggest="person" data-items="[{&quot;name&quot;: &quot;Benni Mack&quot;, &quot;key&quot;: &quot;benni&quot;, &quot;count&quot;: 53}, {&quot;name&quot;: &quot;Benjamin Franzke&quot;, &quot;key&quot;: &quot;franzke&quot;, &quot;count&quot;: 36}, {&quot;name&quot;: &quot;Sybille Peters&quot;, &quot;key&quot;: &quot;sybille&quot;, &quot;count&quot;: 42}, {&quot;name&quot;: &quot;Lina Wolf&quot;, &quot;key&quot;: &quot;lina&quot;, &quot;count&quot;: 41}, {&quot;name&quot;: &quot;Oliver Hader&quot;, &quot;key&quot;: &quot;oliver&quot;, &quot;count&quot;: 36}]" data-filter="owner" data-empty="Nobody in this list">
+        <label class="visually-hidden" for="person-search-filter">Find an owner</label>
+        <div class="search-field-box">
+            <span class="search-field-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-search"></use></svg></span></span></span>
+            <input type="search" id="person-search-filter" class="form-control form-control-sm search-field-input" placeholder="Find an owner" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="person-search-filter-results">
+        </div>
+        <ul class="search-field-results" id="person-search-filter-results" role="listbox" aria-label="Find an owner" hidden></ul>
+        <p class="search-field-message" aria-live="polite" hidden></p>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="owner-benni" name="filters[owner][benni]" value="true" checked>
+        <label class="form-check-label" for="owner-benni">Benni Mack</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="owner-sybille" name="filters[owner][sybille]" value="true">
+        <label class="form-check-label" for="owner-sybille">Sybille Peters</label>
+    </div>
+</form>
 `),
 };
 
@@ -189,4 +215,41 @@ export const Picked = {
 
 
 `),
+};
+
+export const Picker = {
+    name: "Pick several people",
+    parameters: {
+        docs: { description: { story: "`data-person-picker` around the list, the field and a search with `data-clear`: a pick adds the person to the list, the round button removes one. The field with `data-person-picker-value` keeps the keys, separated by commas, and fires `change`; list and search stand in for it. Without JavaScript the field itself shows." } },
+    },
+    render: () => fragment(`
+<form class="person-picker" data-person-picker style="max-width: 24rem; margin-bottom: 6rem">
+    <label class="person-picked-title" for="person-picker-value">Shared with</label>
+    <ul class="person-picked"><li class="person-picked-item" data-key="lina"><span class="user"><span class="user-name">Lina Wolf</span></span><button type="button" class="person-picked-remove" title="Remove">${icon('actions-close')}<span class="visually-hidden">Remove</span></button></li></ul>
+    <p class="person-picked-empty" hidden>Nobody yet.</p>
+    <input class="form-control" id="person-picker-value" name="members" value="lina" data-person-picker-value>
+    <div class="search-field is-overlay" data-search-suggest="person" data-first data-clear data-items='[{"name": "Benni Mack", "key": "benni"}, {"name": "Sybille Peters", "key": "sybille"}]' hidden>
+        <label class="visually-hidden" for="person-picker-search">Add a person</label>
+        <div class="search-field-box"><span class="search-field-icon" aria-hidden="true">${icon('actions-search')}</span><input type="search" id="person-picker-search" class="form-control search-field-input" placeholder="Add a person" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="person-picker-search-results"></div>
+        <ul class="search-field-results" id="person-picker-search-results" role="listbox" aria-label="Add a person" hidden></ul>
+        <p class="search-field-message" aria-live="polite" hidden></p>
+    </div>
+</form>`),
+};
+
+export const Submit = {
+    name: "Send the form with a pick",
+    parameters: {
+        docs: { description: { story: "`data-fields` names the fields of the form a pick fills, here `person` with the key, and `data-submit` sends the form. With `data-first` Enter takes the first suggestion, `data-show-keys` tells two people of one name apart." } },
+    },
+    render: () => fragment(`
+<form action="#picked" style="max-width: 24rem; margin-bottom: 6rem">
+    <input type="hidden" name="person" value="">
+    <div class="search-field is-overlay" data-search-suggest="person" data-first data-clear data-items='[{"name": "Benni Mack", "key": "benni"}, {"name": "Sybille Peters", "key": "sybille"}]' data-fields='{"person": "key"}' data-submit data-show-keys>
+        <label class="visually-hidden" for="person-submit-search">Find a person</label>
+        <div class="search-field-box"><span class="search-field-icon" aria-hidden="true">${icon('actions-search')}</span><input type="search" id="person-submit-search" class="form-control search-field-input" placeholder="Find a person" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="person-submit-search-results"></div>
+        <ul class="search-field-results" id="person-submit-search-results" role="listbox" aria-label="Find a person" hidden></ul>
+        <p class="search-field-message" aria-live="polite" hidden></p>
+    </div>
+</form>`),
 };

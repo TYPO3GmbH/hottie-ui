@@ -25,6 +25,30 @@
     font-weight: var(--weight-bold);
     object-fit: cover;
 }
+// A dot that tells whether someone is there: `.avatar-status` in a
+// `.avatar-container` around the avatar, gray by default, green with
+// `.is-online` and red with `.is-offline`. Say it in words as well, for
+// example in a title.
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+.avatar-status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: .75rem;
+    height: .75rem;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--bs-gray-600);
+    &.is-online {
+        background: var(--bs-success);
+    }
+    &.is-offline {
+        background: var(--bs-danger);
+    }
+}
 //
 // Avatar stack
 //

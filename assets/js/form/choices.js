@@ -14,6 +14,10 @@
                     const value = e.detail.value;
                     choices.setChoiceByValue(value);
                 });
+                // Choices.js reads the state of the select only once, while a script may change it any time
+                new MutationObserver(() => {
+                    choices[element.disabled ? 'disable' : 'enable']();
+                }).observe(element, { attributes: true, attributeFilter: ['disabled'] });
             });
         });
     }

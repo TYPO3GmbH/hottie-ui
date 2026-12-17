@@ -349,6 +349,18 @@ label {
 }
 
 //
+// Length bar
+//
+// The bar below a field with a maxlength, see assets/js/form/length-bar.js:
+// a .progress without its track, so an empty field shows nothing.
+//
+.form-length-bar {
+    height: .375rem;
+    margin-top: var(--space-1);
+    background: none;
+}
+
+//
 // Check grid
 //
 // Many checkboxes to pick from, for example the categories of Forge: in
