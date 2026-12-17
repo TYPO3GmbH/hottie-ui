@@ -60,8 +60,8 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
   Releases. `^0.2.x` does not take `0.3.0`. No version when `dist/` stays the same.
 - **1.0.0 comes when the Symfony apps no longer carry JS and CSS of their own for what hottie-ui has.**
   From then on: patch for fixes, minor for new components, major for changes a consumer has to make.
-- **Tag when a consumer needs it, once a day at most**; at once only for something broken live or a
-  security fix. Before it: fetch, build `dist/`, `npm run test:js`, the entry in Releases.
+- **Tag when a consumer needs it**, as often as that is, also several times a day. Before it: fetch,
+  build `dist/`, `npm run test:js`, the entry in Releases.
 - **`dist/` is committed**, because Composer consumers install it: rebuild and commit it together
   with the source change that produced it. Never edit it by hand.
 - Commit as you go, small and thematic, as in the bundle and the TYPO3 GmbH: `[TASK]`, `[BUGFIX]`,
