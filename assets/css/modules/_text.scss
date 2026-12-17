@@ -124,10 +124,10 @@ $text-link-li: ":is(ul, ol):not([class]) > li > a#{$text-link-not}";
         text-decoration-color: var(--frame-link-decoration-hover-color);
     }
 }
-.page-main .frame[class*="frame-background-"] .card-inverse #{$text-link-p},
-.page-main .frame[class*="frame-background-"] .card-inverse #{$text-link-li},
-.page-main .card-inverse #{$text-link-p},
-.page-main .card-inverse #{$text-link-li} {
+.page-main .frame[class*="frame-background-"] .card-inverse #{$text-link-p}:not(.alert *),
+.page-main .frame[class*="frame-background-"] .card-inverse #{$text-link-li}:not(.alert *),
+.page-main .card-inverse #{$text-link-p}:not(.alert *),
+.page-main .card-inverse #{$text-link-li}:not(.alert *) {
     color: var(--bs-white);
     text-decoration-color: var(--bs-white);
     border-bottom: 0;
