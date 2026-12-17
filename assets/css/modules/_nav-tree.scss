@@ -62,9 +62,10 @@
     }
 }
 .nav-tree-link {
-    display: flex;
+    // No flex container: Firefox would split a text with <wbr> into columns
+    display: block;
     flex: 1;
-    align-items: center;
+    align-content: center;
     min-width: 0;
     min-height: var(--tree-toggle-size);
     padding: var(--space-1) var(--space-2-5);
