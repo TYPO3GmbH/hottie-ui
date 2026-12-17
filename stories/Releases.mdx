@@ -10,6 +10,8 @@ import navigation from './releases/0.2.15-navigation.png';
 import codeBlock from './releases/0.2.15-code-block.png';
 import referenceCard from './releases/0.2.15-reference-card.png';
 import pageAlerts from './releases/0.2.15-page-alerts.png';
+import pick from './releases/1.0.0-pick.png';
+import confirm from './releases/1.0.0-confirm.png';
 
 <Meta title="Releases" tags={['dev']} />
 
@@ -20,6 +22,60 @@ export const Shot = ({ src, alt, density = 2 }) => <img srcSet={`${src} ${densit
 
 What changed in each version of `t3g/hottie-ui`, newest first: what it means for the apps and for
 content pages, with the stories it concerns. Larger changes come with a screenshot.
+
+## 1.0.0 · 17 Dec 2026
+
+**One look and one set of scripts for every TYPO3 application.** The seven Symfony apps drop their own CSS and
+JavaScript for everything hottie-ui has. That was the condition for 1.0.0, and it is a promise as well: from here
+on, only a new major version asks a consumer to change something.
+
+**To update,** raise the constraint to `^1.0`. Nothing else changes, all markup and classes of 0.2 stay.
+
+### The components bring their scripts
+
+Until now an app wrote its own JavaScript to make many of them work. Now the
+markup is enough, and each script loads only on a page that has its markup. A fix
+here reaches all applications.
+
+### Pick people and values
+
+The <L to="components-chip-select">Chip select</L> turns a `select` with `multiple` into chips with a search. The
+<L to="components-person-search">Person search</L> finds people while you type: it keeps a list of those picked, fills
+a form, or checks their box in a filter. Both work with the keyboard alone, and the plain field stays without
+JavaScript. Previews in a <L to="components-search-field">Search field</L>, such as an issue with its number and state,
+come from the same script.
+
+<Shot src={pick} alt="A chip select with its suggestions and a person search with one person picked" />
+
+### Ask before something is gone
+
+`data-confirm` on a form or a link asks in a dialog of the page, with a button that says what happens. An app opens and
+closes a modal with `data-modal`, without Bootstrap of its own. <L to="components-dialog">Dialog</L>
+
+<Shot src={confirm} alt="A dialog asks before a category is deleted" />
+
+### Forms that follow along
+
+`data-show-when` shows a part of a form for the choice it belongs to, and `data-required-when` makes a field required
+for it. Hidden fields are never sent. `data-length-bars` shows below a field how much still fits, and `data-select-link`
+makes a select lead to another page. <L to="components-form">Form</L>
+
+### Also new
+
+- `data-copy` copies a value, a field or a link and says so in a toast. <L to="components-toast">Toast</L>
+- A title is renamed in place, in a form or saved at once. <L to="components-title-field">Title field</L>
+- A filter switches between “Show only” and “Hide” and says in words what it does. <L to="components-chip">Chip</L>
+- The icon picker searches its icons and shows the one picked. <L to="components-icon-picker">Icon picker</L>
+- A button shows a part of the page in full screen. <L to="components-icon-toolbar">Icon toolbar</L>
+- The bars of a chart show their values in a tooltip. <L to="components-chart-palette-tooltip">Chart palette & tooltip</L>
+- A dot on an avatar tells who is online. <L to="components-avatar">Avatar</L>
+- A script adds a message to the page as plain text, icon and close button come by themselves. <L to="components-alert">Alert</L>
+- The day picker takes `today` as its last day and follows new days. <L to="components-day-picker">Day picker</L>
+
+### Fixed
+
+- The copy button of a code box takes the code only, not a prompt or a note beside it. <L to="components-code-box">Code box</L>
+- A Choices field follows when a script enables or disables its select; it stayed gray.
 
 ## 0.2.17 · 17 Dec 2026
 
