@@ -1,0 +1,62 @@
+/* The Storybook's own pages. Everything that looks like a component is one of app.css. */
+.sbdocs.sbdocs-wrapper { padding: var(--space-10) var(--space-8); }
+.sbdocs-content:has(.hui-wide) { max-width: 80rem; }
+.sbdocs-wrapper:has(.hui-wide) .sbdocs-toc--custom, .sbdocs-wrapper:has(.hui-wide) > :not(.sbdocs-content) { display: none; }
+.sb-show-main.sb-main-padded { padding: var(--space-6); }
+
+.hui-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; min-height: 34rem; overflow: hidden; border-radius: 1.5rem; background: var(--color-darker); color: var(--color-darker-text); container-type: inline-size; }
+.hui-hero-text { position: relative; z-index: 1; padding: var(--space-12) 0 var(--space-12) var(--space-12); }
+.hui-hero h1 { margin: 0 0 var(--space-5); color: inherit; font-size: clamp(2.75rem, 7cqi, 4.75rem); font-weight: 900; line-height: .94; letter-spacing: -.045em; }
+.hui-hero p { max-width: 27rem; margin: 0 0 var(--space-7, 1.75rem); color: var(--bs-gray-200); font-size: var(--text-xl); }
+.hui-stack { position: relative; justify-self: center; width: 20rem; height: 20rem; transform: rotateX(56deg) rotateZ(-45deg); transform-style: preserve-3d; }
+.hui-layer { position: absolute; inset: 0; padding: 1.125rem; border-radius: 1.5rem; animation: hui-open .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+.hui-layer.is-tokens { display: grid; grid-template-columns: repeat(5, 1fr); gap: .625rem; background: var(--color-dark); transform: translateZ(-7.5rem); }
+.hui-layer.is-tokens i { border-radius: .5rem; }
+.hui-layer.is-components { background: var(--color-white); color: var(--color-white-text); transform: translateZ(0); }
+.hui-layer.is-components p { margin: 0 0 .75rem; color: inherit; font-size: inherit; }
+.hui-layer.is-components .alert { margin: .75rem 0 0; padding: .5rem .875rem; font-size: var(--text-sm); }
+.hui-layer.is-components .alert-info { margin: 0 0 .75rem; }
+.hui-layer.is-typo3 { background: var(--color-primary); color: var(--color-primary-text); transform: translateZ(8.25rem); }
+@keyframes hui-open { from { transform: translateZ(0); } }
+@media (prefers-reduced-motion: reduce) { .hui-layer { animation: none; } }
+@media (max-width: 991px) {
+    .hui-hero { grid-template-columns: minmax(0, 1fr); border-radius: 1rem; }
+    .hui-hero-text { padding: var(--space-8) var(--space-6) 0; }
+    .hui-stack { margin: 7.5rem 0 6rem; width: 14rem; height: 14rem; }
+    .hui-layer { width: 20rem; height: 20rem; inset: auto; left: -3rem; top: -3rem; scale: .7; }
+    .sbdocs.sbdocs-wrapper { padding: var(--space-4); }
+}
+
+.hui-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.hui-gallery > li { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); transition: border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.hui-gallery > li:hover { border-color: var(--line-strong); box-shadow: var(--panel-shadow); }
+.hui-gallery > li > a { display: block; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); color: var(--text); font-weight: var(--weight-semibold); text-decoration: none; }
+.hui-gallery > li > a::after { content: ""; position: absolute; inset: 0; }
+.hui-gallery > li:focus-within { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+.hui-gallery > li > a:focus-visible { outline: 0; }
+.hui-preview { height: 11rem; overflow: hidden; }
+.hui-preview-inner { width: 200%; min-height: 22rem; padding: 2rem; transform: scale(.5); transform-origin: 0 0; align-content: center; }
+.hui-preview.is-wide .hui-preview-inner { width: 400%; min-height: 44rem; padding: 3rem; transform: scale(.25); }
+.hui-search { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-6); color: var(--text-muted); white-space: nowrap; }
+.hui-search .form-control { max-width: 24rem; }
+
+.hui-doc .page-intro-title { font-size: var(--text-5xl); }
+.hui-doc > section { margin-top: var(--space-12); }
+.hui-doc h2 { margin: 0 0 var(--space-2); font-size: var(--text-2xl); }
+.hui-canvas { margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.hui-canvas-stage { padding: var(--space-6); overflow: auto; }
+.hui-canvas .code-block { margin: 0; border-width: 1px 0 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.hui-canvas .code-block > pre { max-height: 22rem; overflow: auto; }
+.hui-canvas .code-block-head { padding-left: var(--space-2); }
+.hui-canvas .code-block-head .toggle-group { margin-right: auto; }
+.hui-usage { margin-bottom: var(--space-6); }
+.hui-usage ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.hui-usage .chip { font-size: var(--text-sm); }
+.hui-files { margin-top: var(--space-3); padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: var(--text-sm); }
+.hui-files ul { display: block; margin: 0; }
+.hui-files li + li { margin-top: var(--space-1); }
+
+/* The list "On this page" comes from Storybook: the look of .toc. */
+.sbdocs-toc--custom .toc-list-item { padding: 0 !important; }
+.sbdocs-toc--custom .toc-link { display: block; padding: var(--space-1-5) var(--space-4); color: var(--text-muted) !important; font-size: var(--text-sm); }
+.sbdocs-toc--custom .toc-link.is-active-link { color: var(--text) !important; font-weight: var(--weight-semibold) !important; }

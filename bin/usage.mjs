@@ -25,6 +25,8 @@ const consumers = {
     Exam: { folder: 'site-exam', directories: symfony },
     'get.typo3.org': { folder: 'get.typo3.org', directories: symfony },
     Reimbursement: { folder: 'site-reimbursement-tool', directories: symfony },
+    ELTS: { folder: 'site-elts', directories: symfony },
+    Intercept: { folder: 'site-intercept', directories: symfony },
     Hottie: { folder: 'site-typo3-migration', directories: { packages: ['.html', '.js'] }, skip: ['/typo3_site_package/', '/t3org_layout/', '/Public/Contrib/', '.min.js'] },
 };
 

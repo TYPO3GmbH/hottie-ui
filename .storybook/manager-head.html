@@ -1,3 +1,10 @@
 <link rel="stylesheet" href="fonts/source-sans-3/index.css">
 <link rel="stylesheet" href="fonts/source-code-pro/index.css">
-<link rel="icon" type="image/svg+xml" href="brand/hottie-ui.svg">
+<link rel="icon" type="image/svg+xml" href="brand/hottie-ui-small.svg">
+<style>
+    /* The sidebar as the navigation tree of hottie-ui: no icons, the soft highlight of --active-soft. */
+    .sidebar-item { border-radius: 8px; font-size: 15px; }
+    .sidebar-item[data-nodetype="document"] svg { display: none; }
+    .sidebar-item[data-selected="true"] { color: #1a1a1a !important; font-weight: 700; }
+    .sidebar-item[data-selected="true"]::before, .sidebar-item[data-selected="true"] button { background: #e9eff7 !important; color: #1a1a1a !important; }
+</style>
