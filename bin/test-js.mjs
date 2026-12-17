@@ -202,9 +202,15 @@ const checks = {
         if (!(await page.locator('.popover').count())) return 'the popover did not open';
     },
     'components-alert--page-alerts': async (page) => {
+        await page.locator('.alert-success .alert-message').hover();
+        await wait(page, 6000);
+        if (!(await page.locator('.alert-success').count())) return 'the success alert closed itself under the pointer';
+        await page.mouse.move(5, 600);
         await wait(page, 6000);
         if (await page.locator('.alert-success').count()) return 'the success alert did not close itself';
-        if (!(await page.locator('.alert-danger').count())) return 'the danger alert closed itself';
+        for (const severity of ['info', 'warning', 'danger']) {
+            if (!(await page.locator(`.alert-${severity}`).count())) return `the ${severity} alert closed itself`;
+        }
     },
     'components-lightbox--gallery': async (page) => {
         await page.locator('a.lightbox').first().click();

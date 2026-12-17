@@ -142,12 +142,12 @@ const pageAlert = (key, icon, message) => `
 export const PageAlerts = {
     name: "Page alerts",
     parameters: {
-        docs: { description: { story: "The flash messages of a Symfony app, as the bundle's layout renders them above the page. Each closes itself after 5 seconds, except `danger`." } },
+        docs: { description: { story: "The flash messages of a Symfony app, as the bundle's layout renders them above the page. A `success` closes itself after 5 seconds, and waits while the pointer or the focus is on it. Every other message stays until it is closed." } },
         hottie: { twig: "{% for key, flashMassages in app.session.flashBag.all %}\n    {% for flashMassage in flashMassages %}\n        <div class=\"alert alert-{{ key }} alert-dismissible fade show\" data-severity=\"{{ key }}\" role=\"alert\">…</div>\n    {% endfor %}\n{% endfor %}" },
     },
     render: () => fragment(`
 <div class="alert-pagegroup-container">
-    <div class="alert-pagegroup">${pageAlert('success', 'check', 'Your profile was saved.')}${pageAlert('danger', 'exclamation', 'The payment could not be processed.')}
+    <div class="alert-pagegroup">${pageAlert('success', 'check', 'Your profile was saved.')}${pageAlert('info', 'info', 'The import is queued already.')}${pageAlert('warning', 'warning', 'Gerrit does not know this account.')}${pageAlert('danger', 'exclamation', 'The payment could not be processed.')}
     </div>
 </div>`),
 };
