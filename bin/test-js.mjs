@@ -112,6 +112,15 @@ const checks = {
         await page.locator('.file-tree-toggle').first().click();
         if (await list.isVisible()) return 'the list did not close';
     },
+    'components-skip-links--default': async (page) => {
+        const top = () => page.locator('.skip-links').evaluate((element) => element.getBoundingClientRect().top);
+        if ((await top()) >= 0) return 'the links are visible without the focus';
+        await page.keyboard.press('Tab');
+        if ((await top()) < 0) return 'the first Tab did not show the links';
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Tab');
+        if ((await page.evaluate(() => document.activeElement.textContent)) !== 'A link in the content') return 'the focus did not go on in the content';
+    },
     'components-kanban-board--move': async (page) => {
         if (!(await page.locator('[data-kanban-move-url][draggable="true"]').count())) return 'the cards cannot be moved';
     },
