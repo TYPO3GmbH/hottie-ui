@@ -1,6 +1,6 @@
 # Distribution
 
-hottie-ui builds one `dist/` from the Unified UI, which came from `t3g/symfony-template-bundle`. Two
+hottie-ui builds one `dist/` from `assets/`, first taken from `t3g/symfony-template-bundle`. Two
 consumers load it: the bundle from version 8, and the TYPO3 extension `hottie_theme`.
 
 ## The package
@@ -11,10 +11,10 @@ in `auth.json` or `COMPOSER_AUTH`). Both consumers are Composer projects and ser
 
 | File                                | Content                                                                                  |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `app.css`, `app.js` (+ its chunks)  | the Unified UI: the webfonts, Bootstrap 5.3, every component and the elements of content pages, the TYPO3 icons' CSS and the Font Awesome icons in use as SVG masks, without a Font Awesome webfont. `app.js` loads each component's script, Bootstrap's and Prism included, only where its markup is |
+| `app.css`, `app.js` (+ its chunks)  | hottie-ui: the webfonts, Bootstrap 5.3, every component and the elements of content pages, the TYPO3 icons' CSS and the Font Awesome icons in use as SVG masks, without a Font Awesome webfont. `app.js` loads each component's script, Bootstrap's and Prism included, only where its markup is |
 | `navbar.js`                         | the navbar's fitting script, loaded blocking right after the navbar so it fits before the first paint |
 | `fonts/`                            | Source Sans 3 and Source Code Pro, variable woff2, latin and latin-ext                   |
-| `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and the Unified UI's images                               |
+| `icons/`, `images/`                 | the TYPO3 icon set (svg, json) and hottie-ui's images                                    |
 | `manifest.json`, `entrypoints.json` | the entries and the files each one needs                                                 |
 
 Entry file names are stable (no hash; the lazily loaded chunks and the copied images, icons and fonts carry one) and every URL inside the CSS is relative, so a consumer serves
@@ -22,7 +22,7 @@ Entry file names are stable (no hash; the lazily loaded chunks and the copied im
 right after the navbar, `app.js` with `defer`. It never needs to read `manifest.json`; what the
 UI loads on demand, `app.js` loads itself.
 
-The Unified UI's code moved here from the bundle's master (c6ef4b70) on 2026-12-10; the last build
+The code moved here from the bundle's master (c6ef4b70) on 2026-12-10; the last build
 before the move reproduced the bundle's own `app.css` byte for byte apart from asset paths. Since
 then it lives and changes in hottie-ui only.
 
@@ -33,7 +33,7 @@ then it lives and changes in hottie-ui only.
    (the PDF layouts, its styleguide's own pages), and serves the package's `dist/` through
    `assets:install`: its Twig layout links `app.css`, `app.js` and `navbar.js`.
 3. Twig templates, form themes, KnpMenu and the PDF layouts stay in the bundle; so does app-only CSS,
-   which builds on the Unified UI's tokens.
+   which builds on hottie-ui's tokens.
 4. The applications on the bundle (Forger, my.typo3.org, exam, get.typo3.org, reimbursement) get the
    look through it and change nothing.
 
@@ -49,7 +49,7 @@ FAQ) stay, and render through its templates.
    `Resources/Public/HottieUi` (not versioned), since TYPO3 publishes extensions' `Resources/Public`
    only. The page loads `app.css`, `navbar.js` and `app.js`, like every other consumer.
 2. **Markup.** Its Fluid templates render the same markup as the bundle's Twig templates, so the
-   Unified UI's CSS styles them unchanged. Content the Unified UI has no component for gets one in
+   hottie-ui's CSS styles them unchanged. Content hottie-ui has no component for gets one in
    hottie-ui (`assets/css/content/`), never styles in the extension. Its page layouts set
    `.editorial` on the content area, the global option for the look of editorial content (growing type,
    gaps and room in cards; Storybook: Foundations/Options), and the site setting
@@ -76,7 +76,7 @@ FAQ) stay, and render through its templates.
     | `dark` (47)                     | `$gray-800`                 | `dark`                                               |
     | `tertiary` (13)                 | `$green-600`, a light green | `green-soft`                                         |
     | `primary` (4)                   | `$orange-600`               | `orange`                                             |
-    | `secondary` (1)                 | `$orange-50`, a pale orange | `orange-soft`, not the Unified UI's dark `secondary` |
+    | `secondary` (1)                 | `$orange-50`, a pale orange | `orange-soft`, not hottie-ui's dark `secondary` |
 
     Hottie's own extras (`amber`, `teal`, `pink`, `black`) occur nowhere on Hottie, in code or
     content, and go without a mapping.
@@ -104,7 +104,7 @@ FAQ) stay, and render through its templates.
   records' personal fields.
 - **Every pass checks**: counts per content type before and after, each difference explained by
   the decision list; every visible page renders (200, no exception, main content not empty); its
-  text before and after, normalised; screenshots of a fixed sample per content type next to the Unified UI;
+  text before and after, normalised; screenshots of a fixed sample per content type next to hottie-ui;
   internal links and images; locked types rendered but not offered to editors. The report goes to
   `typo3-gmbh/hottie-ui` on share.bk2k, with links to the pages concerned.
 - **The real switch** is the same run once more: editors freeze, last sync, run, checks green, live.

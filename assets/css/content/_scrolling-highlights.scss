@@ -1,7 +1,7 @@
 // Scrolling highlights (typo3_site_package's scrolling_highlights, e.g. analytics.typo3.com): from lg a
 // sticky progress track, the items on the left and the active item's visual beside them; below lg cards.
 // Its scrolling-highlights.js still comes from typo3_site_package. Taken over from its SCSS with the
-// Unified UI's shadow and radii and the Columns gaps; the responsive spacer is written out.
+// components' shadow and radii and the Columns gaps; the responsive spacer is written out.
 .scrolling-highlights {
     --scrolling-highlights-spacer: clamp(.75rem, calc(.75rem + .625vw), 1.5625rem);
     --scrolling-highlights-gap: var(--scrolling-highlights-spacer);

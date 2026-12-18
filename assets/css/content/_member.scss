@@ -1,7 +1,7 @@
 // Association member directory (EXT:t3o_membership, typo3.org/association/membership/directory): light
 // cards in a .card-grid, as on typo3.org. Logos grey until hover, the footer row holds the "More"
 // button, the certificate count and the membership badge, which runs to the card's right edge. The
-// badge is .member-badge, because the Unified UI's .membership-badge is a dashboard box.
+// badge is .member-badge, because .membership-badge is a dashboard box.
 .member-grid {
     margin-bottom: calc(var(--space-12) + 20px); // live: mb-5 plus the gap under the last card row
     .card {

@@ -1,6 +1,6 @@
 // A card that leads to one page as a whole: its .card-link covers the card, so a click anywhere on it
 // follows the link. Links in the text stay clickable above it. On hover and focus the card moves like the
-// Unified UI's .link-tile, and the focus ring of the link is drawn around the whole card.
+// .link-tile, and the focus ring of the link is drawn around the whole card.
 .card-linked {
     position: relative;
     transition: border-color var(--duration-fast), box-shadow var(--duration-fast), transform var(--duration-fast);

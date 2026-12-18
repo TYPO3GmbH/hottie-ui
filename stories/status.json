@@ -125,7 +125,7 @@
         "type": "task",
         "area": "Examples",
         "title": "Quiet buttons in the lists of the dashboard, with the migration of my.typo3.org",
-        "note": "my.typo3.org shows .btn-primary.btn-sm in its .dashboard-actions (Connect, Open slack, Invite me), and the example mirrors it. A list of several actions has no main one: change both to .btn-default.btn-sm, as the demo of the dashboard page shows, when my.typo3.org moves to the Unified UI.",
+        "note": "my.typo3.org shows .btn-primary.btn-sm in its .dashboard-actions (Connect, Open slack, Invite me), and the example mirrors it. A list of several actions has no main one: change both to .btn-default.btn-sm, as the demo of the dashboard page shows, when my.typo3.org moves to hottie-ui.",
         "story": "Symfony apps/Pages/my.typo3.org",
         "name": "Dashboard"
     },
@@ -165,7 +165,7 @@
         "type": "task",
         "area": "Examples",
         "title": "Record cards for the addresses, with the migration of my.typo3.org",
-        "note": "my.typo3.org still shows a .card per address with .btn-lighter icons in its header, the types as badges in its footer and a dark \"Add address\" button below. The example shows the target: a .record-card with the types as .tag-label under the name, an .icon-toolbar for edit and delete, and .btn-primary for the main action. Change templates/address/list.html.twig when my.typo3.org moves to the Unified UI.",
+        "note": "my.typo3.org still shows a .card per address with .btn-lighter icons in its header, the types as badges in its footer and a dark \"Add address\" button below. The example shows the target: a .record-card with the types as .tag-label under the name, an .icon-toolbar for edit and delete, and .btn-primary for the main action. Change templates/address/list.html.twig when my.typo3.org moves to hottie-ui.",
         "story": "Symfony apps/Pages/my.typo3.org",
         "name": "Addresses"
     },
@@ -400,7 +400,7 @@
         "type": "task",
         "area": "Examples",
         "title": "Hero, one ring and bars, with the migration of the exam application",
-        "note": "The example keeps the parts of templates/exam/view.html.twig and arranges them anew: one white hero with the badge of the certification, the message as its title, the exam below it and status and date as a .fact-list, instead of the dark frame and the frame of the message; one ring with the share of correct answers in its middle, the count and the mark to pass beside it in an .info-card; the categories as .bar-rows in a second card instead of a ring each; the checklist four in a row. Change the template when the exam application moves to the Unified UI.",
+        "note": "The example keeps the parts of templates/exam/view.html.twig and arranges them anew: one white hero with the badge of the certification, the message as its title, the exam below it and status and date as a .fact-list, instead of the dark frame and the frame of the message; one ring with the share of correct answers in its middle, the count and the mark to pass beside it in an .info-card; the categories as .bar-rows in a second card instead of a ring each; the checklist four in a row. Change the template when the exam application moves to hottie-ui.",
         "story": "Symfony apps/Pages/Exam",
         "name": "Exam result"
     },

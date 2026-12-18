@@ -1,4 +1,4 @@
-// Main menu variants beside the Unified UI's hover dropdowns (li.dropdown-hover, navbar.js):
+// Main menu variants beside the hover dropdowns (li.dropdown-hover, navbar.js):
 // .navbar-dropdown-click and .navbar-flyout open an item's menu only with the arrow beside it.
 // The item's own link always navigates; one menu is open; a click outside or Escape closes it.
 document.querySelectorAll('.navbar-dropdown-click, .navbar-flyout').forEach((navbar) => {

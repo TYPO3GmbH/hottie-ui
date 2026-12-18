@@ -1,7 +1,7 @@
 import { create } from 'storybook/theming';
 
 // The Storybook's own look from the tokens of app.css: Source Sans 3, the primary orange, the
-// Unified UI's text, line and surface colours.
+// hottie-ui's text, line and surface colours.
 export default create({
     base: 'light',
     // HTML, so the name takes Source Sans 3 from the page; an SVG image could not load the font.

@@ -2,9 +2,9 @@
 
 Working rules for any coding agent in this repo. `CLAUDE.md` imports this file.
 
-**hottie-ui builds the TYPO3 GmbH look as one dist.** It is the source of the Unified UI, which
-came from `t3g/symfony-template-bundle` (last taken over from its master at c6ef4b70 on
-2026-12-10, since then edited here only), now with the elements of content pages too. Two consumers load the dist: the bundle from version 8, and the TYPO3
+**hottie-ui builds the TYPO3 GmbH look as one dist, and it is the standard.** Every consumer follows
+it, and anything in it can change. Its start was taken from `t3g/symfony-template-bundle` (master
+c6ef4b70, 2026-12-10); there is no other source to follow. Two consumers load the dist: the bundle from version 8, and the TYPO3
 extension `hottie_theme` (repository `site-typo3`, branch `task/hottie-theme`). The look changes here, in one
 place.
 
@@ -15,7 +15,6 @@ place.
 | Hottie         | Home of TYPO3: the one TYPO3 installation behind typo3.com, typo3.org, community, news, … |
 | hottie-ui      | this repository: the look as one `dist/`, for every consumer                              |
 | hottie_theme   | the TYPO3 extension that loads hottie-ui into Hottie                                      |
-| Unified UI     | the components in `assets/`                                                               |
 | Symfony apps   | Forger, my.typo3.org, Exam and the others, through `t3g/symfony-template-bundle`          |
 | `site-typo3`   | only the name of Hottie's repository, never of the sites                                  |
 
@@ -25,23 +24,26 @@ Write "as on Hottie" or "as live", not "as on typo3.com", when a style follows t
 
 | Path                                                      | What it is                                                                       | Who edits it                                             |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `assets/`                                                 | the Unified UI's SCSS, JS and images                                             | us, with Benjamin; the bundle no longer has its own copy |
+| `assets/`                                                 | the SCSS, JS and images                                                          | us, with Benjamin; the bundle no longer has its own copy |
 | `webpack.config.mjs`, `postcss.config.js`, `package.json` | the bundle's own build, writing to `dist/` with stable names and relative URLs   | us                                                       |
 | `.storybook/`, `stories/`                                 | the Storybook: Foundations, Components, Symfony apps, TYPO3 installation        | us                                                       |
 | `docs/`                                                   | the integration guide and the Hottie content inventory                       | us                                                       |
 
 ## Rules
 
-- **The Unified UI is the target.** Never re-implement or re-measure what it has.
+- **hottie-ui is the standard, not a copy of one.** There is no "Unified UI": the name came with the first
+  commit and means nothing beyond it. Nothing is kept because something else has it; tokens, classes and
+  components change here when that is better, and consumers follow with the steps in Releases. Never
+  re-implement what hottie-ui already has.
 - **The Storybook is the styleguide**, for every consumer: https://typo3gmbh.github.io/hottie-ui/
   The bundle's demos moved here; its `/styleguide/` only checks its PHP side (Twig functions,
   form theme, PDF layouts). Every component gets a story with the markup its consumers render;
   Foundations read the tokens
   live from `app.css`, never copy values into a story.
-- **`assets/` is the Unified UI and lives here.** A change to it is made here, not in the bundle.
+- **`assets/` lives here.** A change to it is made here, not in the bundle.
   Every component is there for every consumer, whether one uses it yet or not: no consumer gets
   files of its own. The elements of content pages (frames, Text & media, blog, …) live in
-  `assets/css/content/`. Use the Unified UI's tokens, variables and mixins; reuse its class names
+  `assets/css/content/`. Use its tokens, variables and mixins; reuse its class names
   where its markup already fits.
 - **The reference checkouts are read-only**: the bundle and `site-typo3`, checked out beside this
   repository (`../symfony-template-bundle`: never switch its branch; fast-forward only).

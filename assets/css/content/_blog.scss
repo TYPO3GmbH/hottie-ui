@@ -5,7 +5,7 @@
     gap: calc(var(--editorial-spacer) * 2);
 }
 
-// The Unified UI's .toc as a black card with lines between the links, like live. Bundle candidate.
+// The .toc as a black card with lines between the links, like live. Bundle candidate.
 .toc-darker {
     --panel-bg: #{$black};
     --panel-border-color: #{$black};
@@ -14,7 +14,7 @@
     gap: var(--editorial-spacer);
     padding: var(--editorial-spacer);
     color: $white;
-    // The sidebar column itself is sticky: the card does not scroll on its own like the Unified UI's .toc
+    // The sidebar column itself is sticky: the card does not scroll on its own like the .toc
     position: static;
     max-height: none;
     overflow: visible;
@@ -73,7 +73,7 @@
 }
 // The other overviews (archive, authors, categories): one card per entry in a grid, two columns from md,
 // three from xl (archive: two), as on live. Taken over from typo3_site_package's blog.scss with the
-// Unified UI's panel look; the archive years list their months with lines and muted counts.
+// panel look; the archive years list their months with lines and muted counts.
 .bloglist:not(.bloglist--tags) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -193,7 +193,7 @@
 
 // Blog post lists (EXT:blog's postlist: category pages, recent posts, blog lists): two columns from lg,
 // from xl a 11rem image left of category, title, author and text, lines between the posts, 3:2 images,
-// meta lines in the muted colour. Taken over from typo3_site_package's blog.scss with the Unified UI's
+// meta lines in the muted colour. Taken over from typo3_site_package's blog.scss with the
 // muted text, line and radius and the fluid type sizes.
 .postlist__postcategory,
 .postlist__posttag,
@@ -481,7 +481,7 @@
 
 // The header of a blog post: category, title and date on top, from lg the featured image (38rem) left of
 // the teaser, the author at the foot of the image; without an image teaser and author stay under the
-// title. As live; the image takes the Unified UI's large radius.
+// title. As live; the image takes the large radius.
 .postheader {
     --postheader-gap: clamp(.75rem, calc(.75rem + .625vw), 1.5625rem);
 
@@ -618,7 +618,7 @@
 
 // Author overview filter: search field and letter buttons in one row from md, sticky under the top while
 // scrolling, with a panel shadow once stuck (the site package's script sets .is-stuck). Taken over from
-// typo3_site_package's blog.scss with the Unified UI's panel look.
+// typo3_site_package's blog.scss with the panel look.
 .blog-author-filter__controls {
     position: sticky;
     top: 0;

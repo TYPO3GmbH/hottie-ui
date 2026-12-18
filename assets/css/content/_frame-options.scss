@@ -14,7 +14,7 @@
 }
 
 // shadow: the cards of a Columns element and the images of a textmedia lift off the page, with the
-// Unified UI's small shadow (typo3_site_package's shadow box had the same value).
+// components' small shadow (typo3_site_package's shadow box had the same value).
 .frame-option-shadow {
     &.frame-type-hottie_columns .card {
         box-shadow: $box-shadow-sm;
@@ -24,7 +24,7 @@
     }
 }
 
-// add_orange_line: a short orange bar under the header, as on Hottie. The Unified UI has none.
+// add_orange_line: a short orange bar under the header, as on Hottie. The components have none.
 .frame-option-add_orange_line .element-header::after {
     content: "";
     display: block;

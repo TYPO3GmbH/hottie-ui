@@ -1,5 +1,5 @@
 // The RTE link styles Hottie offers: an icon after the link in its text color, as on Hottie
-// (bootstrap_package's .link-* box with typo3_site_package's masks). The Unified UI has none.
+// (bootstrap_package's .link-* box with typo3_site_package's masks). The components have none.
 $site-link-icons: (
     'arrow': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 9h7.3v2c0 .4.5.6.8.4l3.7-3c.2-.2.2-.6 0-.8l-3.7-3c-.3-.2-.8 0-.8.4v2H2v2z'/></svg>",
     'chevron': "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M9.586 8L6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z'/></svg>",
@@ -19,7 +19,7 @@ $site-link-icons: (
     }
 }
 
-// The Unified UI underlines text links only in paragraphs (modules/_text.scss). RTE tables carry
+// The components underline text links only in paragraphs (modules/_text.scss). RTE tables carry
 // links too, so in .editorial a cell link gets the same underline; a .datatable keeps its own.
 .editorial :is(td, th) a:not(.btn, .datatable a) {
     text-decoration-line: underline;
@@ -34,7 +34,7 @@ $site-link-icons: (
     }
 }
 
-// The Unified UI leaves out lists with a class and headings, so the RTE list styles and RTE
+// The components leave out lists with a class and headings, so the RTE list styles and RTE
 // headings get the underline of a text link too, in the frame's link colors. An RTE heading has no
 // class or only its alignment; headings of components (cards, element headers) carry their own.
 .editorial :is(ul.list-normal, ul.list-check, ul.list-info, ul.list-link, ul.list-times, ul.list-chevron, ul.list-warning, ul.list-ban):not(.menu-subpages) > li > a:not(.btn),

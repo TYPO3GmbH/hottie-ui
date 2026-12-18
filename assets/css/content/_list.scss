@@ -1,5 +1,5 @@
-// The RTE list styles Hottie offers that the Unified UI's _list.scss lacks: chevron, warning
-// and ban. Same box as the Unified UI's ul.list-check (its selector list cannot be extended from
+// The RTE list styles Hottie offers that modules/_list.scss lacks: chevron, warning
+// and ban. Same box as ul.list-check (its selector list cannot be extended from
 // here), with Hottie's icons drawn as masks, so the chevron follows the frame's link color.
 $site-list-icons: (
     'chevron': (
@@ -51,7 +51,7 @@ ul.menu-subpages {
     }
 }
 
-// Uploads as the Unified UI list group: the icon takes the link color, size and description
+// Uploads as a list group: the icon takes the link color, size and description
 // stand below the file name.
 .filelink-list {
     margin-bottom: 0;

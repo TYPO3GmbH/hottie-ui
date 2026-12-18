@@ -8,7 +8,7 @@ export default {
         docs: {
             description: {
                 component:
-                    'The color tokens of the Unified UI, read from `app.css` as it is built. Use a token where a class does not fit; set `--active` at `:root` to change every highlight. Source: `assets/css/modules/_color.scss`.',
+                    'The color tokens of hottie-ui, read from `app.css` as it is built. Use a token where a class does not fit; set `--active` at `:root` to change every highlight. Source: `assets/css/modules/_color.scss`.',
             },
             source: { code: null },
         },

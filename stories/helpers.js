@@ -1,5 +1,5 @@
 // Shared by the stories: assets by their name in dist/, icons as the consumers render them, and the
-// tokens of the Unified UI as app.css declares them at :root.
+// tokens of hottie-ui as app.css declares them at :root.
 let manifest;
 
 export async function loadManifest() {

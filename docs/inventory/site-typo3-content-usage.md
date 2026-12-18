@@ -9,7 +9,7 @@ content elements the `hottie_theme` extension carries (`docs/guides/distribution
 `textpic` and `image`. The other 226 carry leftovers of the news migration, mostly `html`, `div`,
 `header` and `menu_section`.
 
-**Unified UI** says which of its components renders the element, so the theme only writes markup;
+**hottie-ui** says which of its components renders the element, so the theme only writes markup;
 **gap** marks what it does not style yet, which goes to hottie-ui's `site/`.
 
 **Levels.** _Core_: offered to editors. _Locked_: still rendered, but missing from the editor groups'
@@ -17,7 +17,7 @@ explicitly allowed field values and from the new content element wizard, so only
 and nobody adds one. _Migrate_: turned into a core element by an upgrade wizard. _Plugin_: belongs to a
 feature extension that stays. _Remove_: dead. The last column is a proposal until decided.
 
-| Content element                    | Blog | Other | Pages | Last edit | Proposal                                               | Unified UI                          |
+| Content element                    | Blog | Other | Pages | Last edit | Proposal                                               | hottie-ui                           |
 | ---------------------------------- | ---: | ----: | ----: | --------- | ------------------------------------------------------ | ----------------------------------- |
 | `text`                             | 8270 |  2142 |  3812 | 2026-12   | core: one "Text & media" element                       | frame + text                        |
 | `textmedia`                        | 1019 |    19 |   355 | 2026-12   | core: "Text & media"                                   | **gap**: image grid (site/)         |
@@ -45,7 +45,7 @@ feature extension that stays. _Remove_: dead. The last column is a proposal unti
 | `casestudies_listbyfilters`        |    2 |    28 |    30 | 2026-11   | plugin (case studies)                                  | feature extension template          |
 | `shortcut`                         |   21 |     9 |    27 | 2026-11   | locked                                                 | renders its target                  |
 | `quote`                            |    9 |    15 |    19 | 2026-11   | core: blockquote like live, site/ (decided 2026-12-09) | **gap**: blockquote (site/)         |
-| `uploads`                          |    1 |    22 |    23 | 2026-11   | core: Unified UI `.list-group` (decided 2026-12-09)    | `.link-list`, file meta a small gap |
+| `uploads`                          |    1 |    22 |    23 | 2026-11   | core: hottie-ui `.list-group` (decided 2026-12-09)     | `.link-list`, file meta a small gap |
 | `form_formframework`               |    0 |    22 |    22 | 2026-11   | core: form                                             | `.form`, `.form-layout`             |
 | `container_2_columns_66_33`        |    4 |    17 |    18 | 2026-11   | migrate to one "Columns" element (decided 2026-12-03)  | Bootstrap grid                      |
 | `container_2_columns_33_66`        |    4 |    16 |    11 | 2026-12   | migrate to one "Columns" element (decided 2026-12-03)  | Bootstrap grid                      |
@@ -104,13 +104,13 @@ left over in the database, on live as well.
 | 2026-12-03                     | `buttons` (`.btn`), `icon_group` (`.icongroup`) and `div` (`hr`) stay core elements.                                                                                                                                                       |
 | 2026-12-03                     | The eight `container_*` types become one b13/container element with a layout field; a custom grid template shows only the layout's columns.                                                                                                |
 | 2026-12-03                     | Columns keeps typo3_site_package's fields: vertical alignment, and content width for the one-column layout. No new fields.                                                                                                                 |
-| 2026-12-03                     | An element with a background inside Columns renders as a Unified UI card (`card-background-<color>`, `gradient`: `card-gradient`); cards always have their shadow.                                                                         |
-| 2026-12-03                     | Background colors take the Unified UI names: `*-light` to `*-soft`, `coal` to `darker`, `tertiary` to `secondary`.                                                                                                                         |
+| 2026-12-03                     | An element with a background inside Columns renders as a hottie-ui card (`card-background-<color>`, `gradient`: `card-gradient`); cards always have their shadow.                                                                          |
+| 2026-12-03                     | Background colors take hottie-ui names: `*-light` to `*-soft`, `coal` to `darker`, `tertiary` to `secondary`.                                                                                                                              |
 | 2026-12-04                     | `html` stays locked core, raw in a frame. Embeds (tweets, podcast players, iframes) already match live; no `site/` styles and no migration.                                                                                                |
-| 2026-12-04                     | `content_pageheader` stays core and renders as the Unified UI's `.page-intro` (title, `.page-intro-subtitle` in `h1-light`, summary as `.lead`) instead of `.page-header`, the navbar's class there.                                       |
-| 2026-12-04                     | `card_group` renders in the Unified UI's `.card-grid` like the card menus. Card links take button classes: `orange` to `primary`, `white` to `default`, `chevron` to `link` (wizard `hottieTheme_cardLinkClassMigration`).                 |
+| 2026-12-04                     | `content_pageheader` stays core and renders as hottie-ui's `.page-intro` (title, `.page-intro-subtitle` in `h1-light`, summary as `.lead`) instead of `.page-header`, the navbar's class there.                                            |
+| 2026-12-04                     | `card_group` renders in hottie-ui's `.card-grid` like the card menus. Card links take button classes: `orange` to `primary`, `white` to `default`, `chevron` to `link` (wizard `hottieTheme_cardLinkClassMigration`).                      |
 | 2026-12-04                     | `header` stays core. A third of them head a Columns element, so merging into the next text element does not fit. Fluid type already matches live; no `site/` styles and no migration.                                                      |
-| 2026-12-04                     | `media` (YouTube only) stays core. The video sits in the Unified UI's `.ratio-16x9`; the consent notice is centred at its own height like live (`site/css/_consent.scss`, also for Google Maps).                                           |
+| 2026-12-04                     | `media` (YouTube only) stays core. The video sits in hottie-ui's `.ratio-16x9`; the consent notice is centred at its own height like live (`site/css/_consent.scss`, also for Google Maps).                                                |
 | 2026-12-07                     | `responsive_image` stays core with its own `<picture>` template. Live and the migration pick the same variant at 1440, 768 and 500px; only the content width at 1440 differs (bundle question). Nothing built.                             |
 
 ## Emptied image texts

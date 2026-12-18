@@ -1,5 +1,5 @@
 // A main menu item of Hottie may carry a teaser (image and text) beside its dropdown
-// items; the Unified UI's dropdown has none. The menu keeps the Unified UI's items and only
+// items; the module's dropdown has none. The menu keeps its items and only
 // widens by the teaser's column.
 .dropdown-menu-teaser {
     @include media-breakpoint-up(lg) {
@@ -44,19 +44,19 @@
 }
 
 // Main menu variants (site/js/navbar.js): .navbar-dropdown-click and .navbar-flyout open an item's menu
-// with the arrow beside it, as on Hottie; the Unified UI's own dropdowns open on hover.
+// with the arrow beside it, as on Hottie; the module's own dropdowns open on hover.
 .navbar-mainnavigation .nav-item.dropdown:has(> .nav-dropdown-toggle) {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    // Collapsed, the item takes the line, the arrow replaces the Unified UI's chevron, the menu goes below.
+    // Collapsed, the item takes the line, the arrow replaces the chevron, the menu goes below.
     @include media-breakpoint-down(lg) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         > .nav-link::after {
             display: none;
         }
-        // The Unified UI draws the line on the link; it runs on under the arrow.
+        // The module draws the line on the link; it runs on under the arrow.
         > .nav-dropdown-toggle {
             align-self: stretch;
             margin-left: 0;
@@ -68,7 +68,7 @@
         }
     }
 }
-// Collapsed, the Unified UI stacks the call-to-action buttons without space. They stand side by side
+// Collapsed, the module stacks the call-to-action buttons without space. They stand side by side
 // as close as the actions of a hero, --space-3, apart from the list above.
 .navbar-mainnavigation .navbar-nav:has(> .nav-item > .btn) {
     @include media-breakpoint-down(lg) {

@@ -1,7 +1,7 @@
 // .editorial: the look of editorial content, as on Hottie, for any page that wants it. Set on the
 // content area, it makes type and spacing grow with the viewport (typo3_site_package's responsive
 // sizing), the gaps of Columns grow per breakpoint and the cards frames make get room that grows
-// (both in _columns.scss). App pages without it keep the Unified UI's fixed sizes.
+// (both in _columns.scss). App pages without it keep the fixed sizes.
 
 // The subheader styles editors pick (subheader_class): a heading's size in the light weight, on every
 // page. Inside .editorial they take the fluid sizes below.

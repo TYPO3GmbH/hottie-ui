@@ -1,4 +1,4 @@
-// Hottie nests frames: an element inside Columns renders its own frame. The Unified UI's frames
+// Hottie nests frames: an element inside Columns renders its own frame. The components' frames
 // never nest, so the inner one takes the outer one's width instead of a second container and gutter.
 // It paints no background either: --frame-background is inherited from the outer frame and would
 // cover its background image. An inner element with a colour of its own is a card (hottie_theme).
@@ -12,7 +12,7 @@
         padding-right: 0;
     }
 }
-// The Unified UI's embedded layout reaches every frame below it (descendant selectors), so an element
+// The embedded layout reaches every frame below it (descendant selectors), so an element
 // inside an embedded frame's Columns got a second container gutter and box padding on each level. An
 // inner frame that is embedded itself gets no box either: with a colour it is a card (hottie_theme).
 .frame .frame > .frame-group-container {
@@ -39,8 +39,8 @@
 .frame .frame + .frame {
     margin-top: var(--#{$prefix}gutter-y, #{$grid-gutter-width});
 }
-// Hottie calls the transparent background 'none', the Unified UI 'default'. Two such frames in a row
-// collapse into one padding, as the Unified UI does for each of its own backgrounds. An embedded one too:
+// Hottie calls the transparent background 'none', the components 'default'. Two such frames in a row
+// collapse into one padding, as the components do for each of its own backgrounds. An embedded one too:
 // transparent, it shows no box of its own, and live collapses it the same way.
 .frame-size-default.frame-background-none.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage) +
 .frame-size-default.frame-background-none.frame-space-before-none:not(.frame-ruler-before):not(.frame-has-backgroundimage) {
@@ -52,7 +52,7 @@
 }
 // Content pages give their elements Hottie's room: the frame spacing steps up with the viewport from
 // 20px to 90px (typo3_site_package's $frame-inner-spacing-scaling). Two of its steps lie between the
-// Unified UI's breakpoints, so the widths are written out.
+// components' breakpoints, so the widths are written out.
 $frame-spacing-content: (
     0: 1.25rem,
     576px: 1.5625rem,
