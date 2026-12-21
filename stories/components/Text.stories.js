@@ -39,6 +39,14 @@ export const Links = {
 `),
 };
 
+export const Abbreviations = {
+    name: "Abbreviations",
+    parameters: {"docs": {"description": {"story": "`abbr` with a `title` has a fine dotted line in the color of the text. It breaks at letters such as g and p."}, "source": {"code": "<p>Set it in <abbr title=\"Page TypoScript configuration\">page TSconfig</abbr>, the page is rendered as <abbr title=\"HyperText Markup Language\">HTML</abbr>.</p>", "language": "html"}}},
+    render: () => fragment(`
+<p>Set it in <abbr title="Page TypoScript configuration">page TSconfig</abbr>, the page is rendered as <abbr title="HyperText Markup Language">HTML</abbr>.</p>
+`),
+};
+
 export const Utilities = {
     name: "Text helpers",
     parameters: {"docs": {"description": {"story": "`.text-muted`, `.text-underline` and `.text-inherit`. `.text-pre-wrap` keeps the line breaks and spaces of a text and wraps its long lines, for example a comment from a plain text field; Bootstrap has `.text-wrap`, `.text-nowrap` and `.text-break`."}, "source": {"code": "<p>\n    Read the <a href=\"#\">upgrade guide</a> before you update to 14.0.\n    <span class=\"text-muted\">Muted text for secondary information.</span>\n    <span class=\"text-underline\">Underlined text.</span>\n</p>\n<p><a href=\"#\" class=\"text-inherit\">A link that keeps the color of its surroundings.</a></p>\n<p class=\"text-pre-wrap\">Done:\n- the list view\n- the inline editing\n\nPatch set 4 is rebased onto main.</p>", "language": "html"}}, "hottie": {"twig": "<p>\n    Read the <a href=\"#\">upgrade guide</a> before you update to 14.0.\n    <span class=\"text-muted\">Muted text for secondary information.</span>\n    <span class=\"text-underline\">Underlined text.</span>\n</p>\n<p><a href=\"#\" class=\"text-inherit\">A link that keeps the color of its surroundings.</a></p>\n<p class=\"text-pre-wrap\">{{ comment }}</p>", "data": "{\n    \"headlines\": {\n        \"1\": \"TYPO3 14.0 release notes\",\n        \"2\": \"What is new for integrators\",\n        \"3\": \"Backend improvements\",\n        \"4\": \"Changes to the DataHandler\",\n        \"5\": \"Migration of existing code\",\n        \"6\": \"Further reading\"\n    },\n    \"comment\": \"Done:\\n- the list view\\n- the inline editing\\n\\nPatch set 4 is rebased onto main.\"\n}"}},

@@ -55,6 +55,14 @@ figcaption {
 .text-underline {
     text-decoration: underline;
 }
+// Bootstrap turns the gaps off because its line touches the capitals. Lower down
+// it breaks only at letters such as g and p.
+abbr[title] {
+    text-decoration-color: color-mix(in srgb, currentcolor 75%, transparent);
+    text-decoration-thickness: 1px;
+    text-decoration-skip-ink: auto;
+    text-underline-offset: .2em;
+}
 // Keeps the line breaks and spaces of a text and wraps its long lines,
 // for example a comment written in a plain text field. Beside the
 // .text-wrap, .text-nowrap and .text-break of Bootstrap.
