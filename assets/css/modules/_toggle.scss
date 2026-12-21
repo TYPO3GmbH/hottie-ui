@@ -39,6 +39,7 @@
     }
     &.is-active,
     &[aria-pressed="true"],
+    &[aria-selected="true"],
     &[aria-current] {
         background: var(--surface);
         box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
@@ -83,5 +84,19 @@
         &[aria-current] {
             color: var(--text);
         }
+    }
+}
+
+// As the tabs inside of other tabs: a list of buttons, and names of any
+// length, so it wraps on a phone
+.toggle-group[role="tablist"] {
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 1.25rem;
+    list-style: none;
+    .toggle-item {
+        text-align: start;
+        white-space: normal;
     }
 }
