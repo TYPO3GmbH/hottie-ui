@@ -13,6 +13,17 @@ code[class*="language-"],
 pre[class*="language-"] {
     font-size: $code-font-size;
 }
+// A key looks like the hint in the search dialog
+kbd {
+    padding: var(--space-0) var(--space-2);
+    border: var(--bs-border-width) solid var(--line);
+    background-color: var(--bs-lighter);
+    color: var(--bs-gray-800);
+    font-family: inherit;
+    kbd {
+        border: 0;
+    }
+}
 pre {
     border-radius: var(--radius-sm);
 }

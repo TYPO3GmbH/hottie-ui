@@ -13,3 +13,11 @@ export const Default = {
 <p>The path <code class="code-inline">typo3conf/ext</code> holds local extensions. Use <span class="code-inline"><code>GeneralUtility</code><button type="button" class="code-inline-info" aria-label="About GeneralUtility"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-question-circle"></use></svg></span></span></button></span> to create an instance, or let <code class="code-inline">\\TYPO3\\CMS\\Core\\DependencyInjection\\ContainerBuilder</code> inject it.</p>
 `),
 };
+
+export const Keys = {
+    name: "Keys",
+    parameters: {"docs": {"description": {"story": "`kbd` shows a key or a shortcut, one element for each key."}, "source": {"code": "<p>Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>, open the search with <kbd>⌘K</kbd>.</p>"}}},
+    render: () => fragment(`
+<p>Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>, open the search with <kbd>⌘K</kbd>.</p>
+`),
+};

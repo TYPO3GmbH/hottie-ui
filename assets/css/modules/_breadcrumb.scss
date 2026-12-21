@@ -9,6 +9,8 @@
     --bs-breadcrumb-margin-bottom: 0;
     --bs-breadcrumb-divider: "\203A";
     font-size: var(--text-sm);
+    // Links that wrap below each other stay 24px high, the smallest target of WCAG 2.2
+    line-height: 1.5rem;
     @include media-breakpoint-up(md) {
         font-size: var(--text-base);
     }
