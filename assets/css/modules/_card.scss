@@ -103,6 +103,21 @@ $card-link-hover-color: $link-hover-color !default;
         background-color: transparent;
     }
 }
+// A title that is a link: the arrow shows it without the mouse. The word joiner
+// and the padding are text to the browser, so the arrow never wraps on its own.
+.card-title-link {
+    color: var(--frame-link-color);
+    text-decoration: none;
+    &:hover {
+        color: var(--frame-link-hover-color);
+    }
+    &::after {
+        content: '\2060';
+        padding-left: 1em;
+        background-color: currentcolor;
+        mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m6 3 5 5-5 5'/></svg>") right center / .75em .75em no-repeat;
+    }
+}
 .card-footer-link {
     @include dashed-link();
 }

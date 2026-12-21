@@ -1080,3 +1080,27 @@ export const ContentGrid = {
 </div>
 `,
 };
+
+export const LinkedTitle = {
+    name: 'Linked title',
+    parameters: { docs: { description: { story: '`.card-title-link` on the link in a title or in the `.card-header` shows an arrow after its last word. Without a footer the card is a `.card-linked` and the link its `.card-link`, so the whole card leads there.' } } },
+    render: () => fragment(`
+<div class="card-grid" data-grid-columns="2">
+    <div class="card card-linked">
+        <div class="card-body">
+            <h3 class="card-title"><a href="#" class="card-link card-title-link">Extension compatibility for TYPO3 14.0</a></h3>
+            <p class="card-text">Extension authors can now check their code against the 14.0 sprint release.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><a href="#" class="card-title-link">Upgrade guide</a></div>
+        <div class="card-body">
+            <p class="card-text">The guide lists every breaking change that affects extensions, together with the matching Rector rule.</p>
+        </div>
+        <div class="card-footer">
+            <a href="#" class="btn btn-light">Read more</a>
+        </div>
+    </div>
+</div>
+`),
+};
