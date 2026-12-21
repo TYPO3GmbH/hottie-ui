@@ -21,3 +21,12 @@ export const Keys = {
 <p>Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>, open the search with <kbd>⌘K</kbd>.</p>
 `),
 };
+
+export const InterfaceLabels = {
+    name: "Interface labels",
+    parameters: {"docs": {"description": {"story": "`.guilabel` marks the name of a button, a field or a menu, as it is written in the interface. In a heading the box is left out."}, "source": {"code": "<h3>The module <span class=\"guilabel\">Content &gt; Records</span></h3>\n<p>Open <span class=\"guilabel\">Content &gt; Records</span>, set <code class=\"code-inline\">hidden</code> to 1 and click <span class=\"guilabel\">Save</span> or press <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>", "language": "html"}}},
+    render: () => fragment(`
+<h3>The module <span class="guilabel">Content &gt; Records</span></h3>
+<p>Open <span class="guilabel">Content &gt; Records</span>, set <code class="code-inline">hidden</code> to 1 and click <span class="guilabel">Save</span> or press <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+`),
+};

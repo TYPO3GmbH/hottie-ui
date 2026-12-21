@@ -1,0 +1,25 @@
+//
+// Label of an interface
+//
+// The name of a button, a field or a menu in a line of text:
+//
+//   <span class="guilabel">Content &gt; Records</span>
+//
+.guilabel {
+    padding: .1em .4em;
+    border-radius: var(--radius-sm);
+    background: var(--tone-info);
+    color: var(--tone-info-text);
+    font-size: .875em;
+    font-weight: var(--weight-medium);
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+    // In a headline it is the headline, not a box in it
+    :is(h1, h2, h3, h4, h5, h6) & {
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+    }
+}
