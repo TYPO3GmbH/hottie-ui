@@ -1,13 +1,16 @@
-// The quote element as Hottie shows it: a bar on the left, the quote one step larger and the
-// source small below it after a dash. modules/_text.scss styles blockquote only as text.
-.frame-type-quote blockquote {
-    margin: 0;
-    padding: var(--space-5) var(--space-6);
-    border-left: 4px solid var(--bs-border-color-translucent);
-    font-size: $blockquote-font-size;
+// A quote in a text: a bar on the left in half of the text color, so it shows on every ground.
+blockquote {
+    padding: var(--space-1) var(--space-6);
+    border-left: 4px solid color-mix(in srgb, currentcolor 50%, transparent);
     > :last-child {
         margin-bottom: 0;
     }
+}
+// The quote element as Hottie shows it: one step larger, the source small below it after a dash.
+.frame-type-quote blockquote {
+    margin: 0;
+    padding: var(--space-5) var(--space-6);
+    font-size: $blockquote-font-size;
     footer {
         margin-top: calc(var(--space-2) * -1);
         font-size: var(--text-base);

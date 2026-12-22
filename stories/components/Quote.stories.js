@@ -5,7 +5,7 @@ export default {
     parameters: {
         docs: {
             description: {
-                component: 'The content element quote, on white and in a dark card, and a code block of the syntax highlighter. The demos sit in `.editorial` as the content of Hottie does.',
+                component: 'The content element quote, on white and in a dark card, a quote within a text, and a code block of the syntax highlighter. The demos sit in `.editorial` as the content of Hottie does.',
             },
         },
     },
@@ -44,6 +44,23 @@ export const QuoteCard = {
     </div>
 </div>
 `,
+};
+
+export const QuoteInText = {
+    name: 'Quote in a text',
+    parameters: { docs: { description: { story: 'A plain `blockquote`, as the editor or a manual writes it: the size of the text around it. The border takes half of the text color, so it shows on every background.' } } },
+    render: () => ['white', 'darker', 'blue'].map((color) => `
+<div class="card card-background-${color}">
+    <div class="card-body">
+        <p>REMKO’s marketing department emphasized the impact of the PIM integration and the TYPO3 upgrade:</p>
+        <blockquote>
+            <p>“With the simultaneous upgrade to TYPO3 v11, we are reaching another key milestone in optimizing our digital infrastructure.”</p>
+            <p>– Kim-Janine Wall, Advertising/Marketing at REMKO</p>
+        </blockquote>
+        <p>The case study on typo3.com has the details.</p>
+    </div>
+</div>
+`).join(''),
 };
 
 export const Syntax = {
