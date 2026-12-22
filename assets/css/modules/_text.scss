@@ -151,3 +151,22 @@ $text-link-li: ":is(ul, ol):not([class]) > li > a#{$text-link-not}";
         text-decoration-color: var(--bs-white);
     }
 }
+// Every plain link of a content area, also in tables, definition lists and
+// headings, where the apps keep theirs quiet. A link with a class is a
+// component of its own.
+.text-links :is(a:not([class]), a.reference-name),
+.text-links .fact-list dd a:not([class]) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--frame-link-decoration-color);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    font-weight: var(--weight-medium);
+    transition: all .1s ease-in;
+    &:hover,
+    &:focus {
+        text-decoration-color: currentColor;
+    }
+}
+.text-links :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
+    font-weight: inherit;
+}

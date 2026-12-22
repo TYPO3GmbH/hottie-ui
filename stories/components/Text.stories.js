@@ -39,6 +39,27 @@ export const Links = {
 `),
 };
 
+export const TextLinks = {
+    name: "Links everywhere in a text",
+    parameters: { docs: { description: { story: "`.text-links` on a content area underlines each link without a class, also in tables, definition lists and headings, for example in a manual. Without it these stay plain, as the tables of the apps want it." } } },
+    render: () => `
+<div class="text-links">
+    <h3><a href="#">Mail configuration</a></h3>
+    <table class="table">
+        <thead><tr><th>Property</th><th>Type</th></tr></thead>
+        <tbody>
+            <tr><td><a href="#">cObject</a></td><td><a href="#">Content object</a></td></tr>
+            <tr><td>value</td><td>string / <a href="#">stdWrap</a></td></tr>
+        </tbody>
+    </table>
+    <dl>
+        <dt><a href="#">transport</a></dt>
+        <dd>See the <a href="#">Symfony mailer documentation</a>.</dd>
+    </dl>
+    <p><a class="btn btn-default" href="#">Edit on GitHub</a></p>
+</div>`,
+};
+
 export const Abbreviations = {
     name: "Abbreviations",
     parameters: {"docs": {"description": {"story": "`abbr` with a `title` has a fine dotted line in the color of the text. It breaks at letters such as g and p."}, "source": {"code": "<p>Set it in <abbr title=\"Page TypoScript configuration\">page TSconfig</abbr>, the page is rendered as <abbr title=\"HyperText Markup Language\">HTML</abbr>.</p>", "language": "html"}}},
