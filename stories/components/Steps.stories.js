@@ -2,7 +2,7 @@ import { fragment } from '../helpers.js';
 
 export default {
     title: "Components/Steps",
-    parameters: { docs: { description: { component: "The steps of a wizard and numbered cards for a process." } } },
+    parameters: { docs: { description: { component: "The steps of a wizard, numbered cards for a process and the steps of a guide." } } },
 };
 
 export const Steps = {
@@ -89,4 +89,33 @@ export const CardsIcons = {
 
 
 `),
+};
+
+export const GuideSteps = {
+    name: "Guide steps",
+    parameters: { docs: { description: { story: "`ol.guide-steps` for the steps of a guide, joined by a line. A step takes text, lists, code and images; its first paragraph is the title when more follows. `start` and `value` of the list count." } } },
+    render: () => `
+<ol class="guide-steps">
+    <li>
+        <p>Create an event class</p>
+        <p>It is a plain PHP object with getters for the properties that never change and setters for the others.</p>
+    </li>
+    <li>
+        <p>Dispatch the event</p>
+        <p>Call the event dispatcher where others may step in:</p>
+        <ul>
+            <li>before the data is saved</li>
+            <li>after the data is saved</li>
+        </ul>
+    </li>
+    <li>
+        <p>Describe it in the manual</p>
+        <p>Say what the event is for and what it can change.</p>
+    </li>
+</ol>
+<p>The list goes on after a paragraph:</p>
+<ol class="guide-steps" start="4">
+    <li>Clear the caches.</li>
+    <li>Open the page and check the result.</li>
+</ol>`,
 };

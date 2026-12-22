@@ -93,3 +93,62 @@
         }
     }
 }
+
+//
+// Guide steps
+//
+// `ol.guide-steps`: the steps of a guide below each other, joined by a line,
+// each with as much text, code and images as it needs. The first paragraph is
+// the title of the step when more follows. The numbers are those of the
+// list, so `start` and `value` count.
+//
+.guide-steps {
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+    > li {
+        position: relative;
+        min-height: 1.75rem;
+        padding: 0 0 var(--space-5) 2.75rem;
+        &:last-child {
+            padding-bottom: 0;
+        }
+        &:before {
+            content: counter(list-item);
+            position: absolute;
+            top: -.125rem;
+            left: 0;
+            display: grid;
+            place-items: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            border: var(--bs-border-width) solid #d1d5db;
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-semibold);
+            line-height: var(--leading-solid);
+        }
+        &:not(:last-child):after {
+            content: "";
+            position: absolute;
+            top: 2rem;
+            bottom: .375rem;
+            left: calc(.875rem - 1px);
+            width: 2px;
+            background: var(--surface-3);
+        }
+        > p:first-child:not(:last-child) {
+            margin-bottom: var(--space-1);
+            font-weight: var(--weight-semibold);
+        }
+        // An image or code needs more room below the title than text
+        > p:first-child:has(+ :not(p)) {
+            margin-bottom: var(--space-2);
+        }
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+}
