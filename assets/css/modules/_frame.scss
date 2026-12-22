@@ -236,6 +236,7 @@ $frame-background-button-properties: (
 @mixin frame-light-ground($link-color: $link-color, $link-hover-color: $link-hover-color) {
     --frame-color-muted: var(--text-muted);
     --frame-color-strong: var(--text);
+    --frame-caption-color: var(--text-muted);
     --frame-link-color: #{$link-color};
     --frame-link-hover-color: #{$link-hover-color};
     --frame-link-decoration-color: #{$primary};
@@ -287,6 +288,8 @@ $frame-background-tokens: (
         }
         --frame-color-muted: #{$muted};
         --frame-color-strong: var(--frame-color);
+        // A caption is small: gray only below dark text, else the color of the text
+        --frame-caption-color: #{if(lightness($text) > 50%, var(--frame-color), var(--text-muted))};
         --frame-border-color: #{frame-background-border-color($settings)};
         --frame-background-gradient-amount: #{map-get($settings, 'gradient-amount') or $frame-background-gradient-amount};
         // The focus: its default blue where that shows on the
@@ -319,6 +322,7 @@ $frame-background-tokens: (
     --frame-color: #{$frame-color};
     --frame-color-muted: var(--text-muted);
     --frame-color-strong: var(--text);
+    --frame-caption-color: var(--text-muted);
     --frame-link-color: var(--link);
     --frame-link-hover-color: var(--link-hover);
     --frame-link-decoration-color: #{$primary};
@@ -553,6 +557,7 @@ $frame-background-tokens: (
 // for each of them.
 .frame.frame-has-backgroundimage {
     --frame-color-muted: var(--frame-color);
+    --frame-caption-color: var(--frame-color);
 }
 %frame-collapsible {
     --frame-outer-spacing-before: calc(-1 * var(--frame-spacing));

@@ -74,6 +74,7 @@ $columns-content-width-inner: '.frame-type-hottie_columns[style*="--frame-conten
         // frame module, which would emit all of its CSS a second time here.
         --frame-color: var(--color-darker-text);
         --frame-color-muted: #{rgba($white, .78)};
+        --frame-caption-color: var(--frame-color);
         --frame-link-color: var(--color-darker-link);
         --frame-link-hover-color: var(--color-darker-link);
         --focus-color: var(--frame-color);

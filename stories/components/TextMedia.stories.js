@@ -213,3 +213,18 @@ export const VideoConsent = {
         </div>
 `,
 };
+
+export const Caption = {
+    name: "Caption",
+    parameters: { docs: { description: { story: "A `figcaption` below the image: gray on a light background, on a dark or colored one in the color of the text." } } },
+    render: () => ['white', 'darker', 'blue'].map((color) => `
+<div class="card card-background-${color}">
+    <div class="card-body">
+        <figure class="textmedia-figure">
+            <img src="${asset('images/placeholder.png')}" width="250" height="250" loading="lazy" alt="">
+            <figcaption>Visual recap of the session by Anja von Klitzing from Dialogstifter.</figcaption>
+        </figure>
+    </div>
+</div>
+`).join(''),
+};

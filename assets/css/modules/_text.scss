@@ -40,6 +40,12 @@ blockquote,
 figcaption {
     text-wrap: pretty;
 }
+// The line below an image. The head of a code block is a figcaption too.
+figcaption:where(:not(.code-block-head)) {
+    margin-top: var(--space-2);
+    color: var(--frame-caption-color);
+    font-size: var(--text-sm);
+}
 // An icon in a line of text sits on the baseline by default, too high for
 // the eye: an eighth of an em lower it stands in the middle of the
 // lowercase letters. In a flex row the alignment of the row decides.

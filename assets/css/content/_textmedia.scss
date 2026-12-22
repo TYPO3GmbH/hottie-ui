@@ -74,10 +74,15 @@
         width: auto;
         max-width: 100%;
     }
-    figcaption {
-        margin-top: var(--space-2);
-        color: var(--text-muted);
-        font-size: var(--text-sm);
+    // The caption starts at the edge of the image and never makes the figure wider than it.
+    &:has(> img, > a > img) {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        figcaption {
+            width: 0;
+            min-width: 100%;
+        }
     }
 }
 
