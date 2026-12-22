@@ -57,6 +57,24 @@
         flex-shrink: 0;
     }
 }
+// A sidebar with a long `.nav-tree`, the pages of a manual: from lg on
+// `.is-sticky` keeps it in view while the page scrolls, and it scrolls on
+// its own. Below lg it can be an `.offcanvas-lg`.
+.page-main-sidebar.is-sticky {
+    @include media-breakpoint-up(lg) {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        max-height: 100vh;
+        // The text of the entries lines up with the page, not their ground
+        margin-left: calc(-1 * var(--space-2-5));
+        padding-block: var(--space-6);
+        overflow-y: auto;
+        // More entries follow: they fade out instead of being cut
+        mask-image: linear-gradient(to bottom, #000 calc(100% - var(--space-6)), transparent);
+        scrollbar-width: thin;
+    }
+}
 .page-footer {
     flex-grow: 0;
     flex-shrink: 0;
