@@ -294,6 +294,284 @@ export const SearchAsField = {
 `),
 };
 
+export const FlyoutGroups = {
+    name: "Flyout with groups",
+    parameters: {"layout": "fullscreen", "docs": {"story": {"inline": false, "iframeHeight": 620}, "description": {"story": "`.flyout-groups` in the `.flyout-menu` of a `.navbar-flyout` holds many short links in groups: each has a `.flyout-group-title` and a `.flyout-group-list` of `.flyout-group-link`. Three columns from xl, two from lg, below that as many as fit. The versions of an entry are `.tag-label`, the current one with `.is-current`. The arrow opens the menu."}, "source": {"code": "<nav class=\"navbar navbar-mainnavigation navbar-flyout navbar-light bg-white navbar-breakpoint-lg\" aria-label=\"Navigation with groups\">\n    <div class=\"container\">\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item dropdown nav-flyout\">\n                <a class=\"nav-link dropdown-toggle\" href=\"#\"><span class=\"nav-item-label\">All documentation</span></a>\n                <button type=\"button\" class=\"nav-dropdown-toggle\" aria-expanded=\"false\" aria-label=\"Show all documentation\">\n                    <svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"m4 6 4 4 4-4\"></path></svg>\n                </button>\n                <div class=\"dropdown-menu flyout-menu\">\n                    <div class=\"container\">\n                        <div class=\"flyout-groups\">\n                            <div>\n                                <p class=\"flyout-group-title\">References</p>\n                                <ul class=\"flyout-group-list\">\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Changelog</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Core API</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Templating</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">ViewHelper reference</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">TCA reference</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">TypoScript</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Exceptions</a>\n                                    </li>\n                                </ul>\n                            </div>\n                            <div>\n                                <p class=\"flyout-group-title\">Guides</p>\n                                <ul class=\"flyout-group-list\">\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Getting started</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Site package</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Administration</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Extension development</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Localization</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Editors</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                </ul>\n                            </div>\n                            <div>\n                                <p class=\"flyout-group-title\">API</p>\n                                <ul class=\"flyout-group-list\">\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Version 15.0-dev</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Version 14.3 LTS</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Version 13.4 LTS</a>\n                                    </li>\n                                </ul>\n                            </div>\n                            <div>\n                                <p class=\"flyout-group-title\">Contribution</p>\n                                <ul class=\"flyout-group-list\">\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Core contribution</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">How to document</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Writing guide</a>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">Project governance</a>\n                                    </li>\n                                </ul>\n                            </div>\n                            <div>\n                                <p class=\"flyout-group-title\">Extensions A–Q</p>\n                                <ul class=\"flyout-group-list\">\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">adminpanel</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">dashboard</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">felogin</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">form</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">impexp</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">linkvalidator</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">lowlevel</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                </ul>\n                            </div>\n                            <div>\n                                <p class=\"flyout-group-title\">Extensions R–Z</p>\n                                <ul class=\"flyout-group-list\">\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">reactions</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">recycler</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">redirects</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">reports</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">scheduler</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">seo</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                    <li>\n                                        <a class=\"flyout-group-link\" href=\"#\">workspaces</a>\n                                        <div class=\"d-flex flex-wrap gap-1\">\n                                            <a class=\"tag-label is-current\" href=\"#\" title=\"Current version\">14.3</a>\n                                            <a class=\"tag-label\" href=\"#\">13.4</a>\n                                            <a class=\"tag-label\" href=\"#\">15.0-dev</a>\n                                        </div>\n                                    </li>\n                                </ul>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </li>\n            <li class=\"nav-item\"><a class=\"nav-link\" href=\"#\"><span class=\"nav-item-label\">Options</span></a></li>\n        </ul>\n    </div>\n</nav>", "language": "html"}}},
+    render: () => fragment(`
+<nav class="navbar navbar-mainnavigation navbar-flyout navbar-light bg-white navbar-breakpoint-lg" aria-label="Navigation with groups">
+    <div class="container">
+        <ul class="navbar-nav">
+            <li class="nav-item dropdown nav-flyout">
+                <a class="nav-link dropdown-toggle" href="#"><span class="nav-item-label">All documentation</span></a>
+                <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Show all documentation">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"></path></svg>
+                </button>
+                <div class="dropdown-menu flyout-menu">
+                    <div class="container">
+                        <div class="flyout-groups">
+                            <div>
+                                <p class="flyout-group-title">References</p>
+                                <ul class="flyout-group-list">
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Changelog</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Core API</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Templating</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">ViewHelper reference</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">TCA reference</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">TypoScript</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Exceptions</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="flyout-group-title">Guides</p>
+                                <ul class="flyout-group-list">
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Getting started</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Site package</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Administration</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Extension development</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Localization</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Editors</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="flyout-group-title">API</p>
+                                <ul class="flyout-group-list">
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Version 15.0-dev</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Version 14.3 LTS</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Version 13.4 LTS</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="flyout-group-title">Contribution</p>
+                                <ul class="flyout-group-list">
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Core contribution</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">How to document</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Writing guide</a>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">Project governance</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="flyout-group-title">Extensions A–Q</p>
+                                <ul class="flyout-group-list">
+                                    <li>
+                                        <a class="flyout-group-link" href="#">adminpanel</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">dashboard</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">felogin</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">form</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">impexp</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">linkvalidator</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">lowlevel</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="flyout-group-title">Extensions R–Z</p>
+                                <ul class="flyout-group-list">
+                                    <li>
+                                        <a class="flyout-group-link" href="#">reactions</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">recycler</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">redirects</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">reports</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">scheduler</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">seo</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a class="flyout-group-link" href="#">workspaces</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="tag-label is-current" href="#" title="Current version">14.3</a>
+                                            <a class="tag-label" href="#">13.4</a>
+                                            <a class="tag-label" href="#">15.0-dev</a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#"><span class="nav-item-label">Options</span></a></li>
+        </ul>
+    </div>
+</nav>
+`),
+};
+
 export const Filler = {
     name: "Try it",
     parameters: {"docs": {"description": {"story": "Add filler items to the main navigation, then resize the window between 992 and 1400&nbsp;pixels. The `navbar-items` parameter only works in the bundle's dev app. Two filler items have a submenu: the second last one has a page of its own, the fourth last has none."}, "source": {"code": "<div class=\"d-flex flex-wrap gap-2\">\n                    <a class=\"btn btn-primary\" href=\"#\" aria-current=\"page\">\n            No filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            4 filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            8 filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            12 filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            30 filler items\n        </a>\n    </div>", "language": "html"}}, "hottie": {}},

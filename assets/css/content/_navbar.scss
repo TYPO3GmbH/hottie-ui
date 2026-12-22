@@ -246,8 +246,68 @@
         border-left: 1px solid var(--bs-border-color);
     }
 }
+// A flyout with many short links in groups, each with a title: three columns beside each other where
+// there is room, for example all manuals with their versions as .tag-label.
+.flyout-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6) var(--space-8);
+    white-space: normal;
+}
+.flyout-group-title {
+    margin: 0;
+    font-weight: $font-weight-bold;
+}
+.flyout-group-list {
+    display: grid;
+    gap: var(--space-1-5);
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    list-style: none;
+    > li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-1) var(--space-2);
+    }
+}
+a.flyout-group-title,
+.flyout-group-link {
+    color: var(--bs-body-color);
+    text-decoration: none;
+    &:hover {
+        text-decoration: underline;
+    }
+}
+.navbar-flyout .flyout-menu:has(.flyout-groups) {
+    @include media-breakpoint-down(lg) {
+        width: 100%;
+        // It lies in the .container of the navbar
+        > .container {
+            max-width: none;
+        }
+    }
+    @include media-breakpoint-up(lg) {
+        // The columns line up with the logo
+        > .container {
+            padding-inline: calc(var(--bs-gutter-x) / 2);
+        }
+        .flyout-groups {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @include media-breakpoint-up(xl) {
+        .flyout-groups {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}
 // navbar-fit.js copies an item's menu into "More": there a flyout is a plain list.
 .navbar-more {
+    .flyout-menu:has(.flyout-groups) .flyout-groups {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);
+    }
     .flyout {
         display: block;
     }

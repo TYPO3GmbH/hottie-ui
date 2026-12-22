@@ -33,6 +33,12 @@
         border-color: $indigo;
         color: $indigo;
     }
+    // The current one of several versions
+    &.is-current {
+        border-color: transparent;
+        background: var(--tone-success);
+        color: var(--tone-success-text);
+    }
     // Filled, to tell it apart from the default, for example a backport branch
     &.is-backport {
         border-color: #d9dce1;
