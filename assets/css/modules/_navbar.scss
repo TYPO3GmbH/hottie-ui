@@ -13,8 +13,14 @@
     }
     // Only the icon of the search, see MenuBuilder::addSearchItem(); the
     // collapsed navigation shows its label
-    .nav-item-search .nav-item-label {
+    .nav-item-search:not(.is-field) .nav-item-label {
         @include visually-hidden();
+    }
+    .nav-item-search.is-field > .nav-link {
+        width: 14rem;
+        @include media-breakpoint-up(xl) {
+            width: 18rem;
+        }
     }
     .navbar-nav {
         margin-left: auto;
@@ -110,6 +116,12 @@
         .avatar {
             height: 1.25rem;
             width: 1.25rem;
+        }
+    }
+    .nav-item-search.is-field > .nav-link {
+        margin-block: var(--space-2);
+        .search-dialog-hint {
+            display: none;
         }
     }
     &.navbar-mainnavigation {
@@ -383,6 +395,34 @@
         width: .625rem;
         height: .625rem;
         box-shadow: 0 0 0 2px var(--surface);
+    }
+}
+
+//
+// Search as a field
+//
+// `.is-field` on the `.nav-item-search` shows its link or button as wide as a
+// field, for a site that people come to for its search. It opens the search
+// dialog like the icon does. A `kbd.search-dialog-hint` in it names the
+// shortcut; left empty, searchdialog.js fills it.
+.nav-item-search.is-field > .nav-link {
+    height: calc(#{$input-btn-font-size} * #{$input-btn-line-height} + 2 * (#{$input-btn-padding-y} + #{$input-btn-border-width}));
+    padding-inline: $input-btn-padding-x;
+    border: $input-btn-border-width solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    cursor: text;
+    &:hover {
+        border-color: var(--text-muted);
+    }
+    .search-dialog-hint {
+        margin-left: auto;
+        &:empty {
+            display: none;
+        }
+        @media (hover: none) {
+            display: none;
+        }
     }
 }
 

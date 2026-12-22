@@ -53,6 +53,10 @@
             if (dialog === shortcutDialog) {
                 toggle.title = toggle.title ? toggle.title + ' (' + shortcut + ')' : shortcut;
                 toggle.setAttribute('aria-keyshortcuts', isMac ? 'Meta+K' : 'Control+K');
+                const hint = toggle.querySelector('.search-dialog-hint:empty');
+                if (hint) {
+                    hint.textContent = shortcut;
+                }
             }
             toggle.setAttribute('aria-haspopup', 'dialog');
             toggle.addEventListener('click', function (event) {

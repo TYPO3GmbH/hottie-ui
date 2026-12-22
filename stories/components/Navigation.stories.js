@@ -266,6 +266,34 @@ export const Search = {
 `),
 };
 
+export const SearchAsField = {
+    name: "Search as a field",
+    parameters: {"docs": {"description": {"story": "`.is-field` on the `.nav-item-search` shows the search as a field instead of an icon, for a site that people come to for its search. It opens the same dialog. The empty `kbd.search-dialog-hint` gets the shortcut of the platform."}, "source": {"code": "<nav class=\"navbar navbar-mainnavigation navbar-breakpoint-lg p-0\" aria-label=\"Navigation with a search field\">\n    <ul class=\"navbar-nav\">\n        <li class=\"nav-item nav-item-search is-field\">\n            <a class=\"nav-link js-search-dialog-toggle\" href=\"#\" aria-controls=\"search-dialog-field\">\n                <span class=\"icon icon-size-auto icon-state-default\"><span class=\"icon-markup\"><svg role=\"img\" class=\"icon-color\"><use xlink:href=\"dist/icons/sprites/actions.9d05ea9e.svg#actions-search\"></use></svg></span></span>\n                <span class=\"nav-item-label\">Search</span>\n                <kbd class=\"search-dialog-hint\" aria-hidden=\"true\"></kbd>\n            </a>\n        </li>\n        <li class=\"nav-item\">\n            <a class=\"nav-link\" href=\"#\"><span class=\"nav-item-label\">Options</span></a>\n        </li>\n    </ul>\n</nav>\n<dialog class=\"search-dialog\" id=\"search-dialog-field\" aria-label=\"Search the documentation\">\n    <form action=\"#\" method=\"get\" class=\"search-dialog-form\" role=\"search\">\n        <span class=\"search-dialog-icon\" aria-hidden=\"true\"><span class=\"icon icon-size-auto icon-state-default\"><span class=\"icon-markup\"><svg role=\"img\" class=\"icon-color\"><use xlink:href=\"dist/icons/sprites/actions.9d05ea9e.svg#actions-search\"></use></svg></span></span></span>\n        <input type=\"search\" name=\"query\" value=\"\" class=\"search-dialog-input\" placeholder=\"Search the documentation\" aria-label=\"Search the documentation\" autocomplete=\"off\">\n        <kbd class=\"search-dialog-hint\" title=\"Closes the search\">Esc</kbd>\n    </form>\n</dialog>", "language": "html"}}},
+    render: () => fragment(`
+<nav class="navbar navbar-mainnavigation navbar-breakpoint-lg p-0" aria-label="Navigation with a search field">
+    <ul class="navbar-nav">
+        <li class="nav-item nav-item-search is-field">
+            <a class="nav-link js-search-dialog-toggle" href="#" aria-controls="search-dialog-field">
+                <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-search"></use></svg></span></span>
+                <span class="nav-item-label">Search</span>
+                <kbd class="search-dialog-hint" aria-hidden="true"></kbd>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#"><span class="nav-item-label">Options</span></a>
+        </li>
+    </ul>
+</nav>
+<dialog class="search-dialog" id="search-dialog-field" aria-label="Search the documentation">
+    <form action="#" method="get" class="search-dialog-form" role="search">
+        <span class="search-dialog-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-search"></use></svg></span></span></span>
+        <input type="search" name="query" value="" class="search-dialog-input" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off">
+        <kbd class="search-dialog-hint" title="Closes the search">Esc</kbd>
+    </form>
+</dialog>
+`),
+};
+
 export const Filler = {
     name: "Try it",
     parameters: {"docs": {"description": {"story": "Add filler items to the main navigation, then resize the window between 992 and 1400&nbsp;pixels. The `navbar-items` parameter only works in the bundle's dev app. Two filler items have a submenu: the second last one has a page of its own, the fourth last has none."}, "source": {"code": "<div class=\"d-flex flex-wrap gap-2\">\n                    <a class=\"btn btn-primary\" href=\"#\" aria-current=\"page\">\n            No filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            4 filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            8 filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            12 filler items\n        </a>\n                    <a class=\"btn btn-outline-primary\" href=\"#\">\n            30 filler items\n        </a>\n    </div>", "language": "html"}}, "hottie": {}},
