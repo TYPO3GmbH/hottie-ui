@@ -6,6 +6,10 @@
 //   <code class="code-inline">stdWrap</code>
 //   <span class="code-inline"><code>GeneralUtility</code><button type="button" class="code-inline-info" aria-label="About GeneralUtility">...</button></span>
 //
+// As a link the whole name opens the explanation, the icon only shows it:
+//
+//   <a class="code-inline" href="#"><code>ext_localconf.php</code><span class="code-inline-info" aria-hidden="true">...</span></a>
+//
 .code-inline {
     padding: .1em .35em;
     border-radius: var(--radius-sm);
@@ -19,6 +23,11 @@
         color: inherit;
         font-size: inherit;
     }
+    // The name keeps the room for the icon and the padding after it, so the icon
+    // never stands alone on the next line
+    > code:has(+ .code-inline-info) {
+        padding-right: 1.8em;
+    }
     // In a headline it is the headline, not a chip in it
     :is(h1, h2, h3, h4, h5, h6) & {
         padding: 0;
@@ -27,8 +36,11 @@
     }
 }
 .code-inline-info {
-    margin-left: .25em;
-    padding: 0 .1em;
+    display: inline-block;
+    width: 1.2em;
+    margin-left: -1.55em;
+    padding: 0;
+    text-align: center;
     border: 0;
     border-radius: var(--radius-sm);
     background: none;
@@ -36,6 +48,18 @@
     line-height: 1;
     &:hover {
         color: var(--active);
+    }
+    &:focus-visible {
+        @include focus-ring(0);
+    }
+}
+a.code-inline {
+    text-decoration: none;
+    &:hover {
+        color: var(--text);
+        .code-inline-info {
+            color: var(--active);
+        }
     }
     &:focus-visible {
         @include focus-ring(0);

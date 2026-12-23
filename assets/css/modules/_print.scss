@@ -71,6 +71,9 @@
     .frame-group-container {
         max-width: none;
     }
+    .code-inline > code {
+        padding-right: 0 !important;
+    }
 
     //
     // Colors that say something, which a browser leaves out to save ink
