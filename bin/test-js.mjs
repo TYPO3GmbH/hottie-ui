@@ -87,6 +87,7 @@ const checks = {
         await page.locator('[data-copy-code]').first().click();
         await wait(page, 300);
         if (!(await page.evaluate(() => window.copied))) return 'nothing was copied';
+        if ((await page.locator('[data-copy-status]').textContent()) !== 'Copied') return 'screen readers do not hear that it was copied';
     },
     'components-code-block--folded': async (page) => {
         const lines = page.locator('.code-fold');
