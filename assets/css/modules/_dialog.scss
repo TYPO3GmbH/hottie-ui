@@ -76,6 +76,17 @@
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
 }
+// Where to search: a `.chip` for each place, the current one `.is-active`
+.search-dialog-scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1-5);
+    padding: var(--space-3) var(--space-5);
+    border-top: var(--bs-border-width) solid var(--line);
+    .chip {
+        @include chip-sm();
+    }
+}
 // What a search dialog suggests while the user types, between the field and
 // the help: `ul.search-dialog-results` of `li.search-field-option`, for
 // example with a preview, or `p.search-dialog-message` when nothing matches
@@ -101,6 +112,16 @@
     background: var(--bs-lighter);
     color: var(--text-muted);
     font-size: var(--text-sm);
+}
+// The keys that work in the dialog, `kbd.search-dialog-hint` with what each
+// does, in the help. Without a keyboard they help nobody.
+.search-dialog-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    @media (hover: none) and (pointer: coarse) {
+        display: none;
+    }
 }
 
 //

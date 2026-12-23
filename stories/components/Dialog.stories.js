@@ -213,6 +213,65 @@ export const SearchResults = {
 `),
 };
 
+export const SearchScope = {
+    name: "Search dialog with places and groups",
+    parameters: {"docs": {"description": {"story": "A search across several places: `.search-dialog-scope` below the field holds a `.chip` for each, a button with `aria-pressed`, the current one `.is-active`. Suggestions of several kinds stand in a `[role=\"group\"]` each, named by a `.search-field-group-title`; an `a.search-field-option` is a link. `.search-dialog-keys` on the help lists the keys that work, not on a phone. The focus stays in the field while the arrow keys move, so the suggestion they are on has the ring of the focus."}}},
+    render: () => fragment(`
+<dialog class="search-dialog" open style="position: relative; inset: auto; margin: 0;" aria-label="Search the documentation">
+    <form method="dialog" class="search-dialog-form" role="search">
+        <span class="search-dialog-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-search"></use></svg></span></span></span>
+        <input type="search" name="query" class="search-dialog-input" value="caching" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="search-dialog-scope-list" aria-activedescendant="search-dialog-scope-1">
+        <kbd class="search-dialog-hint" title="Closes the search">Esc</kbd>
+    </form>
+    <div class="search-dialog-scope" role="group" aria-label="Search in">
+        <button type="button" class="chip" aria-pressed="false">TYPO3 Explained 14.3</button>
+        <button type="button" class="chip is-active" aria-pressed="true">All documentation</button>
+    </div>
+    <div class="search-dialog-results" id="search-dialog-scope-list" role="listbox" aria-label="Suggestions">
+        <div role="group" aria-labelledby="search-dialog-scope-manuals">
+            <p class="search-field-group-title" id="search-dialog-scope-manuals" aria-hidden="true">Manuals</p>
+            <a class="search-field-option is-active" id="search-dialog-scope-1" role="option" aria-selected="true" href="#">
+                <span class="search-field-option-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-notebook"></use></svg></span></span></span>
+                <span class="search-field-label">cms-<mark>caching</mark></span>
+            </a>
+            <a class="search-field-option" id="search-dialog-scope-2" role="option" aria-selected="false" href="#">
+                <span class="search-field-option-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-notebook"></use></svg></span></span></span>
+                <span class="search-field-label">reference-<mark>caching</mark></span>
+            </a>
+        </div>
+        <div role="group" aria-labelledby="search-dialog-scope-pages">
+            <p class="search-field-group-title" id="search-dialog-scope-pages" aria-hidden="true">Pages</p>
+            <a class="search-field-option" id="search-dialog-scope-3" role="option" aria-selected="false" href="#">
+                <span class="search-field-option-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-file-text"></use></svg></span></span></span>
+                <span class="search-field-option-body">
+                    <span class="search-field-label"><mark>Caching</mark></span>
+                    <span class="search-field-meta"><span>TYPO3 Explained · API Overview</span></span>
+                </span>
+            </a>
+            <a class="search-field-option" id="search-dialog-scope-4" role="option" aria-selected="false" href="#">
+                <span class="search-field-option-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-file-text"></use></svg></span></span></span>
+                <span class="search-field-option-body">
+                    <span class="search-field-label"><mark>Caching</mark> framework architecture</span>
+                    <span class="search-field-meta"><span>TYPO3 Explained · API Overview · Caching Framework</span></span>
+                </span>
+            </a>
+        </div>
+        <a class="search-field-option" id="search-dialog-scope-5" role="option" aria-selected="false" href="#">
+            <span class="search-field-option-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-search"></use></svg></span></span></span>
+            <span class="search-field-label">Show all results for “caching”</span>
+        </a>
+    </div>
+    <p class="search-dialog-help search-dialog-keys">
+        <span><kbd class="search-dialog-hint">↑</kbd> <kbd class="search-dialog-hint">↓</kbd> Move</span>
+        <span><kbd class="search-dialog-hint">Enter</kbd> Open</span>
+        <span><kbd class="search-dialog-hint">Tab</kbd> Change where to search</span>
+    </p>
+</dialog>
+
+
+`),
+};
+
 export const ModalStatic = {
     name: "Modal, static preview",
     parameters: {"docs": {"description": {"story": "The Bootstrap `.modal` with `.modal-header`, `.modal-body` and `.modal-footer`. my.typo3.org and Exam use it, for example to confirm the rotation of an access token. The preview is placed in the flow with `.position-static.d-block.overflow-visible`; do not copy these classes."}, "source": {"code": "<div class=\"modal position-static d-block overflow-visible\" tabindex=\"-1\" aria-labelledby=\"modal-static-title\">\n    <div class=\"modal-dialog m-0\">\n        <div class=\"modal-content\">\n            <div class=\"modal-header\">\n                <h2 class=\"modal-title h4\" id=\"modal-static-title\">Rotate access token</h2>\n                <button type=\"button\" class=\"btn-close\" aria-label=\"Close\"></button>\n            </div>\n            <div class=\"modal-body\">\n                <p>You are about to rotate the access token of <strong>Production</strong>.</p>\n                <p class=\"mb-0\">Rotating issues a new access token and immediately invalidates the current one. Every installation still using the current access token loses access until it is updated with the new one. This cannot be undone.</p>\n            </div>\n            <div class=\"modal-footer\">\n                <button type=\"button\" class=\"btn btn-outline-secondary\">Cancel</button>\n                <button type=\"button\" class=\"btn btn-danger\"><span class=\"icon icon-size-auto icon-state-default\"><span class=\"icon-markup\"><svg role=\"img\" class=\"icon-color\"><use xlink:href=\"dist/icons/sprites/actions.9d05ea9e.svg#actions-refresh\"></use></svg></span></span> Rotate access token</button>\n            </div>\n        </div>\n    </div>\n</div>", "language": "html"}}, "hottie": {"twig": "<div class=\"modal position-static d-block overflow-visible\" tabindex=\"-1\" aria-labelledby=\"modal-static-title\">\n    <div class=\"modal-dialog m-0\">\n        <div class=\"modal-content\">\n            <div class=\"modal-header\">\n                <h2 class=\"modal-title h4\" id=\"modal-static-title\">{{ modal.title }}</h2>\n                <button type=\"button\" class=\"btn-close\" aria-label=\"Close\"></button>\n            </div>\n            <div class=\"modal-body\">\n                <p>You are about to rotate the access token of <strong>{{ modal.label }}</strong>.</p>\n                <p class=\"mb-0\">{{ modal.text }}</p>\n            </div>\n            <div class=\"modal-footer\">\n                <button type=\"button\" class=\"btn btn-outline-secondary\">Cancel</button>\n                <button type=\"button\" class=\"btn btn-danger\">{{ icon('actions-refresh') }} Rotate access token</button>\n            </div>\n        </div>\n    </div>\n</div>", "data": "{\n    \"search\": {\n        \"label\": \"Search reviews and issues\",\n        \"help\": \"Words find the open ones, a number the issue and the change with it.\"\n    },\n    \"previews\": {\n        \"term\": \"workspace\",\n        \"items\": [\n            {\n                \"kind\": \"issue\",\n                \"key\": \"#111492\",\n                \"title\": \"Saving nested inline records in a workspace breaks the parent relation\",\n                \"state\": \"open\",\n                \"meta\": \"Open · Bug · DataHandler aka TCEmain\",\n                \"selected\": false\n            },\n            {\n                \"kind\": \"issue\",\n                \"key\": \"#107915\",\n                \"title\": \"Workspace switching bridged to all sessions of the current user\",\n                \"state\": \"blocked\",\n                \"meta\": \"Blocked · Bug · Workspaces\",\n                \"selected\": false\n            },\n            {\n                \"kind\": \"issue\",\n                \"key\": \"#107154\",\n                \"title\": \"No way to review workspace changes from all sites\",\n                \"state\": \"review\",\n                \"meta\": \"In review · Bug · Workspaces\",\n                \"selected\": true\n            },\n            {\n                \"kind\": \"change\",\n                \"key\": \"Review 97547\",\n                \"title\": \"Workspace dependencies\",\n                \"state\": \"wip\",\n                \"meta\": \"In progress · TASK · main\",\n                \"selected\": false\n            },\n            {\n                \"kind\": \"change\",\n                \"key\": \"Review 86991\",\n                \"title\": \"Add a workspace overview dashboard widget\",\n                \"state\": \"done\",\n                \"meta\": \"Done · FEATURE · main\",\n                \"selected\": false\n            }\n        ]\n    },\n    \"confirm\": {\n        \"title\": \"Delete the sprint \\\"Code Sprint 2026\\\"?\",\n        \"text\": \"The sprint and its board are gone for good.\"\n    },\n    \"confirmTone\": {\n        \"title\": \"Run \\\"forger:sync:gerrit\\\" now?\",\n        \"text\": \"The job is queued and starts within a minute.\",\n        \"action\": \"Run now\"\n    },\n    \"modal\": {\n        \"title\": \"Rotate access token\",\n        \"label\": \"Production\",\n        \"text\": \"Rotating issues a new access token and immediately invalidates the current one. Every installation still using the current access token loses access until it is updated with the new one. This cannot be undone.\"\n    }\n}"}},
