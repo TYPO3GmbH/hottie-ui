@@ -70,6 +70,24 @@ export const List = {
 `),
 };
 
+export const Paragraphs = {
+    name: "With several paragraphs",
+    parameters: { docs: { description: { story: "Paragraphs, lists and code in the `.notice-body` keep a small distance; the title stays close to its text." } } },
+    render: () => fragment(`
+<div class="notice notice-info" role="note">
+    <span class="notice-icon" aria-hidden="true"><span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg role="img" class="icon-color"><use xlink:href="dist/icons/sprites/actions.9d05ea9e.svg#actions-info-circle"></use></svg></span></span></span>
+    <div class="notice-body">
+        <p class="notice-title">Before the update</p>
+        <p>Extensions may use code that TYPO3 14 no longer has.</p>
+        <p>These tools find it:</p>
+        <ul>
+            <li>the extension scanner in the backend</li>
+            <li>Rector, on the command line</li>
+        </ul>
+    </div>
+</div>`),
+};
+
 export const Action = {
     name: "With an action",
     parameters: {"docs": {"description": {"story": "`.notice-action` sits at the end."}, "source": {"code": "<section class=\"notice notice-purple\" role=\"status\">\n    <span class=\"notice-icon\" aria-hidden=\"true\"><span class=\"icon icon-size-auto icon-state-default\"><span class=\"icon-markup\"><svg role=\"img\" class=\"icon-color\"><use xlink:href=\"dist/icons/sprites/actions.9d05ea9e.svg#actions-pause\"></use></svg></span></span></span>\n    <div class=\"notice-body\">\n        <p class=\"notice-title\">All jobs are paused <span class=\"text-muted\">since 09:41, by Mira Svensson</span></p>\n        <p class=\"text-muted\">No job starts, planned ones wait in the queue.</p>\n    </div>\n    <a class=\"btn btn-primary btn-sm notice-action\" href=\"#\">Resume all</a>\n</section>", "language": "html"}}, "hottie": {"twig": "<section class=\"notice notice-purple\" role=\"status\">\n    <span class=\"notice-icon\" aria-hidden=\"true\">{{ icon('actions-pause') }}</span>\n    <div class=\"notice-body\">\n        <p class=\"notice-title\">All jobs are paused <span class=\"text-muted\">since {{ pausedSince }}, by {{ pausedBy }}</span></p>\n        <p class=\"text-muted\">No job starts, planned ones wait in the queue.</p>\n    </div>\n    <a class=\"btn btn-primary btn-sm notice-action\" href=\"#\">Resume all</a>\n</section>", "data": "{\n    \"overdue\": [\n        {\n            \"job\": \"Import Forge issues\",\n            \"detail\": \"Last start 3 h ago · last success 9 h ago · planned every hour\"\n        },\n        {\n            \"job\": \"Sync Gerrit changes\",\n            \"detail\": \"Last start 40 min ago · last success 5 h ago · planned every 15 min\"\n        },\n        {\n            \"job\": \"Rebuild Indexed Search\",\n            \"detail\": \"Last start 1 d ago · last success 2 d ago · planned daily\"\n        }\n    ],\n    \"members\": 3,\n    \"pausedSince\": \"09:41\",\n    \"pausedBy\": \"Mira Svensson\",\n    \"tinted\": {\n        \"error\": {\n            \"type\": \"ClientResponseException\",\n            \"title\": \"The run ended with an error.\",\n            \"text\": \"400 Bad Request: mapper_parsing_exception\\n  at vendor/elasticsearch/elasticsearch/src/Response/Elasticsearch.php:65\\n  #0 src/Search/Indexer.php(112): Elasticsearch->bulk()\"\n        },\n        \"short\": {\n            \"title\": \"The run ended with an error.\",\n            \"text\": \"Connection refused: the search server did not answer.\"\n        },\n        \"warnings\": {\n            \"title\": \"4 items were skipped because of an error, the run went on\",\n            \"items\": [\n                \"#105432: Forge answered 500 Internal Server Error\",\n                \"#105419: Forge answered 500 Internal Server Error\"\n            ],\n            \"more\": 2\n        }\n    }\n}"}},

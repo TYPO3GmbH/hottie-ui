@@ -144,6 +144,15 @@
     // A long word, such as a class name or a path, breaks
     overflow-wrap: break-word;
 }
+// Several paragraphs, lists or code; the title stays close to its text
+.notice:not(.is-tinted) > .notice-body {
+    > :not(.notice-title) + * {
+        margin-top: var(--space-2);
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
 .notice-title {
     margin: 0;
     color: var(--text);

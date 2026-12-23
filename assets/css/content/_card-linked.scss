@@ -18,7 +18,8 @@
     .card-link:focus-visible {
         outline: none;
     }
-    .card-body a:not(.card-link) {
+    .card-body a:not(.card-link),
+    .code-inline-info {
         position: relative;
         z-index: 2;
     }

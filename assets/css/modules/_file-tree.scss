@@ -17,6 +17,9 @@
 //     </ul>
 //   </div>
 //
+// Where the entry is a text of its own, with code or a link, `.file-tree-label`
+// takes the place of the name.
+//
 @include tree('file-tree');
 .file-tree {
     --tree-toggle-size: 1.5rem;
@@ -38,6 +41,7 @@
     }
     > .icon {
         flex: none;
+        align-items: center;
         height: var(--tree-toggle-size);
         color: var(--text-faint);
     }
@@ -49,6 +53,18 @@
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     overflow-wrap: anywhere;
+}
+.file-tree-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    p {
+        margin: 0;
+    }
+    // The icon says already that it is a file
+    .code-inline:is(.file, .path) {
+        padding: 0;
+        background: none;
+    }
 }
 .file-tree-note {
     min-width: 0;

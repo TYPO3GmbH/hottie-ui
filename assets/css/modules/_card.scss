@@ -88,6 +88,9 @@ $card-link-hover-color: $link-hover-color !default;
         width: 100%;
         height: auto;
     }
+    .card-header + & {
+        border-radius: 0;
+    }
 }
 .card-footer {
     padding: $spacer-responsive var(--card-inset-x);
@@ -101,6 +104,14 @@ $card-link-hover-color: $link-hover-color !default;
         border-top: none;
         padding-top: 0;
         background-color: transparent;
+    }
+    // Several buttons, also in a paragraph of a text editor
+    &:has(> .btn + .btn),
+    > p:has(> .btn + .btn) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin: 0;
     }
 }
 // A title that is a link: the arrow shows it without the mouse. The word joiner
