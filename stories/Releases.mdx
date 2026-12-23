@@ -12,6 +12,10 @@ import referenceCard from './releases/0.2.15-reference-card.png';
 import pageAlerts from './releases/0.2.15-page-alerts.png';
 import pick from './releases/1.0.0-pick.png';
 import confirm from './releases/1.0.0-confirm.png';
+import lightboxBar from './releases/1.1.0-lightbox.png';
+import search from './releases/1.1.0-search.png';
+import searchPhone from './releases/1.1.0-search-phone.png';
+import guideSteps from './releases/1.1.0-guide-steps.png';
 
 <Meta title="Releases" tags={['dev']} />
 
@@ -23,76 +27,61 @@ export const Shot = ({ src, alt, density = 2 }) => <img srcSet={`${src} ${densit
 What changed in each version of `t3g/hottie-ui`, newest first: what it means for the apps and for
 content pages, with the stories it concerns. Larger changes come with a screenshot.
 
-## Unreleased
+## 1.1.0 · 23 Dec 2026
 
-**Images that open large can say so.** `lightbox-icon` on `a.lightbox` puts a magnifying glass on the image. Without it nothing changes.
-<L to="components-lightbox">Lightbox</L>
+**Everything a documentation needs, for every site.** New components for search, navigation and long texts. No markup
+has to change, but some elements look different after the update; they are listed first.
 
-**The lightbox has its controls in a bar below the image.** Round buttons for back, next, zoom and close no longer cover the image; one more hides them all.
-<L to="components-lightbox">Lightbox</L>
+### What looks different right away
 
-**The search in the navigation can look like a field.** `.is-field` on the `.nav-item-search` shows a field with the shortcut instead of the icon. Without it nothing changes.
-<L to="components-navigation">Navigation</L>
+- The lightbox has its controls in a bar below the image, and one button hides them all. <L to="components-lightbox">Lightbox</L>
+- Quotes have a bar on the left, captions are small and gray. Both can be read on dark and colored backgrounds.
+  <L to="components-quote-code">Quote & code</L>, <L to="components-text-media">Text & media</L>
+- Keys are light, no longer white on black, and the line under an abbreviation is finer. <L to="components-inline-code">Inline code</L>, <L to="components-text">Text</L>
+- Pages print without menus, sidebar and footer, with all tabs and accordions open. `.d-print-none` leaves out anything
+  else, and an application can drop its own print styles. <L to="components-tabs">Tabs</L>
+- Paragraphs in a notice and buttons in a card footer keep their distance. <L to="components-notice">Notice</L>, <L to="components-card">Card</L>
 
-**The search can stay next to the menu on phones.** `.navbar-search` before the `.navbar-toggler` opens the search with one tap; the entry in the menu then only shows on wide screens. Without it nothing changes.
-<L to="components-navigation">Navigation</L>
+<Shot src={lightboxBar} alt="An open image with round buttons for back, next, zoom, hide and close below it" />
 
-**Copying code is announced.** After a click on a `data-copy-code` button screen readers hear "Copied", or "Not copied" where the browser does not allow it.
-<L to="components-code-box">Code box</L>
+### Search
 
-**A name in code can be a link to its explanation.** `a.code-inline` with a `.code-inline-info` looks like the code with a button, and the whole name is clickable.
-<L to="components-inline-code">Inline code</L>
+The dialog can offer several places to search, groups of suggestions and the keys that work, with `.search-dialog-scope`,
+`.search-field-group-title` and `.search-dialog-keys`. <L to="components-dialog">Dialog</L>
 
-**A notice can hold several paragraphs.** Paragraphs, lists and code in the `.notice-body` keep a small distance. A notice with a title and one text looks as before.
-<L to="components-notice">Notice</L>
+<Shot src={search} alt="The search dialog with two places to search, suggestions in groups and the keys below" />
 
-**Small gaps in cards and the file tree are closed.** Several buttons in a `.card-footer` keep their distance and wrap, an image below a `.card-header` has no round corners, and an entry of the `.file-tree` can be a text with code in a `.file-tree-label`.
-<L to="components-card">Card</L>
+`.is-field` on the `.nav-item-search` shows the search of the navigation as a field, and `.navbar-search` keeps it next to
+the menu on phones. <L to="components-navigation">Navigation</L>
 
-**Pages print well.** Paper shows the logo, the breadcrumb and the content over the whole width, without menus, sidebar and footer. All tabs and accordions are open, wide tables and long lines of code fit the sheet. `.d-print-none` leaves out anything else. An application can drop its own print styles.
-<L to="components-tabs">Tabs</L>
+<Shot src={searchPhone} alt="The header on a phone with the search icon next to the menu" />
 
-**A search dialog can search in several places.** `.search-dialog-scope` holds a chip for each, `.search-field-group-title` names groups of suggestions, and `.search-dialog-keys` lists the keys that work. Without them nothing changes.
-<L to="components-dialog">Dialog</L>
+### Navigation
 
-**The suggestion the arrow keys are on is easy to see.** It has the ring of the focus, as the gray alone was too faint. Suggestions also turn gray under the mouse, and one can be a link.
-<L to="components-search-field">Search field</L>
+- `.flyout-groups` holds many links in groups, with `.is-current` for the current one of several versions. <L to="components-navigation">Navigation</L>
+- `.is-sticky` on the `.page-main-sidebar` keeps a long navigation tree in view. <L to="components-navigation-tree">Navigation tree</L>
 
-**The flyout of the navigation can hold many links in groups.** `.flyout-groups` sets them in three columns, each group with a title, and `.is-current` marks the current one of several versions. Without them nothing changes.
-<L to="components-navigation">Navigation</L>
+### Texts and guides
 
-**The pages of a manual stay in view.** `.is-sticky` on the `.page-main-sidebar` keeps a long navigation tree beside the content while the page scrolls. Without it nothing changes.
-<L to="components-navigation-tree">Navigation tree</L>
+`ol.guide-steps` numbers the steps of a guide, each with text, code and images. <L to="components-steps">Steps</L>
 
-**A content area can underline all of its links.** `.text-links` reaches links in tables, definition lists and headings too. Without it nothing changes.
-<L to="components-text">Text</L>
+<Shot src={guideSteps} alt="Five numbered steps joined by a line" />
 
-**A guide can number its steps.** `ol.guide-steps` joins the steps by a line, and each takes text, code and images.
-<L to="components-steps">Steps</L>
+- `.guilabel` marks the names of buttons and menus, and `a.code-inline` links a name in code to its explanation. <L to="components-inline-code">Inline code</L>
+- `.text-links` underlines every link of a content area, in tables and headings too. <L to="components-text">Text</L>
+- An entry of the file tree can be a text with code, in a `.file-tree-label`. <L to="components-file-tree">File tree</L>
 
-**Quotes in a text look like quotes.** A plain `blockquote` has a bar on the left. The bar, also of the quote element, now shows on dark and colored backgrounds.
-<L to="components-quote-code">Quote & code</L>
+### Cards, tabs and images
 
-**Captions look the same everywhere.** Each `figcaption` is small and gray, as in Text & media. On dark and colored backgrounds it takes the color of the text, so it can be read there. Below a small image it starts at the edge of the image.
-<L to="components-text-media">Text & media</L>
+- `.card-title-link` puts an arrow after a linked title. <L to="components-card">Card</L>
+- Tabs inside of tabs become a toggle: `.toggle-group` with `role="tablist"`. <L to="components-tabs">Tabs</L>
+- `lightbox-icon` on `a.lightbox` marks images that open large. <L to="components-lightbox">Lightbox</L>
 
-**Tabs inside of tabs have their own look.** The inner ones are a toggle: `.toggle-group` with `role="tablist"`. It wraps on a phone.
-<L to="components-tabs">Tabs</L>
+### Easier to use for everyone
 
-**Linked card titles are easy to spot.** `.card-title-link` puts an arrow after the last word of a title that is a link.
-<L to="components-card">Card</L>
-
-**The line under an abbreviation is finer.** On `abbr[title]` it is thin, sits lower and breaks at letters such as g and p.
-<L to="components-text">Text</L>
-
-**Names of buttons and menus stand out in a text.** `.guilabel` puts them on light blue, apart from code and keys.
-<L to="components-inline-code">Inline code</L>
-
-**Keys are light.** `kbd` looks like the hint in the search dialog, no longer white on black.
-<L to="components-inline-code">Inline code</L>
-
-**Links in a breadcrumb are easier to hit.** They are 24px high, also where the trail wraps on a phone.
-<L to="components-breadcrumb">Breadcrumb</L>
+- Copied code is announced to screen readers. <L to="components-code-box">Code box</L>
+- The suggestion picked by the arrow keys has a clear ring. <L to="components-search-field">Search field</L>
+- Breadcrumb links are 24px high. <L to="components-breadcrumb">Breadcrumb</L>
 
 ## 1.0.2 · 18 Dec 2026
 
