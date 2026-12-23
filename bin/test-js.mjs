@@ -474,6 +474,15 @@ const checks = {
     'components-expander--short': async (page) => {
         if (!(await page.locator('.expander-checkbox').isChecked())) return 'a short text did not open its expander';
     },
+    'components-navigation--search-next-to-menu': async (page) => {
+        await page.locator('.navbar-search').click();
+        if (!(await page.locator('dialog').evaluate((element) => element.open))) return 'the icon did not open the search';
+        await page.keyboard.press('Escape');
+        if (!(await page.locator('.navbar-search').evaluate((element) => element === document.activeElement))) return 'the focus did not return to the icon';
+        await page.locator('.navbar-toggler').click();
+        await page.locator('.navbar-collapse.show').waitFor();
+        if (await page.locator('.nav-item-search').isVisible()) return 'the menu shows the search a second time';
+    },
     // Markup a script adds later: its component loads then.
     'components-dialog--search': async (page) => {
         await page.evaluate(() => {

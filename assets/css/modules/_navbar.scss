@@ -16,6 +16,9 @@
     .nav-item-search:not(.is-field) .nav-item-label {
         @include visually-hidden();
     }
+    .navbar-search {
+        display: none;
+    }
     .nav-item-search.is-field > .nav-link {
         width: 14rem;
         @include media-breakpoint-up(xl) {
@@ -109,6 +112,18 @@
     .navbar-brand {
         max-width: calc(100% - 34px - var(--space-4));
         white-space: normal;
+    }
+    &:has(.navbar-search) {
+        .navbar-brand {
+            max-width: calc(100% - 2 * 34px - var(--space-2) - var(--space-1));
+        }
+        // Next to two buttons a name such as "Documentation" is too wide for 320px
+        .navbar-brand-name {
+            font-size: min(26px, 6.8vw);
+        }
+        .nav-item-search {
+            display: none;
+        }
     }
     .nav-link {
         height: 2.5rem;
@@ -458,6 +473,33 @@
     line-height: var(--leading-solid);
     margin-bottom: calc(var(--space-1-5) * -1);
     letter-spacing: -.03rem;
+}
+
+//
+// Search next to the toggler
+//
+// `.navbar-search` before the `.navbar-toggler` keeps the search one tap away
+// while the navigation is collapsed. The `.nav-item-search` in it then only
+// shows above the breakpoint. Both open the same search dialog.
+.navbar-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font-size: 20px;
+    &:focus-visible {
+        @include focus-ring();
+    }
+    + .navbar-toggler {
+        margin-left: var(--space-2);
+    }
 }
 
 //
