@@ -2,7 +2,7 @@ import { fragment } from '../helpers.js';
 
 export default {
     title: "Components/Tabs",
-    parameters: { docs: { description: { component: "Bootstrap tabs and pills: a `.nav` of buttons with `data-bs-toggle=\"tab\"` (or `pill`) switches the `.tab-pane` of a `.tab-content`. app.js loads the tab script where the markup is." } } },
+    parameters: { docs: { description: { component: "Bootstrap tabs and pills: a `.nav` of buttons with `data-bs-toggle=\"tab\"` (or `pill`) switches the `.tab-pane` of a `.tab-content`. app.js loads the tab script where the markup is. In print every panel shows below the name of its tab, which needs `role=\"tabpanel\"` and `aria-labelledby`." } } },
 };
 
 const panes = (prefix) => `

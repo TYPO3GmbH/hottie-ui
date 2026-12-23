@@ -1,0 +1,178 @@
+//
+// Print
+//
+// What a page looks like on paper: its logo, the breadcrumb and the content
+// over the whole width. The menus, the sidebar, the footer and controls that
+// only work on a screen stay away. Tabs and accordions show all they have.
+// `.d-print-none` leaves out anything else.
+//
+@media print {
+    // The containers keep their padding, so the sides are narrower
+    @page {
+        margin: 12mm 8mm;
+    }
+    // A printer turns a soft shadow into a gray box
+    :root {
+        --elev-1: none;
+        --elev-2: none;
+        --elev-3: none;
+        --elev-4: none;
+        --panel-shadow: none;
+    }
+    .toggle-item {
+        box-shadow: none !important;
+    }
+
+    //
+    // Page
+    //
+    typo3-universe,
+    .page-header .navbar > *,
+    .page-header .navbar > .container > :not(.navbar-brand),
+    .page-main-sidebar,
+    .page-footer,
+    .pagination,
+    .contents-wrapper,
+    .heading-anchor,
+    .code-block-action,
+    .code-copy-button,
+    .code-inline-info,
+    .toast-container {
+        display: none !important;
+    }
+    .page-header .navbar > .container {
+        display: block !important;
+        padding-inline: var(--space-5);
+    }
+    .page-wrapper,
+    .page-main,
+    .page-main-container {
+        display: block;
+        min-height: 0;
+    }
+    .page-wrapper {
+        background: none;
+    }
+    .page-header .navbar {
+        position: static;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+    }
+    .page-header .navbar-brand {
+        display: inline-block;
+        margin: 0;
+        padding: 0 0 var(--space-2);
+        zoom: .7;
+    }
+    .container,
+    .page-main-container,
+    .frame-container,
+    .frame-group-container {
+        max-width: none;
+    }
+
+    //
+    // Colors that say something, which a browser leaves out to save ink
+    //
+    .icon,
+    .badge,
+    .tag-label,
+    .chip,
+    .avatar,
+    .legend-swatch,
+    .chart-card,
+    .notice-icon,
+    .code-inline,
+    .meter,
+    .progress,
+    .bar-rows,
+    .column-chart,
+    .heatmap,
+    .calendar-heatmap,
+    .release-timeline,
+    [class*="fa-"] {
+        print-color-adjust: exact;
+    }
+
+    //
+    // Page breaks
+    //
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    caption,
+    .code-block-head,
+    .accordion-header {
+        break-after: avoid;
+    }
+    tr,
+    img,
+    .notice,
+    .row > * > .card,
+    .chart-card,
+    .widget {
+        break-inside: avoid;
+    }
+
+    //
+    // Paper neither scrolls nor unfolds
+    //
+    .table-responsive {
+        overflow: visible;
+        > .table {
+            font-size: var(--text-xs);
+        }
+        > .table > * > * > * {
+            min-width: 0 !important;
+            padding: var(--space-1);
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+    }
+    .code-block > pre,
+    .code-block > pre[class*="language-"],
+    .code-block > pre > code {
+        width: auto;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+    .code-block .code-fold {
+        display: inline !important;
+    }
+    .code-block .code-fold-toggle {
+        display: none !important;
+    }
+    .accordion-collapse {
+        display: block !important;
+        height: auto !important;
+    }
+    .accordion-button::after {
+        display: none;
+    }
+    // assets/js/libs/tabs.js puts the name of its tab on each panel; without
+    // the script only the open one prints, below its tabs
+    :is(.nav, .toggle-group):has(+ .tab-content > [data-print-title]) {
+        display: none;
+    }
+    .tab-content > [data-print-title] {
+        display: block;
+        padding-left: var(--space-3);
+        border-left: 2px solid var(--line);
+        opacity: 1;
+        &::before {
+            content: attr(data-print-title);
+            display: block;
+            margin-bottom: var(--space-1);
+            font-weight: var(--weight-semibold);
+            break-after: avoid;
+        }
+        + [data-print-title] {
+            padding-top: var(--space-3);
+        }
+    }
+}

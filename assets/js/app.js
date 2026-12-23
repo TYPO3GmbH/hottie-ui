@@ -14,7 +14,7 @@ const components = [
     ['[data-bs-toggle="modal"], .modal', () => import('./libs/modal')],
     ['[data-confirm]', () => import('./libs/confirm')],
     ['[data-bs-dismiss="alert"]', () => import('bootstrap/js/dist/alert')],
-    ['[data-bs-toggle="tab"], [data-bs-toggle="pill"], [data-bs-toggle="list"]', () => import('bootstrap/js/dist/tab')],
+    ['[data-bs-toggle="tab"], [data-bs-toggle="pill"], [data-bs-toggle="list"]', () => import('./libs/tabs')],
     ['.carousel', () => import('./libs/carousel')],
     ['[data-bs-toggle="offcanvas"], .offcanvas', () => import('bootstrap/js/dist/offcanvas')],
     ['[data-bs-toggle="button"]', () => import('bootstrap/js/dist/button')],

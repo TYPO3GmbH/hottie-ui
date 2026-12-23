@@ -412,6 +412,15 @@ const checks = {
         await wait(page, 400);
         if (!(await page.locator('#tabs-history').evaluate((element) => element.classList.contains('active')))) return 'the tab did not show its pane';
     },
+    'components-tabs--nested': async (page) => {
+        await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+        await page.emulateMedia({ media: 'print' });
+        const hidden = await page.locator('.tab-pane').evaluateAll((panels) => panels.filter((panel) => !panel.checkVisibility({ opacityProperty: true })).length);
+        const title = await page.locator('#nested-mac').evaluate((panel) => getComputedStyle(panel, '::before').content);
+        await page.emulateMedia({ media: null });
+        if (hidden) return `${hidden} panels are missing in print`;
+        if (title !== '"macOS"') return `a panel prints without the name of its tab (${title})`;
+    },
     'components-carousel--default': async (page) => {
         await page.locator('.carousel-control-next').click();
         await wait(page, 900);

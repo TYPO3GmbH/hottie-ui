@@ -180,3 +180,6 @@
 @import 'content/navbar';
 @import 'content/footer';
 @import 'content/form';
+
+// Last, so paper wins over the screen
+@import 'modules/print';
